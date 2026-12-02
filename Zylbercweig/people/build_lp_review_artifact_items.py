@@ -17,7 +17,7 @@ BLIND = {c for c in ("checked_verdict","checked_hub_id","checked_alternatives",
 
 def read(p):
     with open(p, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
+        return list(csv.DictReader(f, delimiter="\t"))
 
 queue = read(PEOPLE / "lp_review_queue.tsv")[:N]
 want_mids = {q["mention_id"] for q in queue}
@@ -51,7 +51,7 @@ texts = {}
 p = PEOPLE / "entry_texts.tsv"
 if p.exists():
     with open(p, newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+        for r in csv.DictReader(f, delimiter="\t"):
             if r["person_id"] in want_pids:
                 texts[r["person_id"]] = r["entry_text"]
 

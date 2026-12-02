@@ -127,13 +127,13 @@ def main() -> int:
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "w", newline="", encoding="utf-8") as f:
-        # QUOTE_NONE + escapechar would prefix every quote in a free-text note
-        # with a backslash, and each export of a re-imported file would double
-        # them again. Tabs and newlines are already stripped from every value
-        # above, so no quoting or escaping is needed for a TSV.
+        # Use ordinary CSV quoting. QUOTE_NONE + escapechar would prefix every
+        # quote mark with a backslash and double them on each round trip; plain
+        # QUOTE_NONE would silently DROP them. Quote marks are meaningful in
+        # these ids and names -- ד"ר (Dr.), שמ"ר (Shomer) -- so they must
+        # survive verbatim. Tabs and newlines are already stripped above.
         w = csv.DictWriter(f, fieldnames=FIELDS, delimiter="\t",
-                           extrasaction="ignore", quoting=csv.QUOTE_NONE,
-                           escapechar="", quotechar="")
+                           extrasaction="ignore", quoting=csv.QUOTE_MINIMAL)
         w.writeheader()
         for v in out_rows:
             w.writerow(v)

@@ -64,7 +64,7 @@ def _mtime(p: pathlib.Path) -> float:
 def _read(p: pathlib.Path) -> list[dict]:
     csv.field_size_limit(sys.maxsize)
     with open(p, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
+        return list(csv.DictReader(f, delimiter="\t"))
 
 
 @st.cache_data(show_spinner=False)
@@ -119,7 +119,7 @@ def _save(row: dict) -> None:
     dec[row["item"]] = row
     with atomic_write(DECISIONS_TSV) as fp:
         w = csv.DictWriter(fp, fieldnames=FIELDS, delimiter="\t", extrasaction="ignore",
-                           quoting=csv.QUOTE_NONE, escapechar="\\")
+                           quoting=csv.QUOTE_MINIMAL)
         w.writeheader()
         for v in sorted(dec.values(), key=lambda r: r["item"]):
             w.writerow(v)
