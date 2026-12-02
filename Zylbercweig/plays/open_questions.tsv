@@ -7,17 +7,19 @@ A7	PL-0260		Kean / „ליבע און ליידנשאַפט“: two Shor plays sh
 P1	PL-0062	828424	Bless the authorship rebuild + curators' verdicts; the 1911 „דאָס יודישע קינד“ printing is Shomer's per Lateiner's entry	2026-11-08 confirmed (Sinai); editions.csv 828424 author_certainty=false ascription
 R1			Is „מאַלווינאַ לאָבעלס ראָיאָל טעאַטער“ the known Royal Theatre org?	2026-11-08 yes (Sinai); kg_link_review venue -> ORG-C04687 (core_db 2250)
 R7			Optional trust check of ~20 automatic GEMINI_ link decisions	2026-11-08 skipped (Sinai)
-Q1	PL-0106		Di kamelyen dame: was the ascription to Lateiner, as a translation, wrong? (was A6)	
-Q2	PL-0053		Dos lebn in Nyu-York: Lateiner’s, or Shenkman’s (staged as Feinman’s)? (was A10)	
-Q3	PL-0071|PL-0108|PL-0141		Di almone, Di shtile khasene, Der yid in Sobyeskis tsaytn: Hurwitz’s, or plays billed as by “Prof. Yakobi”? (was R6)	
-Q4	PL-0059|PL-0094|PL-0115|PL-0119|PL-0189|PL-0235|PL-0267		One of seven Lateiner ascriptions the Lexicon does not confirm (source of each given) (was P3)	
-Q5	PL-0223		Mishpet Shloyme: one play (Lateiner’s) or two? (was P2)	
-Q6	PL-0175		Vister inzl: Hurwitz’s translation and Goldfaden’s „די ווילדע אינזל“, two texts? (was A3)	
-Q7	PL-0209		Lumpatsyus vagabundus: Lateiner’s translation; Grodner’s claim recorded as contested? (was A8)	
-Q8	PL-0177|PL-0176|PL-0163		Virginius and Der shturmvind: Lateiner’s, or Jacob Bilder’s translations? (was A9)	
-Q9	PL-0200		Yidele 1899: Windsor (Lexicon, LOC copyright) or People’s (catalogue)? (was R2)	
-Q10	PL-0091		Di mekhutonim 1918: “Thomashefsky Theatre” = his National Theatre? (was R3)	
-Q11	PL-0026		Eyshes khayil 1891–92: Roumanian Opera House = The Roumanian Opera Company (db 33); db 3622 a duplicate? (was R4)	
-Q12	PL-0019		Eliyahu hanovi, Bucharest 1895: Hurwitz’s play, or a different Elijah play? (was R5)	
-Q13	PL-0009		A funk yidishkayt: a Morris Rosenfeld song (and a Shomer subtitle), not a Lateiner play — reject?	
-Q14	PL-0006		A lustike minut: a song (Lindenfeld, 1909), not a Lateiner play — reject?	
+Q1	PL-0106		Di kamelyen dame: was the ascription to Lateiner, as a translation, wrong? (was A6)	2026-12-02 Ruthie (Doc 2026-11-30): not Lateiner's (a Dumas translation); PL-0106 ascription_rejected
+Q2	PL-0053		Dos lebn in Nyu-York: Lateiner’s, or Shenkman’s (staged as Feinman’s)? (was A10)	2026-12-02 Ruthie (Doc 2026-11-30): Shenkman's; PL-0053 ascription_rejected
+Q3	PL-0071|PL-0108|PL-0141		Di almone, Di shtile khasene, Der yid in Sobyeskis tsaytn: Hurwitz’s, or plays billed as by “Prof. Yakobi”? (was R6)	"2026-12-02 Ruthie (Doc 2026-11-30): ""Prof. Yakobi""; PL-0071/0108/0141 ascription_rejected"
+Q4	PL-0059|PL-0189|PL-0235|PL-0267		Four of seven Lateiner ascriptions the Lexicon does not confirm (answered)	2026-12-02 Ruthie (Doc 2026-11-30): PARTIAL — PL-0059 rejected (Kats), PL-0267 rejected (Thomashefsky adaptation), PL-0189+PL-0235 certain and author corrected 684->683; PL-0094/0115/0119 STILL OPEN (await a copy)
+Q5	PL-0223		Mishpet Shloyme: one play (Lateiner’s) or two? (was P2)	2026-12-02 Ruthie (Doc 2026-11-30): one play, Lateiner's; PL-0223 certain
+Q6	PL-0175		Vister inzl: Hurwitz’s translation and Goldfaden’s „די ווילדע אינזל“, two texts? (was A3)	2026-12-02 Ruthie (Doc 2026-11-30): two translations; 4 Goldfaden facts OTHER off PL-0175
+Q7	PL-0209		Lumpatsyus vagabundus: Lateiner’s translation; Grodner’s claim recorded as contested? (was A8)	2026-12-02 Ruthie (Doc 2026-11-30): one text, Lateiner's; PL-0209 ascription_contested (Grodner)
+Q8	PL-0163		Der shturmvind: Lateiner’s, or Jacob Bilder’s translation? (was A9)	2026-12-02 Ruthie (Doc 2026-11-30): PARTIAL — PL-0163 ascription_contested (probably Bilder); Virginius PL-0177/PL-0176 STILL OPEN
+Q9	PL-0200		Yidele 1899: Windsor (Lexicon, LOC copyright) or People’s (catalogue)? (was R2)	2026-12-02 Ruthie (Doc 2026-11-30): People's premiere stands (press); Windsor a possible further production — catalogue unchanged
+Q10	PL-0091		Di mekhutonim 1918: “Thomashefsky Theatre” = his National Theatre? (was R3)	2026-12-02 Ruthie (Doc 2026-11-30): yes, one house (Thomashefsky Theatre = his National Theatre)
+Q11	PL-0026		Eyshes khayil 1891–92: Roumanian Opera House = The Roumanian Opera Company (db 33); db 3622 a duplicate? (was R4)	2026-12-02 Ruthie (Doc 2026-11-30): house = company; core_db 3622 deprecated, merged_into 33, cluster ORG-C02149_Q02 moved
+Q12	PL-0019		Eliyahu hanovi, Bucharest 1895: Hurwitz’s play, or a different Elijah play? (was R5)	2026-12-02 Ruthie (Doc 2026-11-30): undecidable per PI; PL-0019 ascription_contested
+Q13	PL-0009		A funk yidishkayt: a Morris Rosenfeld song (and a Shomer subtitle), not a Lateiner play — reject?	"2026-12-02 Ruthie (Doc 2026-11-30): a song (""דאס פינטעלע ייד"" from ""גלות רוסלאנד""); PL-0009 ascription_rejected"
+Q14	PL-0006		A lustike minut: a song (Lindenfeld, 1909), not a Lateiner play — reject?	2026-12-02 Ruthie (Doc 2026-11-30): a song; PL-0006 ascription_rejected
+Q15	PL-0094|PL-0115|PL-0119		Three Lateiner ascriptions left open at Q4: await a copy (Gur archive / Perlmutter)	
+Q16	PL-0177|PL-0176		Virginius: Lateiner’s, Bilder’s, or a Hurwitz Virginius at all? (left unanswered at Q8)	
