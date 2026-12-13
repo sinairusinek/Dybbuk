@@ -293,17 +293,33 @@ function card(it){
       'grandparent, an in-law, a nephew or a cousin. It was recorded correctly &mdash; the page simply '+
       'printed it as &ldquo;is the other of&rdquo;. The specific tie above is taken from your own note.</div>';
 
-  h+='<div class="cmp">'+
-    '<div class="col bad"><h4>What the software recorded</h4><p class="strike">'+
-      esc(it.mention)+' <b>is</b> '+esc(it.host_heading)+'</p>'+
-      '<p class="cid">has_hub_id = '+esc(it.orig_has_hub)+' (the host)</p></div>'+
-    '<div class="col good"><h4>What it should say</h4><p>'+ANSWER_TEXT(it)+'</p>'+
-      (it.spec_evidence?'<p class="heb" style="font-size:.97rem;margin-top:6px">'+esc(it.spec_evidence)+'</p>':"")+
-      '<p class="cid">'+esc(it.why)+'</p></div>'+
-    '</div>';
+  // The bug wrote the clicked hub into has_hub_id. On 90 items that changed the
+  // meaning. On one -- R2-0059 -- the host WAS the right answer, so the buggy write
+  // and the correct one are identical: there is no correction to show, and rendering
+  // the two-panel diff there strikes through the very reading it then endorses.
+  // Such a row gets the real question instead: is this identification right?
+  const unchanged = it.answer==="has_hub" && it.has_hub && it.has_hub===it.orig_has_hub;
+  if(unchanged){
+    h+='<div class="col good" style="margin-block:13px"><h4>The answer, unchanged by the bug</h4>'+
+      '<p>'+ANSWER_TEXT(it)+'</p>'+
+      '<p class="cid">has_hub_id = '+esc(it.has_hub)+'</p></div>'+
+      '<div class="explain" style="margin-block:12px"><b>Nothing was mis-recorded here.</b> '+
+      'You clicked the entry&rsquo;s own subject, and on this item that was the right answer &mdash; '+
+      'the mention really is the person whose entry it sits in. The bug changed nothing, so there is '+
+      'no correction to confirm. The question is simply whether the identification itself is right.</div>';
+  } else {
+    h+='<div class="cmp">'+
+      '<div class="col bad"><h4>What the software recorded</h4><p class="strike">'+
+        esc(it.mention)+' <b>is</b> '+esc(it.host_heading)+'</p>'+
+        '<p class="cid">has_hub_id = '+esc(it.orig_has_hub)+' (the host)</p></div>'+
+      '<div class="col good"><h4>What it should say</h4><p>'+ANSWER_TEXT(it)+'</p>'+
+        (it.spec_evidence?'<p class="heb" style="font-size:.97rem;margin-top:6px">'+esc(it.spec_evidence)+'</p>':"")+
+        '<p class="cid">'+esc(it.why)+'</p></div>'+
+      '</div>';
+  }
 
-  h+='<div class="ans"><div class="sech">Is the right-hand reading correct?</div><div class="opts">'+
-    '<button class="opt" data-v="yes" data-i="'+esc(it.item)+'" aria-pressed="'+(v==="yes")+'">Yes, that is what I meant</button>'+
+  h+='<div class="ans"><div class="sech">'+(unchanged?"Is this identification correct?":"Is the right-hand reading correct?")+'</div><div class="opts">'+
+    '<button class="opt" data-v="yes" data-i="'+esc(it.item)+'" aria-pressed="'+(v==="yes")+'">'+(unchanged?"Yes, that is the right person":"Yes, that is what I meant")+'</button>'+
     '<button class="opt ch" data-v="change" data-i="'+esc(it.item)+'" aria-pressed="'+(v==="change")+'">Nearly — let me change it</button>'+
     '<button class="opt no" data-v="no" data-i="'+esc(it.item)+'" aria-pressed="'+(v==="no")+'">No, that is wrong</button>'+
     '</div>';
