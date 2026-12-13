@@ -40,12 +40,14 @@ DEFAULT_OUT = HERE / "qa" / "vitals_decisions.tsv"
 PLACE_FROM = {
     "edge_place": "edge",
     "event_place": "event",
-    "same": "either",        # one place, two spellings
+    "same": "either",        # one place, two spellings (or an institution in that city)
     "both": "both",          # both true (died one, buried other)
     "other": "other",        # a third place, named in the note
     "no_place": "none",      # the entry really gives no place
+    "contested": "",         # genuinely disputed -- deliberately NOT resolved
     "unclear": "",
     "both_wrong": "",
+    "same_date": "",
     "edge_date": "",         # a date-only answer says nothing about the place
     "event_date": "",
 }
@@ -53,8 +55,15 @@ DATE_FROM = {
     "edge_date": "edge",
     "event_date": "event",
     "both_wrong": "other",   # a third date, named in the note
+    "same_date": "either",   # one date, two forms
+    "contested": "",
     "unclear": "",
 }
+# A contested verdict is a finding, not a failure to answer: the sources really do
+# conflict and the item must travel on as disputed. `unclear` means this reviewer
+# could not decide. Keep them apart -- collapsing them loses the distinction
+# between a disputed record and an unread one.
+STATUS_FROM = {"contested": "contested", "unclear": "undecided"}
 
 
 def clean(s: str) -> str:
@@ -110,6 +119,7 @@ def main() -> int:
             "choice": choice,
             "resolved_place": PLACE_FROM.get(choice, ""),
             "resolved_date": DATE_FROM.get(choice, ""),
+            "status": STATUS_FROM.get(choice, "resolved" if choice else ""),
             "note": clean(d.get("note", "")),
             "decided_at": d.get("at", ""),
         })
@@ -136,6 +146,15 @@ def main() -> int:
     if missing:
         print(f"  -- {len(missing)} items with no decision yet:")
         print("     " + " ".join(sorted(missing)))
+    contested = [r for r in rows if r["choice"] == "contested"]
+    if contested:
+        print(f"  -- {len(contested)} contested (kept unresolved, to carry forward as disputed):")
+        for r in contested[:12]:
+            print(f"     {r['item_id']} {r['reviewer']}: {r['note'][:70] or '(NO NOTE)'}")
+        bare = [r["item_id"] for r in contested if not r["note"].strip()]
+        if bare:
+            print(f"  !! {len(bare)} contested with no note, so nothing says what conflicts: {' '.join(bare)}")
+
     dbl = {k: v for k, v in multi.items() if len(v) > 1}
     if dbl:
         print(f"  -- {len(dbl)} items answered by more than one reviewer (kept as separate rows):")
