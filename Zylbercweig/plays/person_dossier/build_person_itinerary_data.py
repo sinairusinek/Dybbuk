@@ -21,6 +21,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GAZ = HERE.parent.parent / "zibn-shtern" / "data" / "working" / "toponyms_gazetteer.csv"
+# reviewed spelling -> Kima id / QID overlay (the D-G review of 2026-11-22 and
+# earlier confirm rounds). An identifier is enough; coords are optional.
+CONFIRMED = GAZ.parent / "kima" / "unlinked_confirmed.tsv"
 KG = HERE.parent / "kg"
 
 csv.field_size_limit(10**8)
@@ -78,6 +81,22 @@ def load_gazetteer():
             en = norm(row.get("label_en", "")).lower()
             if en and en not in lut:
                 lut[en] = rec
+    if CONFIRMED.exists():
+        with open(CONFIRMED, encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                v = norm(row.get("yiddish", ""))
+                if not v or v in lut:
+                    continue
+                qid = (row.get("qid") or "").strip()
+                kima = (row.get("kima_id") or "").strip()
+                ident = qid if qid.startswith("Q") else (f"kima:{kima}" if kima else "")
+                if not ident:
+                    continue
+                try:
+                    lat, lon = float(row["lat"]), float(row["lon"])
+                except (KeyError, TypeError, ValueError):
+                    lat = lon = None
+                lut[v] = (ident, row.get("label_en") or row.get("kima_rom", ""), lat, lon)
     with open(KG / "nodes.tsv", encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t"):
             if row["node_type"] != "place":

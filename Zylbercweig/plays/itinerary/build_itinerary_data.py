@@ -89,9 +89,24 @@ def load_gazetteer():
     with open(CONFIRMED, encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f, delimiter="\t"):
             v = norm(row.get("yiddish", ""))
-            if v and v not in lut and row.get("qid", "").startswith("Q") and row.get("lat"):
-                lut[v] = (row["qid"], row.get("label_en") or row.get("kima_rom", ""),
-                          float(row["lat"]), float(row["lon"]))
+            if not v or v in lut:
+                continue
+            # A confirmed row needs an identifier, not coordinates: the D-G review
+            # (2026-11-22) resolved 1,190 spellings to Kima ids, but the project
+            # holds coordinates for only a minority of those Kima places. Keeping
+            # the old `and row.get("lat")` filter silently discarded 933 reviewed
+            # links. Coordless entries resolve and label; every map already
+            # filters on `s.lat`, so they simply don't plot.
+            qid = (row.get("qid") or "").strip()
+            kima = (row.get("kima_id") or "").strip()
+            ident = qid if qid.startswith("Q") else (f"kima:{kima}" if kima else "")
+            if not ident:
+                continue
+            try:
+                lat, lon = float(row["lat"]), float(row["lon"])
+            except (KeyError, TypeError, ValueError):
+                lat = lon = None
+            lut[v] = (ident, row.get("label_en") or row.get("kima_rom", ""), lat, lon)
     with open(KG_NODES, encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t"):
             if row["node_type"] != "place":
