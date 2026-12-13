@@ -52,12 +52,26 @@ T2 = ["item","mention_id","mention_name","host_hub_id","host_heading","round1_no
 T3 = ["item","mention_id","mention_name","host_hub_id","host_heading","extracted_relation","relation_sentence","round1_decision","round1_target","relation_correct","correct_relation","note","reviewer","reviewed_at","source"]
 ALL = ["task","item","mention_id","mention_name","host_hub_id","reviewer","reviewed_at","decision","target_hub_id","kin_relation","has_hub_id","relative_of_hub_id","relation","no_hub","no_family","relation_correct","correct_relation","notes","source","confirmed_by","q1_reviewer","q2_reviewer"]
 
-# The bulk AI-assisted write. Identified by reviewer + date, not by guesswork:
-# every one of these 151 rows carries the same instant to the millisecond.
-AI_REVIEWER, AI_DATE = "Maty", "2026-12-12"
+# Bulk writes are detected by their SIGNATURE, not by a hard-coded date.
+#
+# A person answering through the page saves one item at a time, so each row gets
+# its own timestamp; a bulk write stamps every row it makes with one instant to
+# the millisecond. The 2026-12-12 batch (92 rows, all 16:40:00.000Z) was the
+# first; a second arrived on 2026-12-13 (68 rows, all 10:23:10.641Z) and would
+# have passed the old reviewer+date test as human work. Keying on the shape
+# rather than the date means the next one is caught too.
+#
+# Threshold: more rows at one identical instant than a human could save by hand.
+BULK_MIN = 5
 
-def is_ai_assisted(d):
-    return d.get("reviewer") == AI_REVIEWER and str(d.get("reviewed_at", "")).startswith(AI_DATE)
+def find_bulk_instants(answers, min_rows=BULK_MIN):
+    """Timestamps shared by so many rows that they cannot be hand-entered."""
+    counts = {}
+    for d in answers:
+        ts = str(d.get("reviewed_at", ""))
+        if ts:
+            counts[ts] = counts.get(ts, 0) + 1
+    return {ts: n for ts, n in counts.items() if n >= min_rows}
 
 def rd(p):
     with open(p, newline="", encoding="utf-8") as f:
@@ -88,13 +102,26 @@ def main() -> int:
     out = pathlib.Path(a.outdir); out.mkdir(parents=True, exist_ok=True)
     q = pathlib.Path(a.queues)
 
-    ans, ai_rows = [], []
+    raw = []
     for p in sorted(pathlib.Path(a.dump).rglob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         d = d.get("data", d)
         if not (d.get("item") and d.get("task") and d.get("reviewer")):
             continue
-        if is_ai_assisted(d):
+        raw.append(d)
+
+    # Two passes: the bulk instants can only be known once every row is in hand.
+    bulk = find_bulk_instants(raw)
+    if bulk:
+        print("bulk-write instants detected (one timestamp, many rows -- not hand-entered):")
+        for ts, n in sorted(bulk.items()):
+            who = sorted({d["reviewer"] for d in raw
+                          if str(d.get("reviewed_at", "")) == ts})
+            print(f"  {ts}  {n} rows  under: {', '.join(who)}")
+
+    ans, ai_rows = [], []
+    for d in raw:
+        if str(d.get("reviewed_at", "")) in bulk:
             ai_rows.append(d)
             if a.ai_assisted == "drop":
                 continue
