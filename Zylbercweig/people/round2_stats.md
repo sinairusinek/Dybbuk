@@ -6,7 +6,7 @@ Generated 2026-12-13. Source files: `1_agreement_round_75.tsv`, `2_new_items_91.
 ## Task 1 — blind relabelling of 75 items (issue #22 agreement design)
 
 75 items, each relabelled by a reviewer who did not label it in round 1. Reviewers:
-Judith 55, Noa 18, Bella 1, Sinai 1.
+Judith 51, Noa 22, Bella 1, Maty 1.
 
 | label | n |
 |---|---|
@@ -47,6 +47,13 @@ The 45 items Judith first marked `unsure` were re-served on a page that offered 
 non-kin relation button. She confirmed she had used `unsure` only for the missing
 option. On the re-serve: 36 `non_family`, 3 `no_link` (the entry states no connection),
 1 `kin` (father-in-law), 5 `unsure` (surname-only, genuinely undecidable).
+
+Of the 45 re-served items, 41 were Judith's own stored `unsure` rows; the other 4
+(R2-0026, R2-0030, R2-0157, R2-0158) belong to Noa in the review store and had been
+misattributed to Judith in an earlier export. All four stayed `unsure`, so no label was
+affected; the attribution was corrected 2026-12-13. Judith's 40 revised answers were
+written back over her stored rows in the review page on the same date, each keeping her
+original note and carrying `stored_decision_before_reserve` and `revised_at`.
 
 She used the button for any non-kin tie. Her own notes break down as: troupe/
 professional 13, artistic 11, social 5, bibliographical 3, teaching 1. We did not
@@ -122,7 +129,7 @@ corpus sits in identification, not in relation typing.
 2. `non_family` and `no_link` exceed the agreed schema. Adopt or collapse them as you
    prefer; `reserve45_answers.tsv` lets you reconstruct the
    original four-label view.
-3. Task 1 reviewer counts are uneven (Judith 55 of 75), because the re-serve went to the
+3. Task 1 reviewer counts are uneven (Judith 51 of 75), because the re-serve went to the
    person whose `unsure` labels prompted it.
 4. Two task-2 items (R2-0059, R2-0180) were resolved on 2026-12-13 from prose notes
    Judith wrote during review, not from a fresh judgement. The reading is hers; the
