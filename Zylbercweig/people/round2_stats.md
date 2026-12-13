@@ -64,8 +64,9 @@ Q1: does this person have a hub after all? Q2: is there a family tie to the entr
 Reviewers: Judith 90, Sinai 1. 33 items have Q1 and Q2 answered by different people
 (Bella/Sinai on Q1, Judith on Q2).
 
-**Q1 — 8 of 91 carry a hub id.** Four are retrieval misses against hubs that existed
-at review time:
+**Q1 — 10 of 91 carry a hub id**, and they split three ways by cause.
+
+*Four are retrieval misses*: the hub existed at review time and ranked outside k=8.
 
 | item | mention | hub | who |
 |---|---|---|---|
@@ -74,14 +75,32 @@ at review time:
 | R2-0238 | קעלער | HUB-D3353 | זאַרזשעווסקאַ, פאַלינאַ [קעלער] |
 | R2-0281 | אסתר | HUB-D2908 | שעפנער, אַסתר |
 
-The other four point at hubs minted on 2026-12-13 (commit `0fa2212b1`), after round 1,
-so retrieval could not have found them: HUB-D3872 Lessing (R2-0051, R2-0267),
-HUB-D3886 Turgenev (R2-0119), HUB-D3856 Shakespeare (R2-0209).
+*Four point at hubs minted on 2026-12-13* (commit `0fa2212b1`), after round 1, so
+retrieval could not have found them: HUB-D3872 Lessing (R2-0051, R2-0267), HUB-D3886
+Turgenev (R2-0119), HUB-D3856 Shakespeare (R2-0209).
 
-So recall@8 on this set is 87/91 by the state of the index at review time, or 83/91
-against the index as it stands now. 2 items are unanswered (R2-0059, R2-0180).
+*Two are the entry subject under a partial name* — the host hub, which the candidate
+list never offers:
 
-**Q2 — 54 of 91 have no family tie.** Of those with one: parent 9, spouse 8, child 7,
+| item | mention | host hub | entry heading |
+|---|---|---|---|
+| R2-0059 | י. עלקין | HUB-D1137 | אַלקאַן, יהושע |
+| R2-0180 | ראָזע | HUB-D1211 | שאַמער-באַטשעליס ראָזע |
+
+Both were answered in Judith's prose notes ("the same man as the entry subject", "the
+same figure") but had no field to land in, because the GUI offered no *same as entry
+subject* option — the same failure mode as the 45 `unsure` in task 1. Recorded
+2026-12-13 as `has_hub_id` = the host hub, `source = human/host-resolved`, Sinai
+confirming. Round 1 had labelled both `new`.
+
+**Recall@8 therefore depends on what you count.** Against the index as it stood at
+review time, treating the host cases as unreachable by construction rather than as
+ranking failures: **87/91 (96%)**. Counting the host cases as misses: 85/91 (93%).
+Against the index as it stands now: 81/91.
+
+All 91 items are now answered; none are outstanding.
+
+**Q2 — 56 of 91 have no family tie.** Of those with one: parent 9, spouse 8, child 7,
 other 6, sibling 5.
 
 ## Task 3 — 57 extracted family relations
@@ -105,4 +124,9 @@ corpus sits in identification, not in relation typing.
    original four-label view.
 3. Task 1 reviewer counts are uneven (Judith 55 of 75), because the re-serve went to the
    person whose `unsure` labels prompted it.
-4. Two task-2 items are unanswered.
+4. Two task-2 items (R2-0059, R2-0180) were resolved on 2026-12-13 from prose notes
+   Judith wrote during review, not from a fresh judgement. The reading is hers; the
+   ratification is Sinai's.
+5. The host-mention cases mean a share of round 1's `new` labels are a retriever gap,
+   not genuinely unknown people. Only 2 surfaced here because nothing prompted
+   reviewers to look for them.
