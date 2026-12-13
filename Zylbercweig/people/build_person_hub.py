@@ -52,6 +52,9 @@ DERIVED_TSV = HERE / "derived_mention_alignments.tsv"
 DRAFTS_TSV = HERE / "people_alignment_drafts.tsv"
 
 HUB_TSV = HERE / "person_hub.tsv"
+# Ledger of hubs for people with a people_db row but no lexicon entry, minted by
+# add_dbonly_hubs.py. Re-applied at the end of main() so a rebuild keeps them.
+DBONLY_LEDGER = HERE / "dbonly_hubs.tsv"
 MEMBERS_TSV = HERE / "person_hub_members.tsv"
 CONFLICTS_TSV = HERE / "person_hub_conflicts.tsv"
 
@@ -286,6 +289,44 @@ def main() -> None:
                                 "label": s["mention_surface"],
                                 "detail": f"{s['source_sheet']} ×{s['occurrences']}",
                                 "evidence": "validated_surface"})
+
+    # --- db-only hubs: re-apply the ledger so a rebuild cannot drop them ----
+    # This builder derives every hub from lexicon ENTRIES, so a person the
+    # Leksikon only MENTIONS gets no hub. `add_dbonly_hubs.py` mints those
+    # separately and records them in dbonly_hubs.tsv; before this merge, each
+    # rebuild silently deleted them and the script had to be re-run by hand
+    # (its own docstring: "BEWARE THE REBUILD ... teach the builder to read
+    # dbonly_hubs.tsv"). The ledger is the record, so we honour it here.
+    # A hub the builder produced itself always wins -- if the person has since
+    # acquired a real entry, the derived row is the better one.
+    if DBONLY_LEDGER.exists():
+        have = {r["hub_id"] for r in hub_rows}
+        restored = 0
+        for led in read_tsv(DBONLY_LEDGER):
+            hid = (led.get("hub_id") or "").strip()
+            if not hid or hid in have:
+                continue
+            hub_rows.append({
+                "hub_id": hid,
+                "canonical_heading": led.get("canonical_heading", ""),
+                "n_entries": 0,            # the marker: no builder hub has this
+                "n_db_rows": 1,
+                "n_surfaces": 0,
+                "entry_person_ids": "",    # empty, by definition
+                "db_ids": led.get("db_id", ""),
+                "volumes": "",
+                "birth_date": "",
+                "death_date": "",
+                "evidence": led.get("reason") or "db_only_mention_attested",
+                "pending_drafts": 0,
+                "multi_db": 0,
+                "non_person": 0,           # asserted by the ledger, not inferred
+                "top_surfaces": "",
+            })
+            have.add(hid)
+            restored += 1
+        if restored:
+            print(f"db-only hubs re-applied from the ledger: {restored}")
 
     hub_rows.sort(key=lambda r: r["hub_id"])
     member_rows.sort(key=lambda r: (r["hub_id"], r["member_kind"], r["member_id"]))
