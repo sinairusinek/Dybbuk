@@ -1,24 +1,27 @@
-item_id	entry_id	kind	class	edge_place	event_place	proposed	rule
-V001	P-1-facs_31_r	burial	different place	וויען	וויין	same	orthographic
-V002	P-1-facs_31_r	death	different place	וויען	וויין	same	orthographic
-V004	P-1-facs_57_tr_1740521103	death	different place	דענווער	דענווער, קאָלאָראָדאָ	same	region
-V005	P-1-facs_83_tr_1740521018	death	different place	פראווידענס	פּראָווידענס, ראוד איילאַנד	same	region
-V006	P-1-facs_98_tr_1740520997	death	institution vs city	לעמבערג	שפּיטאָל אין לעמבערג	same	institution-in-city
-V010	P-1-facs_130_tr_1740521104	death	date only	בראָד	בראָדי	same	gazetteer
-V011	P-1-facs_138_tr_1740521003	death	event adds a qualifier or region	באָך קריניצאָ	באָך קריניצאָ, מערבגאַליציע	same	region
-V015	P-1-facs_289_r_3	death	institution vs city	ווילנע	ווילנער שפּיטאָל „משמרת החולים'	same	institution-in-city
-V016	P-1-facs_300_tr_1741260418	death	event adds a qualifier or region	סאמבאר	סאָמבאָר, גאַליציע	same	region
-V020	P-2-facs_87_tr_1744131445	death	different place	מאנטשעסטער	מאַנטשעסטער, ענגלאַנד	same	region
-V027	P-4-facs_82_tr_1753938284	burial	different place	ברוקלין	ברוקלין, ניו יאָרק	same	region
-V036	P-4-facs_619_tr_1755030061	death	different place	קאָרדאָוואַ	קאָרדאָוואַ, אַרגענטינע	same	region
-V103	P-5-facs_423_r_3	death	different place	סומי	סומי, אוקראינע	same	region
-V117	P-5-facs_442_tr_1739222531	death	different place	סטאַראַיאַ רוסאַ	סטאַראַיאַ רוסאַ, לענינגראַדער געגנט	same	region
-V119	P-5-facs_452_tr_1739221802	death	institution vs city	ווארשע	שפּיטאָל	same	institution-bare
-V143	P-5-facs_597_r	death	different place	מימי ביעטש	מימי ביעטש, פלאָרידאָ	same	region
-V147	P-6-facs_57_r_21	death	different place	ברוקלין	ברוקלין, ניו יאָרק	same	region
-V150	P-6-facs_124_tr_1747825116	death	different place	מימי ביעטש	מימי ביעטש, פלאָרידאַ	same	region
-V153	P-6-facs_160_tr_1747825040	death	different place	סט. פאַולאָ	סט. פאַולאָ, בראַזיל	same	region
-V160	P-7-facs_10_r_5	death	different place	מאנטשעסטער	מאַנטשעסטער, ענגלאַנד	same	region
-V162	P-7-facs_56_r	burial	different place	קיביץ דגניה ב'	דגניה ב'	same	gazetteer
-V163	P-7-facs_62_r_7	death	different place	קאָנסטאַנצאַ	קאָנסטאַנצאַ, רומעניע	same	region
-V165	P-7-facs_62_tr_1756359785	death	institution vs city	טשערנאָוויצער יידישן שפּיטאָל	טשערנאָוויץ	same	institution-in-city
+item_id	entry_id	kind	class	edge_place	event_place	proposed	rule	resolved_city	resolved_venue
+V001	P-1-facs_31_r	burial	different place	וויען	וויין	same	orthographic		
+V002	P-1-facs_31_r	death	different place	וויען	וויין	same	orthographic		
+V004	P-1-facs_57_tr_1740521103	death	different place	דענווער	דענווער, קאָלאָראָדאָ	same	region		
+V005	P-1-facs_83_tr_1740521018	death	different place	פראווידענס	פּראָווידענס, ראוד איילאַנד	same	region		
+V006	P-1-facs_98_tr_1740520997	death	institution vs city	לעמבערג	שפּיטאָל אין לעמבערג	keep_both	institution-named-city	לעמבערג	שפּיטאָל אין לעמבערג
+V010	P-1-facs_130_tr_1740521104	death	date only	בראָד	בראָדי	same	gazetteer		
+V011	P-1-facs_138_tr_1740521003	death	event adds a qualifier or region	באָך קריניצאָ	באָך קריניצאָ, מערבגאַליציע	same	region		
+V013	P-1-facs_270_r_2	death	different place	דייטשן האָספּיטאָל	לאָנדאָן	keep_both	institution-apart	לאָנדאָן	דייטשן האָספּיטאָל
+V015	P-1-facs_289_r_3	death	institution vs city	ווילנע	ווילנער שפּיטאָל „משמרת החולים'	keep_both	institution-named-city	ווילנע	ווילנער שפּיטאָל „משמרת החולים'
+V016	P-1-facs_300_tr_1741260418	death	event adds a qualifier or region	סאמבאר	סאָמבאָר, גאַליציע	same	region		
+V020	P-2-facs_87_tr_1744131445	death	different place	מאנטשעסטער	מאַנטשעסטער, ענגלאַנד	same	region		
+V027	P-4-facs_82_tr_1753938284	burial	different place	ברוקלין	ברוקלין, ניו יאָרק	same	region		
+V036	P-4-facs_619_tr_1755030061	death	different place	קאָרדאָוואַ	קאָרדאָוואַ, אַרגענטינע	same	region		
+V103	P-5-facs_423_r_3	death	different place	סומי	סומי, אוקראינע	same	region		
+V117	P-5-facs_442_tr_1739222531	death	different place	סטאַראַיאַ רוסאַ	סטאַראַיאַ רוסאַ, לענינגראַדער געגנט	same	region		
+V119	P-5-facs_452_tr_1739221802	death	institution vs city	ווארשע	שפּיטאָל	keep_both	institution-bare	ווארשע	שפּיטאָל
+V143	P-5-facs_597_r	death	different place	מימי ביעטש	מימי ביעטש, פלאָרידאָ	same	region		
+V147	P-6-facs_57_r_21	death	different place	ברוקלין	ברוקלין, ניו יאָרק	same	region		
+V148	P-6-facs_112_tr_1747825141	death	institution vs city	קליניק פֿון פּראָפ. באַרכאַרדט	בערלין	keep_both	institution-apart	בערלין	קליניק פֿון פּראָפ. באַרכאַרדט
+V150	P-6-facs_124_tr_1747825116	death	different place	מימי ביעטש	מימי ביעטש, פלאָרידאַ	same	region		
+V153	P-6-facs_160_tr_1747825040	death	different place	סט. פאַולאָ	סט. פאַולאָ, בראַזיל	same	region		
+V156	P-6-facs_196_tr_1747825052	death	institution vs city	ראָטשילד שפּיטאָל	פאַריז	keep_both	institution-apart	פאַריז	ראָטשילד שפּיטאָל
+V160	P-7-facs_10_r_5	death	different place	מאנטשעסטער	מאַנטשעסטער, ענגלאַנד	same	region		
+V162	P-7-facs_56_r	burial	different place	קיביץ דגניה ב'	דגניה ב'	same	gazetteer		
+V163	P-7-facs_62_r_7	death	different place	קאָנסטאַנצאַ	קאָנסטאַנצאַ, רומעניע	same	region		
+V165	P-7-facs_62_tr_1756359785	death	institution vs city	טשערנאָוויצער יידישן שפּיטאָל	טשערנאָוויץ	keep_both	institution-named-city	טשערנאָוויץ	טשערנאָוויצער יידישן שפּיטאָל

@@ -44,6 +44,7 @@ PLACE_FROM = {
     "both": "both",          # both true (died one, buried other)
     "other": "other",        # a third place, named in the note
     "no_place": "none",      # the entry really gives no place
+    "keep_both": "city+venue",  # NOT a conflict: city as the place, venue beside it
     "contested": "",         # genuinely disputed -- deliberately NOT resolved
     "unclear": "",
     "both_wrong": "",
@@ -120,11 +121,13 @@ def main() -> int:
             "resolved_place": PLACE_FROM.get(choice, ""),
             "resolved_date": DATE_FROM.get(choice, ""),
             "status": STATUS_FROM.get(choice, "resolved" if choice else ""),
+            "resolved_city": clean(d.get("resolved_city", "")),
+            "resolved_venue": clean(d.get("resolved_venue", "")),
             "note": clean(d.get("note", "")),
             "decided_at": d.get("at", ""),
         })
 
-    rows.sort(key=lambda r: (r["item_id"], r["reviewer"]))
+    rows.sort(key=lambda r: r["item_id"])
     cols = list(rows[0].keys()) if rows else []
     out = Path(args.out)
     with out.open("w", encoding="utf-8", newline="") as fh:

@@ -101,9 +101,25 @@ REGION = ["גאליציע", "גאליציען", "מערבגאליציע", "מז�
 # formula and not a place at all) pass as a place-plus-province.
 FILLER = ["א", "אן", "די", "דער", "אויפן", "אין", "ביי", "נעבן"]
 
-# Institutions a person dies in, which stand inside a city.
-INST = ["שפיטאל", "קראנקענהויז", "סאניטאריום", "סאנאטאריום", "מושב זקנימ",
-        "הקדש", "קליניק", "אלטערס הימ", "אלטער הויז", "הוספיטאל"]
+# Institutions a person dies in, which stand inside a city. Matched per TOKEN,
+# never as a bare substring: "אזיל" (asylum) is inside "בראַזיל" (Brazil), which
+# turned São Paulo into a hospital on the first pass.
+INST = ["שפיטאל", "האספיטאל", "הוספיטאל", "קראנקענהויז", "סאניטאריום",
+        "סאנאטאריום", "הקדש", "קליניק", "לאזארעט"]
+INST_PHRASE = ["מושב זקנימ", "בית החולימ", "אלטערס הימ", "אלטער הויז"]
+
+
+def institution_of(s: str) -> str | None:
+    """The institution word in `s`, or None. Token-level."""
+    toks = norm(s).split()
+    for w in INST:
+        if any(w in t for t in toks):
+            return w
+    n = norm(s)
+    for p in INST_PHRASE:
+        if p in n:
+            return p
+    return None
 
 
 def clean(s: str) -> str:
@@ -169,18 +185,28 @@ def classify(ep: str, vp: str) -> tuple[str, str] | None:
     if qe and qv and qe == qv:
         return ("gazetteer", "same")
 
-    ie, iv = has(INST, ep), has(INST, vp)
-    if ie != iv:
-        # one side is an institution, the other a city. Same fact when the
-        # institution names that city, and still the same when it is bare
-        # ("שפּיטאָל"), since a hospital stands in the city the other side gives.
+    ie, iv = institution_of(ep), institution_of(vp)
+    if bool(ie) != bool(iv):
+        # One side names the venue (a hospital, clinic, old-age home) and the
+        # other the city it stands in. This is NOT a disagreement: it is one
+        # death described at two levels, and the right record keeps BOTH -- the
+        # city as the place, the institution as where in that city. The event
+        # schema has only a `place` field, which is the whole reason these read
+        # as conflicts. So they resolve to `keep_both`, never to a winner.
+        #
+        # Which side is which is mechanical; whether the institution really
+        # stands in that city is not always, so the confidence is carried:
+        #   named  -- the institution names the city (ווילנער שפּיטאָל / ווילנע)
+        #   bare   -- a bare "שפּיטאָל" with a city on the other side
+        #   apart  -- neither names the other (ראָטשילד שפּיטאָל / פאַריז):
+        #             almost certainly right, but the text has not said so.
         inst_s, city_s = (ep, vp) if ie else (vp, ep)
-        city_core = fold(city_s)
-        if city_core and city_core[:4] in fold(inst_s):
-            return ("institution-in-city", "same")
+        city_core = fold(city_s).split(",")[0]
+        if city_core[:4] and city_core[:4] in fold(inst_s):
+            return ("institution-named-city", "keep_both")
         if len(norm(inst_s).split()) == 1:
-            return ("institution-bare", "same")
-        return None
+            return ("institution-bare", "keep_both")
+        return ("institution-apart", "keep_both")
 
     te, tv = set(ne.split()), set(nv.split())
     shared, extra = te & tv, te ^ tv
@@ -233,10 +259,19 @@ def main() -> int:
         if got:
             rule, proposed = got
             rules[rule] += 1
+            # For a keep_both row, say WHICH side is the city and which the
+            # venue, so the resolution can be applied without re-deciding it.
+            city = venue = ""
+            if proposed == "keep_both":
+                if institution_of(r["edge_place"]):
+                    venue, city = clean(r["edge_place"]), clean(r["event_place"])
+                else:
+                    venue, city = clean(r["event_place"]), clean(r["edge_place"])
             out.append({
                 "item_id": item, "entry_id": r["entry_id"], "kind": r["kind"],
-                "class": r["class"], "edge_place": r["edge_place"],
-                "event_place": clean(r["event_place"]), "proposed": proposed, "rule": rule,
+                "class": r["class"], "edge_place": clean(r["edge_place"]),
+                "event_place": clean(r["event_place"]), "proposed": proposed,
+                "rule": rule, "resolved_city": city, "resolved_venue": venue,
             })
         else:
             if not r["event_place"].strip():
