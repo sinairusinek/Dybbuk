@@ -1,0 +1,829 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Zylbercweig Link Review · Round 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<style>
+/* Layout: a single column of work — task rail on top, one item at a time below, answer panel pinned to the item. */
+:root{
+  --ink:#1b1a17; --ink-soft:#56524a; --ink-faint:#8a8378;
+  --paper:#faf8f4; --card:#ffffff; --line:#e3ded3;
+  --accent:#8c3b2e; --accent-soft:#f3e4e0;
+  --ok:#2f6d4f; --ok-soft:#e3f0e8;
+  --warn:#8a6412; --warn-soft:#f7edd6;
+  --blocked:#8c2f3b; --blocked-soft:#f7e2e5;
+  --font-ui:'Inter',system-ui,-apple-system,sans-serif;
+  --font-dis:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-heb:'Frank Ruhl Libre','Times New Roman',serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#f0ece4; --ink-soft:#b3ab9e; --ink-faint:#837b6e;
+  --paper:#15140f; --card:#1e1c17; --line:#312e27;
+  --accent:#e0836f; --accent-soft:#3a221c;
+  --ok:#7fc39b; --ok-soft:#1b2d23;
+  --warn:#d9ad5a; --warn-soft:#2d2415;
+  --blocked:#e0808f; --blocked-soft:#331c21;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --ink:#f0ece4; --ink-soft:#b3ab9e; --ink-faint:#837b6e;
+  --paper:#15140f; --card:#1e1c17; --line:#312e27;
+  --accent:#e0836f; --accent-soft:#3a221c;
+  --ok:#7fc39b; --ok-soft:#1b2d23;
+  --warn:#d9ad5a; --warn-soft:#2d2415;
+  --blocked:#e0808f; --blocked-soft:#331c21;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-family:var(--font-dis);font-size:1.4rem;font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.sub{color:var(--ink-soft);font-size:.86rem;margin:2px 0 0}
+
+/* header */
+header{padding-block:18px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+label.lb{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-faint);font-weight:600}
+select,input,textarea,button{font-family:inherit;font-size:.9rem;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+textarea{width:100%;min-height:64px;resize:vertical;line-height:1.5}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.cand:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* task rail */
+.rail{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-block:14px}
+@media (max-width:620px){.rail{grid-template-columns:1fr}}
+.tab{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.tab .tn{font-family:var(--font-dis);font-weight:700;font-size:.93rem}
+.tab .td{font-size:.76rem;color:var(--ink-soft);font-weight:400;line-height:1.35}
+.tab .tc{font-size:.72rem;color:var(--ink-faint);font-variant-numeric:tabular-nums;font-weight:600}
+
+/* progress */
+.prog{display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--ink-soft);margin-block:10px;flex-wrap:wrap}
+.bar{flex:1;min-width:90px;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:3px;transition:width .25s}
+.nums{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+
+/* item card */
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-block:12px}
+.itop{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.iid{font-family:var(--font-dis);font-weight:700;font-size:1.05rem}
+.men{font-family:var(--font-heb);font-size:1.5rem;font-weight:700;direction:rtl;unicode-bidi:isolate}
+.pill{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--line);color:var(--ink-soft)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.sec{margin-block:12px}
+.sech{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-faint);font-weight:700;margin-bottom:5px}
+.heb{font-family:var(--font-heb);direction:rtl;unicode-bidi:isolate;font-size:1.08rem;line-height:1.75;text-align:right}
+.quote{border-right:3px solid var(--accent);padding:8px 12px 8px 10px;background:var(--paper);border-radius:0 7px 7px 0}
+.entry{max-height:230px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--paper)}
+.entry.open{max-height:none}
+.more{background:none;border:none;color:var(--accent);padding:4px 0;font-size:.8rem;text-decoration:underline}
+mark{background:var(--accent-soft);color:inherit;font-weight:700;padding:0 1px;border-radius:2px}
+
+/* candidates */
+.cands{display:flex;flex-direction:column;gap:7px}
+.cand{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 11px;cursor:pointer}
+.cand:hover{border-color:var(--accent)}
+.cand[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.cand.host{border-style:dashed;border-color:var(--accent)}
+.cand.host[aria-pressed="true"]{border-style:solid}
+.cand .ch{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.cand .cn{font-family:var(--font-heb);direction:rtl;unicode-bidi:isolate;font-size:1.12rem;font-weight:700;min-width:0}
+.cand .cid{font-size:.7rem;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.cand .cy{font-size:.78rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chip{font-size:.71rem;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:2px 7px;color:var(--ink-soft)}
+.chip.sh{background:var(--ok-soft);border-color:var(--ok-soft);color:var(--ok)}
+
+/* answer panel */
+.ans{border-top:2px solid var(--line);margin-top:14px;padding-top:13px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.88rem}
+.opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.hint{font-size:.78rem;color:var(--ink-soft);margin-top:5px}
+.hubpick{position:relative;flex:1;min-width:200px}
+.hubpick input{width:100%}
+.hits{position:absolute;z-index:30;left:0;right:0;top:100%;margin-top:3px;background:var(--card);border:1px solid var(--line);
+  border-radius:9px;max-height:240px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.hit{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:7px 10px;cursor:pointer;font-weight:400}
+.hit:last-child{border-bottom:none}
+.hit:hover,.hit.sel{background:var(--accent-soft)}
+.hit .hn{font-family:var(--font-heb);direction:rtl;unicode-bidi:isolate;font-size:1.04rem;font-weight:700}
+.hit .hm{font-size:.71rem;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.chosen{display:inline-flex;gap:7px;align-items:center;background:var(--ok-soft);color:var(--ok);border-radius:7px;padding:5px 9px;font-size:.84rem;font-weight:600}
+.chosen .x{background:none;border:none;color:inherit;cursor:pointer;font-size:1rem;padding:0 2px;font-weight:700}
+
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff;padding:9px 18px}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:none}
+.save{font-size:.78rem;color:var(--ok);font-weight:600}
+.save.err{color:var(--blocked)}
+
+.note{background:var(--warn-soft);border:1px solid var(--warn);border-radius:9px;padding:11px 13px;font-size:.85rem;margin-block:12px}
+.note b{color:var(--warn)}
+.block{background:var(--blocked-soft);border:1px solid var(--blocked);border-radius:9px;padding:11px 13px;font-size:.85rem}
+.block b{color:var(--blocked)}
+.empty{text-align:center;padding:40px 18px;color:var(--ink-soft)}
+.empty h2{font-family:var(--font-dis);color:var(--ink);margin:0 0 6px}
+table.mx{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+table.mx th,table.mx td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+table.mx th{background:var(--paper);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint)}
+table.mx td.no{background:var(--blocked-soft);color:var(--blocked);font-weight:700}
+table.mx td.yes{color:var(--ok);font-weight:600}
+.foot{font-size:.78rem;color:var(--ink-faint);margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
+/* carry-over */
+.carry{background:var(--ok-soft);border:1px solid var(--ok);border-radius:9px;padding:10px 12px;
+  font-size:.85rem;line-height:1.5;margin-bottom:11px}
+.carry b{color:var(--ok)}
+
+/* save-state gate */
+.gate{border-radius:10px;padding:11px 14px;margin-block:12px;font-size:.88rem;line-height:1.5}
+.gate.wait{background:var(--line);color:var(--ink-soft)}
+.gate.bad{background:var(--blocked-soft);border:2px solid var(--blocked);color:var(--ink)}
+.gate.bad b{color:var(--blocked)}
+.gate.warn2{background:var(--warn-soft);border:1px solid var(--warn);color:var(--ink)}
+.gate.warn2 b{color:var(--warn)}
+.gate button{margin-left:6px;padding:4px 10px;font-size:.82rem}
+
+/* how-to */
+.howto{margin-block:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px}
+.howto>summary{cursor:pointer;font-family:var(--font-dis);font-weight:700;font-size:.95rem;list-style:none}
+.howto>summary::-webkit-details-marker{display:none}
+.howto>summary::before{content:"\25BE  ";color:var(--ink-faint)}
+.howto:not([open])>summary::before{content:"\25B8  "}
+.howto ol{margin:9px 0 0;padding-left:20px}
+.howto li{margin:4px 0;font-size:.88rem;color:var(--ink-soft);line-height:1.5}
+.howto li b{color:var(--ink)}
+.howto .note{margin:9px 0 0;font-size:.82rem;color:var(--ink-faint);line-height:1.5}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div>
+    <h1>Zylbercweig Link Review · Round 2</h1>
+    <p class="sub">Blind second pass for the ESWC submission — 165 items, three tasks. Due Tuesday 8 December.</p>
+  </div>
+  <div class="who">
+    <label class="lb" for="rev">Reviewer</label>
+    <select id="rev"><option value="">Choose your name…</option></select>
+  </div>
+</header>
+
+<details class="howto" open>
+  <summary>How this works</summary>
+  <ol>
+    <li><b>Pick your name</b> top right. Everything you answer is saved under it as you go — no submit button, and you can close the page and come back.</li>
+    <li><b>Watch for a red or yellow bar</b> at the top. No bar means every answer has reached the project. A bar means some have not — follow what it says, and tell Sinai if a red one keeps coming back.</li>
+    <li><b>Choose a task</b> from the three cards. Each queue shows only what you have left — an item you answer drops out of it. <b>See answered</b> at the bottom brings them back if you want to change one.</li>
+    <li><b>Read the entry text</b> on each card. The mention being asked about is highlighted; the candidates below it are people who already have a hub in the graph.</li>
+    <li><b>Click the person</b> the mention refers to, then <b>pick a label</b>. If the mention is the entry's own subject, use the dashed <b>&ldquo;the entry subject&rdquo;</b> card — the retriever does not offer them, but they are often the right answer.</li>
+    <li><b>In task 2, a click asks one more question:</b> is this mention that person, or a <b>relative</b> of them? Both are common and the page cannot tell them apart, so it asks instead of guessing. If the entry mentions someone with no family tie at all — a colleague, an author, a critic — use <b>No family link</b> under question 2.</li>
+    <li><b>Unsure is a real answer.</b> Use &ldquo;Can&rsquo;t tell&rdquo; rather than guessing, and put what made it hard in the notes box.</li>
+  </ol>
+  <p class="note">Task&nbsp;1 is a blind re-label: it never shows you round&nbsp;1&rsquo;s answer, and it hides any item you labelled yourself the first time. That is what lets us measure agreement, so please don&rsquo;t compare notes with each other on task&nbsp;1 items.</p>
+</details>
+
+<div id="bar" class="gate" hidden></div>
+
+<div id="boot" class="empty"><h2>Loading the queue…</h2><p>165 items and 2,975 person hubs.</p></div>
+
+<main id="app" hidden>
+  <div class="rail" role="tablist" id="rail"></div>
+  <div class="prog"><span id="ptxt">—</span><span class="bar"><i id="pbar" style="width:0%"></i></span><span class="nums" id="pnum"></span></div>
+  <div id="stage"></div>
+</main>
+
+<p class="foot">Answers save as you go, one row per reviewer per item — two people answering the same item never overwrite each other. Task&nbsp;1 is blind: it hides the round-1 answer and any item you labelled the first time.</p>
+</div>
+
+<script>
+const PEOPLE = ["Ruthie","Judith","Sinai","Maty","Noa","Bella"];
+const TASKS = [
+  {k:"agreement", n:"1 · Agreement", d:"Relabel blind. What is this mention?", blind:true},
+  {k:"hubsearch", n:"2 · Hub search", d:"Does this person have a hub, or a relative with one?", blind:false},
+  {k:"family",    n:"3 · Family links", d:"Is the extracted relation type and direction right?", blind:false}
+];
+const KIN = ["parent","child","sibling","spouse","other"];
+const DEC = [
+  {v:"same",       l:"Same as candidate"},
+  {v:"kin",        l:"Relative of candidate"},
+  {v:"new",        l:"Person with no entry"},
+  {v:"not_person", l:"Not a person"},
+  {v:"unsure",     l:"Can't tell"}
+];
+
+let DATA=null, HUBS=[], db=null, me="", task="agreement", idx=0, mine={}, draft={}, saveT=null;
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- eligibility: the whole point of the exercise ---------- */
+function blockedFor(item, who){
+  const t = item.tasks.agreement;
+  if(!t) return null;
+  if((t.exclude||[]).includes(who)) return "you labelled this item in round 1";
+  return null;
+}
+// Items in task 1 that ALSO appear in task 2/3, where the round-1 answer is on screen.
+function leaks(item){ return !!item.tasks.agreement && (!!item.tasks.hubsearch || !!item.tasks.family); }
+
+/* ---------- the coverage gap ----------
+   These 22 task-1 items are the ones with no round-2 label from a human other than
+   their round-1 labeller -- all 22 were labelled by Judith in round 1, so she is
+   excluded from them and nobody else has reached them. Finishing exactly these
+   closes Tomer's round-1-vs-round-2 coverage (53 of 75 -> 75 of 75).
+   GAP_ONLY names the reviewers whose task-1 queue is narrowed to this set, so that
+   person is not asked to pick 22 items out of 75 by hand. Everyone else still gets
+   their full eligible queue; emptying GAP_ONLY restores the normal behaviour for all. */
+const GAP_ITEMS = ["R2-0026","R2-0030","R2-0031","R2-0073","R2-0079","R2-0106",
+  "R2-0132","R2-0153","R2-0157","R2-0158","R2-0164","R2-0180","R2-0200","R2-0213",
+  "R2-0228","R2-0237","R2-0239","R2-0243","R2-0253","R2-0261","R2-0282","R2-0293"];
+const GAP_ONLY = ["Noa"];
+const gapOnlyFor = who => GAP_ONLY.includes(who);
+
+function listFor(t, who){
+  const out=[];
+  for(const id of Object.keys(DATA.items).sort()){
+    const it=DATA.items[id];
+    if(!it.tasks[t]) continue;
+    if(t==="agreement" && blockedFor(it,who)) continue;
+    // a gap-only reviewer sees just the coverage gap in task 1; tasks 2 and 3 are unchanged
+    if(t==="agreement" && gapOnlyFor(who) && !GAP_ITEMS.includes(id)) continue;
+    // blind-first: don't show a leaking item in task 2/3 until this person has given task 1 a blind label.
+    // A gap-only reviewer can never reach a task-1 item outside their assigned set, so holding its
+    // task 2/3 twin would strand it for good: there is no blindness left to protect once the item is
+    // not theirs to label, so treat it as if they were excluded from it.
+    if(t!=="agreement" && leaks(it) && !blockedFor(it,who)
+       && !(gapOnlyFor(who) && !GAP_ITEMS.includes(id))
+       && !mine["agreement|"+id]) continue;
+    out.push(id);
+  }
+  return out;
+}
+
+// The working queue: eligible items this person has NOT answered yet.
+// listFor() stays the full eligible set, so counters still read "n of 75".
+let showDone=false;
+function queue(t, who){
+  const all=listFor(t,who);
+  if(showDone) return all;
+  const open=all.filter(id=>!mine[t+"|"+id]);
+  return open.length?open:all;   // nothing open -> show all, so review stays possible
+}
+
+/* ---------- storage ----------
+   An answer counts as saved ONLY when the server has acknowledged it.
+   dbState: "waiting" until use("db") resolves, then "ready" or "down".
+   Anything not yet acknowledged sits in the outbox, which is mirrored to
+   localStorage so a closed tab does not lose work, and is retried. */
+let dbState="waiting", outbox={}, retryT=null;
+const OBKEY=()=>"zyl_outbox_"+me;
+
+function loadOutbox(){
+  outbox={}; if(!me) return;
+  try{ const raw=localStorage.getItem(OBKEY()); if(raw) outbox=JSON.parse(raw)||{}; }catch(_){ outbox={}; }
+}
+function saveOutbox(){ try{ localStorage.setItem(OBKEY(),JSON.stringify(outbox)); }catch(_){ } }
+function pendingCount(){ return Object.keys(outbox).length; }
+
+async function connect(){
+  db = await claude.use("db");
+  dbState = db ? "ready" : "down";
+  if(!db){ banner(); return; }
+  try{
+    const snap = await db.collection("answers").get();
+    snap.docs.forEach(d=>{ const v=d.data(); if(v && v.reviewer===me) mine[v.task+"|"+v.item]=v; });
+  }catch(e){ dbState="down"; }
+  banner();
+  flushOutbox();
+}
+
+function key(){ return task+"__"+cur()+"__"+me; }
+
+// Returns true only if the server acknowledged the write.
+async function persist(body){
+  const k = task+"__"+body.item+"__"+me;
+  outbox[k]=body; saveOutbox();
+  if(dbState!=="ready"){
+    flash("NOT SAVED — kept on this device, see the warning above","err");
+    banner(); return false;
+  }
+  try{
+    await db.collection("answers").doc(k).set(body);
+    delete outbox[k]; saveOutbox();
+    mine[task+"|"+body.item]=body;          // only now is it really answered
+    flash("Saved"); banner(); return true;
+  }catch(e){
+    const code=(e&&e.code)||"error";
+    flash("NOT SAVED ("+code+") — kept on this device, will retry","err");
+    scheduleRetry(); banner(); return false;
+  }
+}
+
+function scheduleRetry(){ clearTimeout(retryT); retryT=setTimeout(flushOutbox,8000); }
+
+async function flushOutbox(){
+  if(dbState!=="ready" || !pendingCount()) return;
+  let sent=0, failed=0;
+  for(const k of Object.keys(outbox)){
+    try{
+      await db.collection("answers").doc(k).set(outbox[k]);
+      const b=outbox[k]; mine[b.task+"|"+b.item]=b;
+      delete outbox[k]; sent++;
+    }catch(e){ failed++; }
+  }
+  saveOutbox();
+  if(sent) flash("Recovered "+sent+" answer"+(sent===1?"":"s")+" from this device");
+  if(failed) scheduleRetry();
+  banner(); render();
+}
+
+function flash(t,c){ const el=$("#save"); if(!el) return; el.textContent=t; el.className="save"+(c?" "+c:""); }
+
+// A standing, unmissable statement of whether answers are reaching the server.
+function banner(){
+  const el=$("#bar"); if(!el) return;
+  const p=pendingCount();
+  if(dbState==="waiting"){
+    el.className="gate wait"; el.hidden=false;
+    el.innerHTML=`<b>Connecting…</b> Please wait before answering — the page is still reaching the server.`;
+    return;
+  }
+  if(dbState==="down"){
+    el.className="gate bad"; el.hidden=false;
+    el.innerHTML=`<b>Your answers are NOT being saved.</b> The page cannot reach the database, so nothing you
+      answer now reaches the project${p?` — <b>${p} answer${p===1?"":"s"}</b> ${p===1?"is":"are"} being held on this computer`:""}.
+      Please <b>reload the page</b>; if this message comes back, tell Sinai before doing more work.
+      Do not close this tab — held answers are sent automatically once the connection returns.`;
+    return;
+  }
+  if(p){
+    el.className="gate warn2"; el.hidden=false;
+    el.innerHTML=`<b>${p} answer${p===1?"":"s"} not yet sent.</b> Being retried — keep this tab open.
+      <button class="ghost" id="retrynow">Retry now</button>`;
+    const b=$("#retrynow"); if(b) b.onclick=flushOutbox;
+    return;
+  }
+  el.hidden=true;
+}
+
+/* ---------- hub picker ---------- */
+let hubSel=-1;
+function searchHubs(q){
+  q=q.trim(); if(!q) return [];
+  const qn=q.replace(/[֑-ׇ]/g,""), isId=/^(hub-)?d?\d+$/i.test(q);
+  const out=[];
+  for(const h of HUBS){
+    const nm=(h.name||"").replace(/[֑-ׇ]/g,""), sf=(h.s||"").replace(/[֑-ׇ]/g,"");
+    let sc=-1;
+    if(isId && h.id.toLowerCase().includes(q.toLowerCase().replace(/^hub-/,""))) sc=100;
+    else if(nm.startsWith(qn)) sc=90;
+    else if(nm.includes(qn)) sc=70;
+    else if(sf.includes(qn)) sc=50;
+    if(sc>0) out.push([sc+(h.e?2:0),h]);
+  }
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,40).map(x=>x[1]);
+}
+function hubPicker(field, label){
+  const d=draft[field]||"";
+  if(d) return `<span class="chosen">${esc(hubName(d))} <span class="cid">${esc(d)}</span>
+    <button class="x" data-clear="${field}" title="Clear" aria-label="Clear ${esc(label)}">×</button></span>`;
+  return `<span class="hubpick"><input id="hp_${field}" data-hp="${field}" placeholder="${esc(label)} — type a name or hub id"
+    autocomplete="off" aria-label="${esc(label)}"><span id="hits_${field}"></span></span>`;
+}
+function hubName(id){ const h=HUBS.find(x=>x.id===id); return h?h.name:id; }
+
+/* ---------- carry-over: derive tasks 2 and 3 from a decisive task-1 answer ----------
+   Entailment runs one way only (task 1 -> 2,3) and only for answers that
+   settle the question. 'new' without a relative and 'unsure' settle nothing.
+   This fills the draft and explains itself; the reviewer still presses Save. */
+function derive(it, t){
+  const a = mine["agreement|"+it.item];
+  if(!a || !a.decision) return null;
+  const d=a.decision, tgt=a.target_hub_id||"", kin=a.kin_relation||"";
+  const nameOf = h => h?hubName(h):"";
+
+  if(t==="hubsearch"){
+    if(d==="same" && tgt)
+      return {fields:{has_hub_id:tgt, no_hub:false, no_family:false, pick_role:"", relative_of_hub_id:"", relation:""},
+              why:`you said in task 1 that this is <b>${esc(nameOf(tgt))}</b> — so that is their hub`};
+    if(d==="kin" && tgt && kin)
+      return {fields:{has_hub_id:"", no_hub:false, no_family:false, pick_role:"", relative_of_hub_id:tgt, relation:kin},
+              why:`you said in task 1 that they are the <b>${esc(kin)}</b> of <b>${esc(nameOf(tgt))}</b>`};
+    if(d==="not_person")
+      return {fields:{has_hub_id:"", no_hub:true, no_family:false, pick_role:"", relative_of_hub_id:"", relation:""},
+              why:`you said in task 1 that this is not a person`};
+    return null;   // 'new' still needs the relative question; 'unsure' settles nothing
+  }
+
+  if(t==="family"){
+    const rec=(it.tasks.family&&it.tasks.family.extracted_relation)||"";
+    if(d==="kin" && kin){
+      if(rec && kin===rec)
+        return {fields:{relation_correct:"yes", correct_relation:""},
+                why:`you said in task 1 they are the <b>${esc(kin)}</b>, which is what was recorded`};
+      if(rec)
+        return {fields:{relation_correct:"wrong_type", correct_relation:kin},
+                why:`you said in task 1 they are the <b>${esc(kin)}</b>, but <b>${esc(rec)}</b> was recorded`};
+    }
+    if(d==="not_person")
+      return {fields:{relation_correct:"not_family", correct_relation:""},
+              why:`you said in task 1 that this is not a person`};
+    if(d==="same")
+      return {fields:{relation_correct:"not_family", correct_relation:""},
+              why:`you said in task 1 this is the same person, not a relative`};
+    return null;
+  }
+  return null;
+}
+
+// Applied once per item, so a reviewer who edits the suggestion keeps their edit.
+let derivedFor="";
+function applyDerived(it){
+  if(task==="agreement") return null;
+  const tag=task+"|"+it.item;
+  const dv=derive(it,task);
+  if(!dv) return null;
+  if(mine[tag]) return null;               // already answered: never overwrite
+  if(derivedFor!==tag){
+    Object.assign(draft, dv.fields);
+    derivedFor=tag;
+  }
+  return dv;
+}
+
+/* ---------- render ---------- */
+function cur(){ const l=queue(task,me); return l[Math.min(idx,l.length-1)]; }
+
+function render(){
+  if(!me){ $("#stage").innerHTML=`<div class="empty"><h2>Choose your name to begin</h2>
+    <p>Each person sees only the items they are allowed to judge.</p>${matrix()}</div>`;
+    $("#rail").innerHTML=""; $("#ptxt").textContent="—"; $("#pnum").textContent=""; $("#pbar").style.width="0%"; return; }
+  rail();
+  const all=listFor(task,me), list=queue(task,me), id=list[Math.min(idx,list.length-1)];
+  const done=all.filter(x=>mine[task+"|"+x]).length;
+  $("#ptxt").textContent=TASKS.find(t=>t.k===task).d;
+  $("#pnum").textContent=`${done} / ${all.length} answered`;
+  $("#pbar").style.width=(all.length?done/all.length*100:0)+"%";
+  if(!id){ $("#stage").innerHTML=blockedPanel(all); return; }
+  draft = Object.assign({}, mine[task+"|"+id]||{});
+  $("#stage").innerHTML = card(DATA.items[id], list);
+  wire();
+}
+
+function rail(){
+  $("#rail").innerHTML = TASKS.map(t=>{
+    const l=listFor(t.k,me), d=l.filter(x=>mine[t.k+"|"+x]).length;
+    return `<button class="tab" role="tab" aria-selected="${t.k===task}" data-task="${t.k}">
+      <span class="tn">${esc(t.n)}</span><span class="td">${esc(t.d)}</span>
+      <span class="tc">${d} of ${l.length} answered</span></button>`;
+  }).join("");
+}
+
+function matrix(){
+  const rows=PEOPLE.map(p=>{
+    const c=TASKS.map(t=>{
+      const all=Object.keys(DATA.items).filter(i=>DATA.items[i].tasks[t.k]);
+      if(t.k!=="agreement") return `<td class="yes">all ${all.length}</td>`;
+      if(gapOnlyFor(p)) return `<td class="yes">${GAP_ITEMS.length} assigned</td>`;
+      const bad=all.filter(i=>blockedFor(DATA.items[i],p)).length;
+      return bad ? `<td class="no">blocked on ${bad} of ${all.length}</td>` : `<td class="yes">all ${all.length}</td>`;
+    }).join("");
+    return `<tr><th>${esc(p)}</th>${c}</tr>`;
+  }).join("");
+  return `<table class="mx"><thead><tr><th>Reviewer</th>${TASKS.map(t=>`<th>${esc(t.n)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function blockedPanel(list){
+  const t=TASKS.find(x=>x.k===task);
+  if(task==="agreement"){
+    const n=Object.keys(DATA.items).filter(i=>DATA.items[i].tasks.agreement&&blockedFor(DATA.items[i],me)).length;
+    if(n) return `<div class="empty"><h2>Nothing here for you</h2>
+      <div class="block"><b>You are blocked on ${n} of these items</b> because you labelled them in round 1.
+      Relabelling your own work measures memory, not agreement. ${n===75?"All 75 of this task's items are yours — go to task 2 or 3.":"The rest are answered."}</div></div>`;
+  }
+  const pend=Object.keys(DATA.items).filter(i=>DATA.items[i].tasks[task]&&leaks(DATA.items[i])&&!blockedFor(DATA.items[i],me)
+    &&!(gapOnlyFor(me)&&!GAP_ITEMS.includes(i))&&!mine["agreement|"+i]).length;
+  if(pend) return `<div class="empty"><h2>Task 1 first</h2><div class="note">
+    <b>${pend} item${pend===1?"":"s"} held back.</b> ${pend===1?"It appears":"They appear"} in task 1 too, and this screen shows the round-1 answer.
+    Seeing it would spoil your blind label. Finish ${pend===1?"that item":"those items"} in task 1 and ${pend===1?"it":"they"} will appear here.</div></div>`;
+  return `<div class="empty"><h2>All done — ${esc(t.n)}</h2><p>Every item you can judge in this task is answered. Thank you.</p>
+    <p><button class="ghost" data-showdone="1">Look back over my answers</button></p></div>`;
+}
+
+function card(it, list){
+  const t=task;
+  let head=`<div class="item"><div class="itop">
+    <span class="iid">${esc(it.item)}</span>
+    <span class="men">${esc(it.mention_name)}</span>
+    ${it.gender?`<span class="pill">${esc(it.gender)}</span>`:""}
+    ${it.volume?`<span class="pill">vol ${esc(it.volume)}</span>`:""}
+    ${t==="agreement"?'<span class="pill acc">blind</span>':""}
+    <span class="pill">${idx+1} of ${list.length}${showDone?"":" left"}</span>
+    ${mine[t+"|"+it.item]?'<span class="pill acc">answered</span>':""}</div>`;
+
+  // A gap-only reviewer gets a narrowed task-1 queue; say so, so a short queue never
+  // reads as a page that has lost items.
+  if(t==="agreement" && gapOnlyFor(me))
+    head+=`<div class="note"><b>Your task&nbsp;1 is these ${GAP_ITEMS.length} items only.</b>
+      They are the ones no second reviewer has reached, so your label is what completes the
+      comparison. The other 53 already have one and are not shown to you.</div>`;
+
+  // the sentence
+  head+=`<div class="sec"><div class="sech">The sentence that mentions ${esc(it.mention_name)}</div>
+    <div class="heb quote">${markup(it.tasks[t]&&it.tasks[t].relation_sentence||it.relation_sentence,it.mention_name)}</div></div>`;
+
+  // host entry
+  head+=`<div class="sec"><div class="sech">Host entry — ${it.host_heading?esc(it.host_heading):"(organisation, no person entry)"} ${it.host_hub_id?`<span class="cid">${esc(it.host_hub_id)}</span>`:""}</div>`;
+  if(it.host_entry) head+=`<div class="heb entry" id="ent">${markup(it.host_entry,it.mention_name)}</div>
+    <button class="more" id="expand">Show the whole entry</button>`;
+  else head+=`<div class="hint">No person entry — the host is an organisation, so the sentence above is all the text there is.</div>`;
+  head+=`</div>`;
+
+  if(it.in_entry_full_form)
+    head+=`<div class="sec"><div class="sech">Full form found in the entry</div><div class="heb">${esc(it.in_entry_full_form)}</div></div>`;
+
+  // per-task extras (never shown in task 1)
+  if(t==="family"){
+    const f=it.tasks.family;
+    head+=`<div class="sec"><div class="sech">What the extractor recorded</div>
+      <div class="row"><span class="pill warn">${esc(f.extracted_relation)}</span>
+      <span class="hint" style="margin:0">— i.e. ${esc(it.mention_name)} is the <b>${esc(f.extracted_relation)}</b> of ${esc(it.host_heading||"the entry subject")}</span></div>`;
+    if(f.round1_decision) head+=`<div class="hint">Round 1 called this <b>${esc(f.round1_decision)}</b>${f.round1_target?` → ${esc(f.round1_target)} (${esc(hubName(f.round1_target))})`:""}.</div>`;
+    head+=`</div>`;
+  }
+  if(t==="hubsearch"){
+    const h=it.tasks.hubsearch;
+    head+=`<div class="sec"><div class="sech">Round 1 called this a person with no entry</div>`;
+    if(h.round1_note) head+=`<div class="heb quote" style="font-size:.98rem">${esc(h.round1_note)}</div>`;
+    else head+=`<div class="hint">No note was left.</div>`;
+    head+=`</div>`;
+  }
+
+  // candidates — task 1 and 2 only
+  if(t!=="family" && (it.candidates.length||it.host_card)){
+    head+=`<div class="sec"><div class="sech">${t==="agreement"?"Candidates":"Candidates (you may also search all hubs below)"}</div>`;
+    // The entry subject. The retriever blocks on the mention's own surname, so the host —
+    // usually the likeliest referent for a family mention — is normally absent from its list.
+    if(it.host_card && !it.host_is_candidate){
+      const c=it.host_card;
+      head+=`<div class="cands" style="margin-bottom:7px"><button class="cand host" data-hub="${esc(c.hub_id)}" aria-pressed="${draft.target_hub_id===c.hub_id}">
+        <span class="ch"><span class="pill acc">the entry subject</span><span class="cn">${esc(c.heading)}</span>
+          <span class="cy">${c.birth||c.death?`${esc(c.birth||"?")}–${esc(c.death||"?")}`:"dates unknown"}</span>
+          <span class="cid">${esc(c.hub_id)}</span>
+          ${c.has_entry?'<span class="pill ok">has entry</span>':""}</span>
+        <span class="chips"><span class="chip sh">whose entry this mention appears in — the retriever did not offer them</span></span>
+      </button></div>`;
+    }
+    head+=`<div class="cands">`+it.candidates.map(c=>`
+      <button class="cand" data-hub="${esc(c.hub_id)}" aria-pressed="${draft.target_hub_id===c.hub_id}">
+        <span class="ch"><span class="cn">${esc(c.heading)}</span>
+          <span class="cy">${c.birth||c.death?`${esc(c.birth||"?")}–${esc(c.death||"?")}`:"dates unknown"}</span>
+          <span class="cid">${esc(c.hub_id)}</span>
+          ${c.has_entry?'<span class="pill ok">has entry</span>':'<span class="pill">no entry</span>'}</span>
+        ${(c.chips.length||c.orgs.length)?`<span class="chips">${c.chips.map(x=>`<span class="chip sh">${esc(x)}</span>`).join("")}${c.orgs.slice(0,3).map(o=>`<span class="chip">${esc(o)}</span>`).join("")}</span>`:""}
+      </button>`).join("")+`</div></div>`;
+  }
+
+  return head + answer(it) + nav(list) + `</div>`;
+}
+
+function answer(it){
+  const dv=applyDerived(it);
+  let h=`<div class="ans">`;
+  if(dv) h+=`<div class="carry"><b>Filled in from your task&nbsp;1 answer</b> — ${dv.why}.
+    Check it and press Save, or change it below.</div>`;
+  h+=`<div class="sech">Your answer</div>`;
+  if(task==="agreement"){
+    h+=`<div class="opts">`+DEC.map(d=>`<button class="opt" data-dec="${d.v}" aria-pressed="${draft.decision===d.v}">${esc(d.l)}</button>`).join("")+`</div>`;
+    if(draft.decision==="same") h+=`<div class="hint">${draft.target_hub_id?`Chosen: <b>${esc(hubName(draft.target_hub_id))}</b> — ${esc(draft.target_hub_id)}`:"Now click the candidate above who this is."}</div>`;
+    if(draft.decision==="kin"){
+      const who = draft.target_hub_id ? hubName(draft.target_hub_id) : "";
+      h+=`<div class="hint">${who?`<b>${esc(it.mention_name)}</b> is a relative of <b>${esc(who)}</b>`:"Click the person above they are related to,"} — say how:</div>
+      <div class="row">`+KIN.map(k=>`<button class="opt" data-kin="${k}" aria-pressed="${draft.kin_relation===k}">${esc(it.mention_name)} is their ${esc(k)}</button>`).join("")+`</div>`;
+    }
+  }
+  if(task==="hubsearch"){
+    // A candidate click sets pick_role and nothing else: the reviewer says which of the two
+    // questions it answers before anything is recorded.
+    if(draft.pick_role)
+      h+=`<div class="note"><b>You clicked ${esc(hubName(draft.pick_role))}.</b> Which is it?
+        <div class="row">
+          <button class="opt" data-role="is">${esc(it.mention_name)} <b>is</b> this person</button>
+          <button class="opt" data-role="kin">${esc(it.mention_name)} is a <b>relative</b> of this person</button>
+        </div></div>`;
+    h+=`<div class="sech" style="margin-top:4px">1 · Does this person have a hub after all?</div>
+      <div class="row">${hubPicker("has_hub_id","Their own hub")}
+      <button class="opt" data-flag="no_hub" aria-pressed="${draft.no_hub?true:false}">No hub — genuinely new</button></div>
+      <div class="sech" style="margin-top:12px">2 · Are they a relative of someone with a hub?</div>
+      <div class="row">${hubPicker("relative_of_hub_id","The relative's hub")}
+      <button class="opt" data-flag="no_family" aria-pressed="${draft.no_family?true:false}">No family link</button></div>`;
+    if(draft.relative_of_hub_id)
+      h+=`<div class="row">`+KIN.map(k=>`<button class="opt" data-kin="${k}" aria-pressed="${draft.relation===k}">${esc(it.mention_name)} is their ${esc(k)}</button>`).join("")+`</div>`;
+    if(draft.has_hub_id&&draft.has_hub_id===it.host_hub_id)
+      h+=`<div class="note"><b>Check this one.</b> You have said this mention <b>is</b> the subject of
+        the entry it appears in. That is sometimes right, but a mention inside someone's entry is
+        far more often a relative or a colleague. If you meant the relation, set it under 2 instead.</div>`;
+  }
+  if(task==="family"){
+    const f=it.tasks.family;
+    h+=`<div class="opts">
+      <button class="opt" data-rc="yes" aria-pressed="${draft.relation_correct==="yes"}">Correct as recorded</button>
+      <button class="opt" data-rc="wrong_type" aria-pressed="${draft.relation_correct==="wrong_type"}">Wrong relation</button>
+      <button class="opt" data-rc="wrong_direction" aria-pressed="${draft.relation_correct==="wrong_direction"}">Right relation, reversed</button>
+      <button class="opt" data-rc="not_family" aria-pressed="${draft.relation_correct==="not_family"}">Not a family link</button>
+      <button class="opt" data-rc="unsure" aria-pressed="${draft.relation_correct==="unsure"}">Can't tell</button></div>`;
+    if(draft.relation_correct==="wrong_type"||draft.relation_correct==="wrong_direction")
+      h+=`<div class="hint">It should be:</div><div class="row">`+KIN.map(k=>`<button class="opt" data-cr="${k}" aria-pressed="${draft.correct_relation===k}">${esc(it.mention_name)} is the ${esc(k)}</button>`).join("")+`</div>`;
+  }
+  h+=`<div class="sec"><div class="sech">Note ${task!=="agreement"?"— write a hub as <code>HUB-D123</code> or a new person as <code>NEW:name</code>":"(optional)"}</div>
+    <textarea id="note" placeholder="${task==="agreement"?"Why, if it is not obvious":"Your reasoning, and any hub id the picker could not find"}">${esc(draft.notes||"")}</textarea></div>`;
+  return h+`</div>`;
+}
+
+function nav(list){
+  const ready = task==="agreement" ? (draft.decision && !(["same","kin"].includes(draft.decision)&&!draft.target_hub_id) && !(draft.decision==="kin"&&!draft.kin_relation))
+    : task==="family" ? !!draft.relation_correct
+    : !draft.pick_role && !!(draft.has_hub_id||draft.relative_of_hub_id||draft.no_hub||draft.no_family);
+  const canSave = dbState==="ready";
+  return `<div class="nav">
+    <button class="ghost" id="revisit">${showDone?"Back to unanswered":"See answered"}</button>
+    <button class="ghost" id="prev"${idx<=0?" disabled":""}>← Previous</button>
+    <button class="primary" id="next"${ready&&canSave?"":" disabled"}>${mine[task+"|"+cur()]?"Update and next":"Save and next"} →</button>
+    <button class="ghost" id="skip">Skip for now</button>
+    <span class="save" id="save"></span>
+    ${!canSave?`<span class="hint" style="margin:0">${dbState==="waiting"?"Connecting to the server…":"Not connected — see the warning above"}</span>`
+      :ready?"":`<span class="hint" style="margin:0">${esc(need())}</span>`}</div>`;
+}
+function need(){
+  if(task==="agreement"){
+    if(!draft.decision) return "Pick what this mention is.";
+    if(["same","kin"].includes(draft.decision)&&!draft.target_hub_id) return "Click the candidate above.";
+    if(draft.decision==="kin"&&!draft.kin_relation) return "Say how they are related.";
+  }
+  if(task==="family") return "Say whether the recorded relation is right.";
+  if(draft.pick_role) return "Say whether they ARE that person or are RELATED to them.";
+  return "Answer question 1, question 2, or both.";
+}
+
+function markup(text,surface){
+  const t=String(text||"");
+  const base=String(surface||"").replace(/[֑-ׇ]/g,"").trim();
+  if(!base) return esc(t);
+  const pat=base.split("").map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[\\u0591-\\u05C7]*").join("")+"[\\u0591-\\u05C7\\w]*";
+  let re; try{ re=new RegExp(pat,"g"); }catch(e){ return esc(t); }
+  let out="",pos=0,m;
+  while((m=re.exec(t))){ out+=esc(t.slice(pos,m.index))+"<mark>"+esc(m[0])+"</mark>"; pos=m.index+m[0].length; if(!m[0].length)re.lastIndex++; }
+  return out+esc(t.slice(pos));
+}
+
+/* ---------- events ---------- */
+function wire(){
+  const ent=$("#ent"), ex=$("#expand");
+  if(ex) ex.onclick=()=>{ ent.classList.toggle("open"); ex.textContent=ent.classList.contains("open")?"Collapse the entry":"Show the whole entry"; };
+  document.querySelectorAll("[data-hub]").forEach(b=>b.onclick=()=>{
+    const hub=b.dataset.hub, off=draft.target_hub_id===hub;
+    draft.target_hub_id = off?"":hub;
+    if(task==="hubsearch"){
+      // A click here is AMBIGUOUS in task 2: this person may BE the candidate (question 1)
+      // or be a RELATIVE of them (question 2). Assuming identity is what corrupted all 91
+      // of the first reviewer's rows -- every click on the host landed in has_hub_id, so
+      // the data claimed 91 mentions were the subjects of the entries they appear in.
+      // So: clear both fields and ask which question the click answers.
+      draft.has_hub_id=""; draft.relative_of_hub_id=""; draft.relation=""; draft.no_hub=false;
+      draft.pick_role = off?"":hub;     // the answer panel asks; nothing is recorded yet
+    }
+    else if(!draft.decision) draft.decision="same";
+    repaint();
+  });
+  document.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{
+    const hub=draft.pick_role;
+    if(!hub) return;
+    if(b.dataset.role==="is"){ draft.has_hub_id=hub; draft.relative_of_hub_id=""; draft.relation=""; }
+    else { draft.relative_of_hub_id=hub; draft.has_hub_id=""; }
+    draft.no_hub=false; draft.pick_role=""; repaint();
+  });
+  document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{
+    draft.decision=b.dataset.dec;
+    if(!["same","kin"].includes(draft.decision)) draft.target_hub_id="";
+    if(draft.decision!=="kin") draft.kin_relation="";
+    repaint();
+  });
+  document.querySelectorAll("[data-kin]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.kin;
+    if(task==="hubsearch") draft.relation = draft.relation===k?"":k;
+    else draft.kin_relation = draft.kin_relation===k?"":k;
+    repaint();
+  });
+  document.querySelectorAll("[data-rc]").forEach(b=>b.onclick=()=>{ draft.relation_correct=b.dataset.rc;
+    if(!["wrong_type","wrong_direction"].includes(draft.relation_correct)) draft.correct_relation=""; repaint(); });
+  document.querySelectorAll("[data-cr]").forEach(b=>b.onclick=()=>{ draft.correct_relation=b.dataset.cr; repaint(); });
+  document.querySelectorAll("[data-flag]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.flag==="no_family"){
+      draft.no_family=!draft.no_family;
+      if(draft.no_family){ draft.relative_of_hub_id=""; draft.relation=""; }
+    } else {
+      draft.no_hub=!draft.no_hub;
+      if(draft.no_hub){ draft.has_hub_id=""; }
+    }
+    repaint(); });
+  document.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>{ draft[b.dataset.clear]=""; draft.pick_role=""; if(b.dataset.clear==="relative_of_hub_id")draft.relation=""; repaint(); });
+  document.querySelectorAll("[data-hp]").forEach(inp=>{
+    const f=inp.dataset.hp, box=$("#hits_"+f);
+    inp.oninput=()=>{
+      const hits=searchHubs(inp.value); hubSel=-1;
+      if(!hits.length){ box.innerHTML=""; return; }
+      box.innerHTML=`<span class="hits">`+hits.map((h,i)=>`<button class="hit" data-pick="${esc(h.id)}" data-i="${i}">
+        <span class="hn">${esc(h.name)}</span> <span class="hm">${esc(h.id)}${h.b||h.d?` · ${esc(h.b||"?")}–${esc(h.d||"?")}`:""}${h.e?" · has entry":""}</span></button>`).join("")+`</span>`;
+      box.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{
+        draft[f]=b.dataset.pick; draft.pick_role="";
+        if(f==="has_hub_id") draft.no_hub=false;
+        if(f==="relative_of_hub_id") draft.no_family=false; repaint(); });
+    };
+    inp.onkeydown=e=>{
+      const hits=box.querySelectorAll(".hit"); if(!hits.length) return;
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault();
+        hubSel=(hubSel+(e.key==="ArrowDown"?1:-1)+hits.length)%hits.length;
+        hits.forEach((h,i)=>h.classList.toggle("sel",i===hubSel)); hits[hubSel].scrollIntoView({block:"nearest"}); }
+      else if(e.key==="Enter"&&hubSel>=0){ e.preventDefault(); hits[hubSel].click(); }
+      else if(e.key==="Escape"){ box.innerHTML=""; }
+    };
+  });
+  const nt=$("#note"); if(nt) nt.oninput=()=>{ draft.notes=nt.value; clearTimeout(saveT); saveT=setTimeout(()=>{},300); };
+  const rv=$("#revisit"); if(rv) rv.onclick=()=>{ showDone=!showDone; idx=0; render(); };
+  $("#prev").onclick=()=>{ if(idx>0){ idx--; render(); } };
+  $("#skip").onclick=()=>{ const l=queue(task,me); idx=Math.min(idx+1,l.length-1); render(); };
+  $("#next").onclick=async()=>{
+    const it=DATA.items[cur()];
+    const body={ item:it.item, mention_id:it.mention_id, mention_name:it.mention_name,
+      host_hub_id:it.host_hub_id, task:task, reviewer:me, reviewed_at:new Date().toISOString(),
+      decision:draft.decision||"", target_hub_id:draft.target_hub_id||"", kin_relation:draft.kin_relation||"",
+      has_hub_id:draft.has_hub_id||"", relative_of_hub_id:draft.relative_of_hub_id||"", relation:draft.relation||"",
+      no_hub:!!draft.no_hub, no_family:!!draft.no_family,
+      relation_correct:draft.relation_correct||"", correct_relation:draft.correct_relation||"",
+      notes:draft.notes||"",
+      derived_from_task1: !!(task!=="agreement" && derive(DATA.items[cur()],task)) };
+    const wasOpen=!showDone;
+    const ok=await persist(body);
+    if(!ok) return;                 // stay on this item; nothing was saved
+    const l=queue(task,me);
+    if(wasOpen && !showDone){
+      // the item just answered has dropped out of the queue; this index is now the next one
+      if(idx>l.length-1) idx=Math.max(0,l.length-1);
+    } else {
+      const nxt=l.findIndex((x,i)=>i>idx&&!mine[task+"|"+x]);
+      idx = nxt>=0?nxt:Math.min(idx+1,l.length-1);
+    }
+    render();
+  };
+}
+function repaint(){ const it=DATA.items[cur()], l=queue(task,me);
+  const n=$("#note"); const pos=n?n.selectionStart:null; const val=n?n.value:null;
+  $("#stage").innerHTML=card(it,l); wire();
+  if(val!==null){ const n2=$("#note"); if(n2){ n2.value=val; if(pos!==null) n2.setSelectionRange(pos,pos); } } }
+
+$("#rev").onchange=async e=>{ me=e.target.value; idx=0; showDone=false; mine={}; derivedFor="";
+  try{ localStorage.setItem("zyl_rev",me); }catch(_){}
+  loadOutbox(); banner();
+  await connect();
+  render(); };
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-task]"); if(t){ task=t.dataset.task; idx=0; showDone=false; derivedFor=""; render(); }
+  const r=e.target.closest("[data-showdone]"); if(r){ showDone=r.dataset.showdone==="1"; idx=0; render(); }
+});
+
+/* ---------- boot ---------- */
+(async()=>{
+  try{
+    const r=await fetch("data.json"); DATA=await r.json(); HUBS=DATA.hubs;
+    $("#rev").innerHTML=`<option value="">Choose your name…</option>`+PEOPLE.map(p=>`<option>${esc(p)}</option>`).join("");
+    $("#boot").hidden=true; $("#app").hidden=false;
+    render();
+    banner();
+    let saved=null; try{ saved=localStorage.getItem("zyl_rev"); }catch(_){}
+    if(saved&&PEOPLE.includes(saved)){ me=saved; $("#rev").value=saved; loadOutbox(); banner(); }
+    claude.use("db").then(async d=>{
+      db=d; dbState = d ? "ready" : "down";
+      if(me) await connect(); else banner();
+      render();
+    }).catch(()=>{ dbState="down"; banner(); render(); });
+    // a tab that comes back to life retries whatever is still held
+    document.addEventListener("visibilitychange",()=>{ if(!document.hidden) flushOutbox(); });
+    window.addEventListener("online",flushOutbox);
+    window.addEventListener("beforeunload",e=>{
+      if(pendingCount()){ e.preventDefault(); e.returnValue=""; return ""; }
+    });
+  }catch(e){
+    $("#boot").innerHTML=`<h2>The queue could not load</h2><p>${esc(e&&e.message||"error")}</p>`;
+  }
+})();
+</script>
+
+</body></html>
