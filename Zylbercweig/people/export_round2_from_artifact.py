@@ -31,9 +31,14 @@ shipping either as one would misstate the dataset:
     recorded. They are EXCLUDED by default (--ai-assisted keep|mark|drop).
   * All 91 of Judith's task-2 rows record the host's own hub in has_hub_id
     because of the page's candidate-click bug (fixed 2026-12-13). The repaired
-    reading lives in salvage_judith_task2.tsv and is substituted for them when
-    that file is present, but ONLY for rows she has confirmed: an unconfirmed
-    salvage row is an inference, not her answer, so it is withheld and named.
+    reading is substituted from task2_merged_answers.tsv, which carries BOTH
+    task-2 questions -- Q1 own-hub identity (Bella / derived) and Q2 family
+    relation (Judith) -- with each half's reviewer named separately. Only rows
+    a human has verified (confirmed_by) are substituted; an unverified reading
+    is an inference, not her answer, so it is withheld and named. Rows excluded
+    as out of scope live in task2_dropped_rows.tsv with their reason and are
+    reported on every run. Verified 90 of 91 on 2026-12-13 (R2-0143 dropped:
+    its host hub is a troupe, not a person).
 
 Both behaviours are reported in the run's summary, so an export can never
 quietly include them.
@@ -43,9 +48,9 @@ import argparse, csv, json, pathlib, sys
 csv.field_size_limit(sys.maxsize)
 
 T1 = ["item","mention_id","mention_name","original_reviewer","assign_to","decision","target_hub_id","kin_relation","reviewer","reviewed_at","notes","source"]
-T2 = ["item","mention_id","mention_name","host_hub_id","host_heading","round1_note","suggestion","has_hub_id","relative_of_hub_id","relation","no_family","note","reviewer","reviewed_at","source","confirmed_by"]
+T2 = ["item","mention_id","mention_name","host_hub_id","host_heading","round1_note","suggestion","has_hub_id","relative_of_hub_id","relation","no_family","note","reviewer","reviewed_at","source","confirmed_by","q1_reviewer","q2_reviewer"]
 T3 = ["item","mention_id","mention_name","host_hub_id","host_heading","extracted_relation","relation_sentence","round1_decision","round1_target","relation_correct","correct_relation","note","reviewer","reviewed_at","source"]
-ALL = ["task","item","mention_id","mention_name","host_hub_id","reviewer","reviewed_at","decision","target_hub_id","kin_relation","has_hub_id","relative_of_hub_id","relation","no_hub","no_family","relation_correct","correct_relation","notes","source"]
+ALL = ["task","item","mention_id","mention_name","host_hub_id","reviewer","reviewed_at","decision","target_hub_id","kin_relation","has_hub_id","relative_of_hub_id","relation","no_hub","no_family","relation_correct","correct_relation","notes","source","confirmed_by","q1_reviewer","q2_reviewer"]
 
 # The bulk AI-assisted write. Identified by reviewer + date, not by guesswork:
 # every one of these 151 rows carries the same instant to the millisecond.
@@ -76,8 +81,9 @@ def main() -> int:
     ap.add_argument("--ai-assisted", choices=["drop", "mark", "keep"], default="drop",
                     help="the 2026-12-12 bulk write: drop it (default), include it marked "
                          "source=ai_assisted, or keep it indistinguishable (not advised)")
-    ap.add_argument("--salvage", default="salvage_judith_task2.tsv",
-                    help="repaired task-2 readings; '' to disable the substitution")
+    ap.add_argument("--salvage", default="task2_merged_answers.tsv",
+                    help="verified task-2 answers (both questions, with confirmations); "
+                         "'' to disable the substitution")
     a = ap.parse_args()
     out = pathlib.Path(a.outdir); out.mkdir(parents=True, exist_ok=True)
     q = pathlib.Path(a.queues)
@@ -103,7 +109,17 @@ def main() -> int:
               "answers in the output. Do not ship this to a collaborator.")
 
     # Substitute the repaired task-2 readings for Judith's corrupted rows, but only
-    # where she has confirmed them. See salvage_judith_task2.py for the bug.
+    # where a human has verified the reading. See salvage_judith_task2.py for the bug.
+    #
+    # The source is task2_merged_answers.tsv, which holds BOTH task-2 questions --
+    # Q1 "does this mention have its own hub?" (Bella / derived) and Q2 "is it a
+    # relative of the entry's subject?" (Judith's salvaged reading) -- plus the
+    # confirmation. The salvage alone answers only Q2, so exporting from it dropped
+    # Bella's half entirely. The two are independent questions, never one verdict:
+    # see feedback_two_questions_not_one_verdict.
+    #
+    # Items excluded as out of scope (task2_dropped_rows.tsv) are absent from the
+    # merged file by construction and are reported here, not silently missing.
     salv, salv_unconfirmed = {}, []
     if a.salvage:
         sp = q / a.salvage
@@ -113,32 +129,62 @@ def main() -> int:
                     salv[r["item"]] = r
                 else:
                     salv_unconfirmed.append(r["item"])
-            print(f"  salvage: {len(salv)} confirmed, {len(salv_unconfirmed)} awaiting "
-                  f"Judith")
+            print(f"  task-2 source: {sp.name} -- {len(salv)} verified, "
+                  f"{len(salv_unconfirmed)} unverified")
         else:
-            print(f"  !! salvage file not found: {sp}")
+            print(f"  !! task-2 source not found: {sp}")
 
-    withheld = []
-    if salv or salv_unconfirmed:
+    dropped = {}
+    dp = q / "task2_dropped_rows.tsv"
+    if dp.exists():
+        dropped = {r["item"]: r.get("dropped_reason", "") for r in rd(dp)}
+        print(f"  task-2 excluded as out of scope: {len(dropped)}")
+        for it, why in sorted(dropped.items()):
+            print(f"     {it}  {why}")
+
+    withheld, out_of_scope = [], []
+    if salv or salv_unconfirmed or dropped:
         fixed = []
         for d in ans:
             if d["task"] == "hubsearch" and d["reviewer"] == "Judith":
+                if d["item"] in dropped:
+                    out_of_scope.append(d["item"])
+                    continue
                 s_row = salv.get(d["item"])
                 if s_row:
                     d = dict(d)
-                    d["has_hub_id"] = s_row.get("has_hub_id", "")
-                    d["relative_of_hub_id"] = s_row.get("relative_of_hub_id", "")
-                    d["relation"] = s_row.get("relation", "")
-                    d["no_family"] = "True" if s_row.get("recovered_answer") == "no_family_link" else ""
-                    d["source"] = "salvaged+confirmed"
+                    # Q2 -- the family relation (Judith's repaired reading)
+                    d["relative_of_hub_id"] = s_row.get("q2_relative_of_hub_id", "")
+                    d["relation"] = s_row.get("q2_relation", "")
+                    d["no_family"] = "True" if s_row.get("q2_answer") == "no_family" else ""
+                    # Q1 -- own-hub identity (Bella, or mechanically derived)
+                    d["has_hub_id"] = s_row.get("q1_has_hub_id", "")
+                    d["no_hub"] = "True" if s_row.get("q1_answer") == "no_hub" else ""
+                    # provenance: name both halves, never one blended "reviewer"
+                    q1r, q2r = s_row.get("q1_reviewer", ""), s_row.get("q2_reviewer", "")
+                    d["source"] = "merged+verified"
                     d["confirmed_by"] = s_row.get("confirmed_by", "")
+                    d["q1_reviewer"], d["q2_reviewer"] = q1r, q2r
+                    spec = s_row.get("specific_relation", "")
+                    res = s_row.get("resolved_full_name", "")
+                    extra = "; ".join(x for x in (
+                        f"specific relation: {spec}" if spec else "",
+                        f"resolved to: {res}" if res else "",
+                        s_row.get("verification_note", "")) if x)
+                    if extra:
+                        merged_note = "; ".join(
+                            x for x in (d.get("notes", "") or d.get("note", ""), extra) if x)
+                        d["notes"] = d["note"] = merged_note
                 else:
                     withheld.append(d["item"])
                     continue
             fixed.append(d)
         ans = fixed
+        if out_of_scope:
+            print(f"  EXCLUDED {len(out_of_scope)} out-of-scope task-2 rows: "
+                  f"{', '.join(sorted(out_of_scope))}")
         if withheld:
-            print(f"  WITHHELD {len(withheld)} unconfirmed task-2 rows: "
+            print(f"  WITHHELD {len(withheld)} unverified task-2 rows: "
                   f"{', '.join(sorted(withheld)[:12])}{' …' if len(withheld) > 12 else ''}")
 
     by = {}
@@ -157,6 +203,8 @@ def main() -> int:
             print(f"  !! queue missing: {src}"); bad += 1; continue
         rows, missing = [], []
         for base in rd(src):
+            if task == "hubsearch" and base["item"] in dropped:
+                missing.append(base["item"]); continue   # excluded, not emitted
             got = by.get((task, base["item"]), [])
             if not got:
                 missing.append(base["item"]); rows.append(base); continue
@@ -164,20 +212,30 @@ def main() -> int:
                 r = dict(base)
                 for k, v in d.items():
                     r[alias.get(k, k)] = v
-                r["note"] = d.get("notes", "")
+                # Keep whatever the substitution put in "note"/"notes" -- for task 2
+                # that carries the specific relation, the resolved full name and the
+                # verification note. Only fall back to the raw store value.
+                r["note"] = r.get("note") or d.get("notes", "")
                 rows.append(r)
         wr(out / fn, fields, rows)
         # PARITY GUARD -- name the gap, never just count rows
         n_items = len({r["item"] for r in rd(src)})
         n_ans = len({i for (t, i) in by if t == task})
-        print(f"  {fn}: {len(rows)} rows, {n_ans}/{n_items} items answered")
+        # A deliberate out-of-scope exclusion is not an unanswered item: it is a
+        # decision, recorded in task2_dropped_rows.tsv. Report it separately, or a
+        # clean export reads as INCOMPLETE for ever.
+        excluded = [i for i in missing if i in dropped]
+        missing = [i for i in missing if i not in dropped]
+        n_items -= len(excluded)
+        print(f"  {fn}: {len(rows)} rows, {n_ans}/{n_items} items answered"
+              + (f" ({len(excluded)} excluded as out of scope)" if excluded else ""))
         if missing:
             bad += 1
             print(f"    UNANSWERED ({len(missing)}): {', '.join(missing[:20])}{' …' if len(missing) > 20 else ''}")
     if withheld:
         print(f"\nNOTE: {len(withheld)} of task 2's items are unanswered ONLY because the "
-              f"salvage is unconfirmed.\n      They are real answers awaiting Judith, not "
-              f"missing work.")
+              f"reading is unverified.\n      They are real answers awaiting human "
+              f"verification, not missing work.")
     if ai_rows and a.ai_assisted != "keep":
         print(f"NOTE: {len(ai_rows)} AI-assisted rows were "
               f"{'excluded' if a.ai_assisted == 'drop' else 'marked source=ai_assisted'}.")

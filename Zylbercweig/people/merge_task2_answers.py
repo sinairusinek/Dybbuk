@@ -55,11 +55,16 @@ DISAMB = os.path.join(HERE, "task2_q1_disambiguation.tsv")
 NO_MATCH = os.path.join(HERE, "task2_q1_no_name_match.tsv")
 TOO_COMMON = os.path.join(HERE, "task2_q1_name_too_common.tsv")
 OUT = os.path.join(HERE, "task2_merged_answers.tsv")
+# Rows dropped as out of scope (e.g. a host hub that is not a person). They are
+# kept on disk with their reason, never silently vanished, and excluded here so
+# the merged denominator matches the salvage.
+DROPPED = os.path.join(HERE, "task2_dropped_rows.tsv")
 
 COLS = ["item", "mention_name", "host_hub_id", "host_heading", "tier",
         "q1_answer", "q1_has_hub_id", "q1_reviewer", "q1_source",
         "q2_answer", "q2_relation", "q2_relative_of_hub_id", "q2_reviewer", "q2_source",
-        "needs_confirmation", "judith_note", "namesake_note"]
+        "needs_confirmation", "confirmed_by", "specific_relation",
+        "resolved_full_name", "verification_note", "judith_note", "namesake_note"]
 
 
 def read_tsv(path):
@@ -97,6 +102,8 @@ def main():
 
     queue = {r["item"]: r for r in read_tsv(QUEUE)}
     salv = {r["item"]: r for r in read_tsv(SALVAGE)}
+    dropped = ({r["item"]: r.get("dropped_reason", "") for r in read_tsv(DROPPED)}
+               if os.path.exists(DROPPED) else {})
     namesake = load_namesake(dump)
     tier = {}
     for path, name in ((DISAMB, "disambiguation"), (NO_MATCH, "no_name_match"),
@@ -110,6 +117,9 @@ def main():
 
     rows, stats = [], collections.Counter()
     for item in sorted(queue):
+        if item in dropped:
+            stats["EXCLUDED (out of scope)"] += 1
+            continue
         q = queue[item]
         s = salv.get(item)
         b = namesake.get(item)
@@ -168,6 +178,10 @@ def main():
             "q2_relative_of_hub_id": q2_relof,
             "q2_reviewer": q2_rev, "q2_source": q2_src,
             "needs_confirmation": needs,
+            "confirmed_by": (s or {}).get("confirmed_by", ""),
+            "specific_relation": (s or {}).get("specific_relation", ""),
+            "resolved_full_name": (s or {}).get("resolved_full_name", ""),
+            "verification_note": (s or {}).get("verification_note", ""),
             "judith_note": (s or {}).get("judith_note", ""),
             "namesake_note": ((b or {}).get("notes", "") or "").replace("\t", " ").replace("\n", " / ").strip(),
         })
@@ -179,6 +193,10 @@ def main():
                  and r["q1_reviewer"] in ("Bella", "Sinai (researched)") and r["q2_reviewer"] == "Judith"
                  and r["q1_has_hub_id"] == r["q2_relative_of_hub_id"]]
 
+    if dropped:
+        print("excluded as out of scope: %d" % len(dropped))
+        for it, why in sorted(dropped.items()):
+            print("   %s  %s" % (it, why))
     print("items: %d" % len(rows))
     for k, v in sorted(stats.items()):
         print("  %-34s %d" % (k, v))
@@ -202,7 +220,11 @@ def main():
         w.writeheader()
         w.writerows(rows)
     back = read_tsv(OUT)
-    assert len(back) == len(rows) == len(queue), "row parity failed"
+    # Parity: every queue item is either written or deliberately excluded.
+    assert len(back) == len(rows), "write/read mismatch"
+    assert len(rows) + len(dropped) == len(queue), (
+        "row parity failed: %d written + %d excluded != %d in queue"
+        % (len(rows), len(dropped), len(queue)))
     print("\nwrote %s (%d rows)" % (OUT, len(rows)))
 
 
