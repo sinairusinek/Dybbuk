@@ -45,6 +45,16 @@ PLACE_FROM = {
     "other": "other",        # a third place, named in the note
     "no_place": "none",      # the entry really gives no place
     "keep_both": "city+venue",  # NOT a conflict: city as the place, venue beside it
+    # The containment answers offered on every item: one side is the narrower
+    # level inside the other, so BOTH are kept. The choice itself names which
+    # side is which -- `resolved_city` is always the wider place, `resolved_venue`
+    # the narrower -- and `nest_kind` says what kind of nesting it is.
+    "nest_hospital_in_edge": "city+venue",
+    "nest_hospital_in_event": "city+venue",
+    "nest_cemetery_in_edge": "city+venue",
+    "nest_cemetery_in_event": "city+venue",
+    "nest_region_is_event": "city+region",
+    "nest_region_is_edge": "city+region",
     "contested": "",         # genuinely disputed -- deliberately NOT resolved
     "unclear": "",
     "both_wrong": "",
@@ -68,8 +78,14 @@ STATUS_FROM = {"contested": "contested", "unclear": "undecided"}
 
 
 def clean(s: str) -> str:
-    """Free text safe for an unquoted TSV cell."""
-    return " ".join(str(s or "").replace("\t", " ").split())
+    """Any value safe for an unquoted TSV cell.
+
+    Yiddish place names carry gershayim written as an ASCII double quote
+    (`דייטשן האָספּיטאָל`, `א"פ`), which csv.QUOTE_NONE refuses to write at all --
+    so this runs over EVERY cell, the reconciliation row's own columns included,
+    not only over the reviewer's free text.
+    """
+    return " ".join(str(s or "").replace("\t", " ").replace('"', "'").split())
 
 
 def main() -> int:
@@ -105,16 +121,16 @@ def main() -> int:
         choice = d.get("choice", "")
         rows.append({
             "item_id": item,
-            "entry_id": src["entry_id"],
-            "kind": src["kind"],
-            "class": src["class"],
-            "disagree_on": src["disagree_on"],
+            "entry_id": clean(src["entry_id"]),
+            "kind": clean(src["kind"]),
+            "class": clean(src["class"]),
+            "disagree_on": clean(src["disagree_on"]),
             "heading": clean(d.get("heading", "")),
-            "edge_place": src["edge_place"],
-            "edge_place_id": src["edge_place_id"],
-            "edge_date": src["edge_date"],
-            "event_place": src["event_place"],
-            "event_date": src["event_date"],
+            "edge_place": clean(src["edge_place"]),
+            "edge_place_id": clean(src["edge_place_id"]),
+            "edge_date": clean(src["edge_date"]),
+            "event_place": clean(src["event_place"]),
+            "event_date": clean(src["event_date"]),
             "event_evidence": clean(src["event_evidence"]),
             "reviewer": clean(d.get("reviewer", "")),
             "choice": choice,
@@ -123,6 +139,7 @@ def main() -> int:
             "status": STATUS_FROM.get(choice, "resolved" if choice else ""),
             "resolved_city": clean(d.get("resolved_city", "")),
             "resolved_venue": clean(d.get("resolved_venue", "")),
+            "nest_kind": clean(d.get("nest_kind", "")),
             "note": clean(d.get("note", "")),
             "decided_at": d.get("at", ""),
         })
