@@ -55,6 +55,14 @@ PLACE_FROM = {
     "nest_cemetery_in_event": "city+venue",
     "nest_region_is_event": "city+region",
     "nest_region_is_edge": "city+region",
+    # Where one string contained the other, the form split it: `nest_split_*`
+    # keeps the town and the named region (`סומי` + `אוקראינע`), `nest_fuller_*`
+    # keeps the plain place and the fuller string it was written inside (a
+    # ghetto, a camp, a building). Both put the wider place in `resolved_city`.
+    "nest_split_event": "city+region",
+    "nest_split_edge": "city+region",
+    "nest_fuller_event": "city+fuller",
+    "nest_fuller_edge": "city+fuller",
     "contested": "",         # genuinely disputed -- deliberately NOT resolved
     "unclear": "",
     "both_wrong": "",
