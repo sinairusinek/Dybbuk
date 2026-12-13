@@ -49,6 +49,7 @@ from pathlib import Path
 csv.field_size_limit(sys.maxsize)
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parent.parent
 RECON = HERE / "qa" / "vitals_events_reconciliation.tsv"
 OUT = HERE / "qa" / "vitals_prepass.tsv"
 
@@ -115,6 +116,41 @@ def has(tokens: list[str], s: str) -> bool:
     return any(t in n for t in tokens)
 
 
+def gazetteer() -> dict[str, str]:
+    """Yiddish surface -> QID, from the project's own resolved station files.
+
+    Preferred over any spelling rule: בראָד / בראָדי are one place because the
+    gazetteer resolves both to Q465104 (Brody), not because a rule guesses that a
+    final yod is droppable. Sinai, 12-13, found the pair on a row the class had
+    mislabelled; inventing a final-yod rule to fix one row would be overfitting,
+    and a final yod is meaningful elsewhere in Yiddish toponymy.
+    """
+    out: dict[str, str] = {}
+    for p in [REPO / "Zylbercweig" / "plays" / "france_dossier" / "france_stations_resolved.tsv",
+              REPO / "Zylbercweig" / "zibn-shtern" / "data" / "working" / "toponyms_attestations.csv"]:
+        if not p.exists():
+            continue
+        delim = "," if p.suffix == ".csv" else "\t"
+        with p.open(encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter=delim):
+                q = ""
+                for qf in ("qid", "place_qid", "settlement_qid"):
+                    if (r.get(qf) or "").strip().startswith("Q"):
+                        q = r[qf].strip()
+                        break
+                if not q:
+                    continue
+                for field in ("source_value", "label_yi", "place_name", "station",
+                              "name_yiddish", "yiddish"):
+                    k = norm(r.get(field, ""))
+                    if k:
+                        out.setdefault(k, q)
+    return out
+
+
+GAZ: dict[str, str] = {}
+
+
 def classify(ep: str, vp: str) -> tuple[str, str] | None:
     """(rule, proposed) when the two surfaces are one fact, else None."""
     if not vp.strip() or not ep.strip():
@@ -128,6 +164,10 @@ def classify(ep: str, vp: str) -> tuple[str, str] | None:
         return ("identical", "same")
     if fold(ep) == fold(vp):
         return ("orthographic", "same")
+    # the gazetteer settles it where a spelling rule cannot
+    qe, qv = GAZ.get(ne), GAZ.get(nv)
+    if qe and qv and qe == qv:
+        return ("gazetteer", "same")
 
     ie, iv = has(INST, ep), has(INST, vp)
     if ie != iv:
@@ -171,13 +211,24 @@ def main() -> int:
 
     rows.sort(key=sortkey)
 
+    global GAZ
+    GAZ = gazetteer()
+    print(f"gazetteer: {len(GAZ)} Yiddish surfaces -> QID")
+
     out, rules, held = [], Counter(), Counter()
     for i, r in enumerate(rows, 1):
-        # On a `date only` row the two places already agree -- reconcile matched
-        # them -- and the dispute is the year alone. A "same place" proposal there
-        # is noise, and points at an option that class does not even offer.
-        got = (None if r["class"] == "date only"
-               else classify(r["edge_place"], r["event_place"]))
+        # `date only` does NOT mean the places are identical: it means reconcile's
+        # folding did not call them a conflict. 9 of the 12 show two different
+        # strings (בראָד vs בראָדי). So these rows are classified like any other --
+        # the place proposal is about the PLACE and says nothing about the year,
+        # which stays the reviewer's to answer.
+        got = classify(r["edge_place"], r["event_place"])
+        # On a date row whose places are already written the same there is nothing
+        # to propose about the place -- only the year is disputed, and the form
+        # rightly offers no place answer there. Suggesting "same place" would point
+        # at an option that is not on screen.
+        if got and r["class"] == "date only" and norm(r["edge_place"]) == norm(r["event_place"]):
+            got = None
         item = f"V{i:03d}"
         if got:
             rule, proposed = got
