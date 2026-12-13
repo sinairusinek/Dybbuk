@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Export the vitals-disagreement decisions from the review artifact into a TSV.
+
+The 167 BOTH_DIFFER rows of `qa/vitals_events_reconciliation.tsv` are reviewed in
+https://claude.ai/artifact/PiC4pLZ9bFSXzXciTsUqYi — one document per item+reviewer
+in the `decisions` collection, so two reviewers on the same item never overwrite
+each other (the same shape as the round-2 review store).
+
+Usage:
+    # 1. dump the artifact's `decisions` collection to a directory of JSON files
+    #    (via Claude: ArtifactData action=list, collection=decisions, out_dir=DIR)
+    # 2. then:
+    python3.11 export_vitals_decisions.py DIR [-o OUT.tsv]
+
+Writes `qa/vitals_decisions.tsv`: the reconciliation row's own columns plus
+`reviewer`, `choice`, `resolved_place`, `resolved_date`, `note`, `decided_at`.
+One row per answer, so an item two people answered appears twice — disagreements
+between reviewers are the point and must stay visible.
+
+The TSV is written with no quoting (csv.QUOTE_NONE, no escapechar), matching the
+curated TSVs: tabs and newlines are stripped from free text instead, so a note
+can never shift a column or double a backslash.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+csv.field_size_limit(sys.maxsize)
+
+HERE = Path(__file__).resolve().parent
+RECON = HERE / "qa" / "vitals_events_reconciliation.tsv"
+DEFAULT_OUT = HERE / "qa" / "vitals_decisions.tsv"
+
+# What each choice resolves to, per the form's own options.
+#   place -> which side's place wins, date -> which side's date wins
+PLACE_FROM = {
+    "edge_place": "edge",
+    "event_place": "event",
+    "same": "either",        # one place, two spellings
+    "both": "both",          # both true (died one, buried other)
+    "other": "other",        # a third place, named in the note
+    "no_place": "none",      # the entry really gives no place
+    "unclear": "",
+    "both_wrong": "",
+    "edge_date": "",         # a date-only answer says nothing about the place
+    "event_date": "",
+}
+DATE_FROM = {
+    "edge_date": "edge",
+    "event_date": "event",
+    "both_wrong": "other",   # a third date, named in the note
+    "unclear": "",
+}
+
+
+def clean(s: str) -> str:
+    """Free text safe for an unquoted TSV cell."""
+    return " ".join(str(s or "").replace("\t", " ").split())
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("dump_dir", help="directory of JSON docs from the `decisions` collection")
+    ap.add_argument("-o", "--out", default=str(DEFAULT_OUT))
+    args = ap.parse_args()
+
+    with RECON.open(encoding="utf-8", newline="") as fh:
+        recon = [r for r in csv.DictReader(fh, delimiter="\t") if r["verdict"] == "BOTH_DIFFER"]
+    # the form numbers items V001.. in lexicon order; rebuild that mapping
+    import re
+
+    def sortkey(r):
+        m = re.match(r"P-(\d+)-facs_(\d+)", r["entry_id"])
+        return (int(m.group(1)), int(m.group(2)), r["kind"]) if m else (99, 99, r["kind"])
+
+    recon.sort(key=sortkey)
+    by_item = {f"V{i:03d}": r for i, r in enumerate(recon, 1)}
+
+    docs = []
+    for p in sorted(Path(args.dump_dir).rglob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        docs.append(d.get("data", d))
+
+    rows, unknown = [], []
+    for d in docs:
+        item = d.get("item_id", "")
+        src = by_item.get(item)
+        if not src:
+            unknown.append(item)
+            continue
+        choice = d.get("choice", "")
+        rows.append({
+            "item_id": item,
+            "entry_id": src["entry_id"],
+            "kind": src["kind"],
+            "class": src["class"],
+            "disagree_on": src["disagree_on"],
+            "heading": clean(d.get("heading", "")),
+            "edge_place": src["edge_place"],
+            "edge_place_id": src["edge_place_id"],
+            "edge_date": src["edge_date"],
+            "event_place": src["event_place"],
+            "event_date": src["event_date"],
+            "event_evidence": clean(src["event_evidence"]),
+            "reviewer": clean(d.get("reviewer", "")),
+            "choice": choice,
+            "resolved_place": PLACE_FROM.get(choice, ""),
+            "resolved_date": DATE_FROM.get(choice, ""),
+            "note": clean(d.get("note", "")),
+            "decided_at": d.get("at", ""),
+        })
+
+    rows.sort(key=lambda r: (r["item_id"], r["reviewer"]))
+    cols = list(rows[0].keys()) if rows else []
+    out = Path(args.out)
+    with out.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, delimiter="\t",
+                           quoting=csv.QUOTE_NONE, escapechar=None, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+    # --- parity guard: name what is missing, never trust a count ---
+    answered = {r["item_id"] for r in rows}
+    missing = [i for i in by_item if i not in answered]
+    multi = {}
+    for r in rows:
+        multi.setdefault(r["item_id"], []).append(r["reviewer"])
+
+    print(f"wrote {out}  ({len(rows)} answers over {len(answered)} of {len(by_item)} items)")
+    if unknown:
+        print(f"  !! {len(unknown)} answers for unknown item ids: {sorted(set(unknown))[:10]}")
+    if missing:
+        print(f"  -- {len(missing)} items with no decision yet:")
+        print("     " + " ".join(sorted(missing)))
+    dbl = {k: v for k, v in multi.items() if len(v) > 1}
+    if dbl:
+        print(f"  -- {len(dbl)} items answered by more than one reviewer (kept as separate rows):")
+        for k in sorted(dbl)[:12]:
+            print(f"     {k}: {', '.join(sorted(dbl[k]))}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
