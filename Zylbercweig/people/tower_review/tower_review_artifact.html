@@ -446,12 +446,32 @@ function renderCross(it){
 }
 
 let SHOWN=null;
+/* Where the reviewer was, kept per tab across a reload. A refresh used to put
+ * everyone back at item 1: boot renders before the answer store has replied, so
+ * the first paint shows nothing as answered, and the first snapshot then reset
+ * idx to 0 outright. Both read as "it jumps back and my answers are gone". */
+function savePlace(){
+  const it=cur(); if(!it)return;
+  try{
+    const m=JSON.parse(localStorage.getItem("tower_place")||"{}");
+    m[task]=keyOf(it);
+    localStorage.setItem("tower_place",JSON.stringify(m));
+  }catch(e){}
+}
+function restorePlace(){
+  let k=null;
+  try{k=(JSON.parse(localStorage.getItem("tower_place")||"{}"))[task]}catch(e){}
+  if(!k)return false;
+  const d=deck(), at=d.findIndex(x=>keyOf(x)===k);
+  if(at<0)return false;
+  idx=at;return true;
+}
 function render(){
   const it=cur(), m=el("main");
   /* a correction belongs to the card it was typed on: moving to another item
    * drops anything unsaved rather than carrying it onto the next person */
   const k=it?keyOf(it):null;
-  if(k!==SHOWN){FIXES={};SHOWN=k}
+  if(k!==SHOWN){FIXES={};SHOWN=k;if(k)savePlace()}
   if(!it){
     const n=all().filter(x=>x.route!=="auto").length;
     m.innerHTML=`<div class="empty"><b>Nothing left here.</b><br>
@@ -555,7 +575,14 @@ function subscribe(first){
        * under them */
       const held=cur(), heldKey=held?keyOf(held):null;
       partition();
-      if(!settled&&!snap.metadata.fromCache){settled=true;if(first)idx=0;render()}
+      if(!settled&&!snap.metadata.fromCache){
+        settled=true;
+        /* answered items have only now dropped out of the deck, so this is the
+         * first moment the saved place can be found: return there, and fall back
+         * to the top only when that item is gone (answered, or by someone else) */
+        if(first&&!restorePlace())idx=0;
+        render();
+      }
       else{
         if(heldKey){
           const d=deck(), at=d.findIndex(x=>keyOf(x)===heldKey);
@@ -666,6 +693,9 @@ document.addEventListener("keydown",e=>{
     return;
   }
   partition();renderTabs();render();
+  /* until the store answers, the page cannot know what is already done: say so
+   * rather than letting an un-filtered deck look like lost work */
+  msg("Loading your saved answers…");
   const t=setTimeout(()=>{if(!db)msg("Working offline — answers cannot be saved.","err")},10000);
   try{
     const u=await window.claude?.use?.("user");
