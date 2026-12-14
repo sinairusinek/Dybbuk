@@ -1,0 +1,118 @@
+"""Apply reviewer answers from the GUI's store into durable TSVs.
+
+`unsure` is NOT an answer: those items return to the queue. Memory's rule --
+an `unsure` usually means the GUI lacked the right option -- so each one is
+recorded with its reason-to-revisit rather than silently dropped.
+"""
+import csv, json, sys, os, collections
+csv.field_size_limit(sys.maxsize)
+T = os.path.dirname(os.path.abspath(__file__))
+
+ans = json.load(open(T+"/answers_export.json"))
+rows = [a['data'] if 'data' in a else a for a in ans]
+by_task = collections.defaultdict(list)
+for r in rows:
+    by_task[r['task']].append(r)
+
+# ---- cross-cluster ----
+cc = {o['cluster_a']+'+'+o['cluster_b']: o
+      for o in json.load(open(T+"/cross_cluster_candidates.json"))}
+out, returned = [], []
+for r in sorted(by_task['crosscluster'], key=lambda x: x['item']):
+    o = cc.get(r['item'])
+    if not o:
+        print("  !! no candidate row for", r['item']); continue
+    rec = {
+        'cluster_a': o['cluster_a'], 'cluster_b': o['cluster_b'],
+        'merge': {'same':'yes','different':'no'}.get(r['verdict'],''),
+        'verdict': r['verdict'],
+        'names_a': ' | '.join(o['names_a']), 'names_b': ' | '.join(o['names_b']),
+        'n_a': o['n_a'], 'n_b': o['n_b'],
+        'skeleton_distance': o['skeleton_distance'],
+        'gender_conflict': 'yes' if o['gender_conflict'] else '',
+        'note': r.get('note',''), 'reviewer': r.get('reviewer',''),
+        'reviewed_at': r.get('reviewed_at',''),
+    }
+    (returned if r['verdict'] == 'unsure' else out).append(rec)
+
+fn = ['cluster_a','cluster_b','merge','verdict','names_a','names_b','n_a','n_b',
+      'skeleton_distance','gender_conflict','note','reviewer','reviewed_at']
+def write(path, recs):
+    with open(path,'w',encoding='utf-8',newline='') as f:
+        w = csv.DictWriter(f, fieldnames=fn, delimiter='\t', lineterminator='\r\n')
+        w.writeheader(); w.writerows(recs)
+
+write(T+"/cross_cluster_decided.tsv", out)
+write(T+"/cross_cluster_open.tsv", returned)
+
+merges = [r for r in out if r['merge']=='yes']
+keeps  = [r for r in out if r['merge']=='no']
+print(f"cross-cluster: {len(out)} decided ({len(merges)} merge, {len(keeps)} keep apart), "
+      f"{len(returned)} returned to the queue")
+print("\nMERGE (one person, two clusters):")
+for r in merges:
+    print(f"  {r['cluster_a']}+{r['cluster_b']}  {r['n_a']}+{r['n_b']} mentions  {r['names_a'][:46]}")
+print("\nRETURNED as unsure:")
+for r in returned:
+    print(f"  {r['cluster_a']}+{r['cluster_b']}  {r['names_a'][:34]} / {r['names_b'][:34]}")
+
+# ---- dedupe answers (carried into the prefiltered file) ----
+ded = {r['item']: r for r in by_task['dedupe']}
+if ded:
+    p = T+"/new_person_duplicates_prefiltered.tsv"
+    rs = list(csv.DictReader(open(p, encoding='utf-8'), delimiter='\t'))
+    hdr = list(rs[0].keys())
+    n = 0
+    for row in rs:
+        a = ded.get(row['cluster_id'])
+        if not a or a['verdict'] == 'unsure':   # unsure stays open
+            continue
+        row['same_person'] = {'same':'yes','different':'no'}.get(a['verdict'], '')
+        row['note'] = (a.get('note') or row['note'] or
+                       f"reviewed by {a.get('reviewer','')} {a.get('reviewed_at','')}")
+        n += 1
+    with open(p,'w',encoding='utf-8',newline='') as f:
+        w = csv.DictWriter(f, fieldnames=hdr, delimiter='\t', lineterminator='\r\n')
+        w.writeheader(); w.writerows(rs)
+    print(f"\ndedupe: wrote {n} rows into new_person_duplicates_prefiltered.tsv "
+          f"({len([1 for a in ded.values() if a['verdict']=='unsure'])} unsure left open)")
+
+# ---- name corrections ----
+# A verdict settles whether two mentions are one person; it does NOT repair a
+# full_name the extractor inferred. In 119 of 1,487 mentions full_name differs
+# from the words on the page, and where the cluster turns out to hold two people
+# the inferred name is usually the WRONG person's (DUP-0311: the father carried
+# his daughter's name). So a correction typed with the verdict is applied here,
+# to full_name in the duplicates file, and logged with its evidence.
+fixes = []
+for r in rows:
+    for nid, newname in (r.get('name_fixes') or {}).items():
+        fixes.append({'new_person_id': nid, 'corrected_full_name': newname,
+                      'cluster_id': r['item'], 'verdict': r['verdict'],
+                      'reviewer': r.get('reviewer',''), 'reviewed_at': r.get('reviewed_at',''),
+                      'note': r.get('note','')})
+if fixes:
+    p2 = T+"/new_person_duplicates_prefiltered.tsv"
+    rs2 = list(csv.DictReader(open(p2, encoding='utf-8'), delimiter='\t'))
+    hdr2 = list(rs2[0].keys())
+    by_id = {f['new_person_id']: f for f in fixes}
+    applied = 0
+    for row in rs2:
+        f = by_id.get(row.get('new_person_id'))
+        if f and row.get('full_name') != f['corrected_full_name']:
+            f['was'] = row.get('full_name')
+            row['full_name'] = f['corrected_full_name']
+            applied += 1
+    with open(p2,'w',encoding='utf-8',newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=hdr2, delimiter='\t', lineterminator='\r\n')
+        w.writeheader(); w.writerows(rs2)
+    fn2 = ['new_person_id','was','corrected_full_name','cluster_id','verdict',
+           'reviewer','reviewed_at','note']
+    with open(T+"/name_corrections.tsv",'w',encoding='utf-8',newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=fn2, delimiter='\t', lineterminator='\r\n',
+                           extrasaction='ignore')
+        w.writeheader(); w.writerows(fixes)
+    print(f"\nname corrections: {applied} rows repaired, {len(fixes)} logged "
+          f"to name_corrections.tsv")
+else:
+    print("\nname corrections: none recorded")

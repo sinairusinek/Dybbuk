@@ -1,0 +1,8164 @@
+{
+ "model": "gemini-2.5-flash",
+ "usage": {
+  "in": 237682,
+  "out": 64136
+ },
+ "verdicts": [
+  {
+   "cluster": "DUP-0001",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07398"
+     ],
+     "who": "Alexander Eliasberg",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-07399"
+     ],
+     "who": "Szabo Imrc",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-09577"
+     ],
+     "who": "Dr. M. Bienenstock",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-09578"
+     ],
+     "who": "Frank Shay",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "The cluster contains four distinct individuals who were incorrectly grouped together by a name matcher."
+  },
+  {
+   "cluster": "DUP-0002",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03759",
+      "NEWP-06438",
+      "NEWP-09976"
+     ],
+     "who": "Jack London (the American author)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the famous author Jack London."
+  },
+  {
+   "cluster": "DUP-0003",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02609"
+     ],
+     "who": "Jacob Adler (actor, husband of Sara Adler)",
+     "confidence": 0.95
+    },
+    {
+     "ids": [
+      "NEWP-04677",
+      "NEWP-06436"
+     ],
+     "who": "Jacob P. Adler (actor/chronicler)",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": true,
+   "reason": "Jacob Adler and Jacob P. Adler may or may not be the same famous actor, but they are distinguished by the middle initial in some entries."
+  },
+  {
+   "cluster": "DUP-0004",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01899"
+     ],
+     "who": "Tsila Rapel (daughter of Laura Glicksman)",
+     "confidence": 0.95
+    },
+    {
+     "ids": [
+      "NEWP-10877"
+     ],
+     "who": "Tsile Rapel (performer in Smbatyon)",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": true,
+   "reason": "Tsila and Tsile Rapel are likely the same person with minor spelling variants, but require confirmation."
+  },
+  {
+   "cluster": "DUP-0005",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00757",
+      "NEWP-01905"
+     ],
+     "who": "Dr. Tsemakh Shabad (public figure and doctor in Vilna)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dr. Tsemakh Shabad from Vilna."
+  },
+  {
+   "cluster": "DUP-0006",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01887",
+      "NEWP-02294"
+     ],
+     "who": "Zvi Prilutski (writer, editor, and father of Noah Prilutski)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the editor and writer Zvi Prilutski."
+  },
+  {
+   "cluster": "DUP-0007",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05149",
+      "NEWP-07773"
+     ],
+     "who": "George Jessel",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the entertainer George Jessel."
+  },
+  {
+   "cluster": "DUP-0008",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03744",
+      "NEWP-05148"
+     ],
+     "who": "George Gershwin",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the composer George Gershwin."
+  },
+  {
+   "cluster": "DUP-0009",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03955",
+      "NEWP-05412"
+     ],
+     "who": "Charlie Chaplin",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor Charlie Chaplin."
+  },
+  {
+   "cluster": "DUP-0010",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-09882",
+      "NEWP-10308"
+     ],
+     "who": "Eugène Scribe (French dramatist)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the playwright Eugène Scribe (spelled 'Bries' / 'Eydzhin Broye' in Yiddish)."
+  },
+  {
+   "cluster": "DUP-0011",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01736",
+      "NEWP-05917"
+     ],
+     "who": "Eliza Orzeszkowa (Polish author)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the author Eliza Orzeszkowa."
+  },
+  {
+   "cluster": "DUP-0012",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03081",
+      "NEWP-04369",
+      "NEWP-04370"
+     ],
+     "who": "Elmer Rice",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the American playwright Elmer Rice."
+  },
+  {
+   "cluster": "DUP-0013",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04373",
+      "NEWP-05918"
+     ],
+     "who": "Emma Goldman",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the anarchist Emma Goldman."
+  },
+  {
+   "cluster": "DUP-0014",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05207",
+      "NEWP-10044",
+      "NEWP-10045"
+     ],
+     "who": "Hyman Rapoport (actor)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Yiddish theatre actor Hyman Rapoport."
+  },
+  {
+   "cluster": "DUP-0015",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00807",
+      "NEWP-00808",
+      "NEWP-00809",
+      "NEWP-00810",
+      "NEWP-00811",
+      "NEWP-02654",
+      "NEWP-03802",
+      "NEWP-05217",
+      "NEWP-06459",
+      "NEWP-07850",
+      "NEWP-07851",
+      "NEWP-10056",
+      "NEWP-10057"
+     ],
+     "who": "Henekh Kon (composer and musician)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the composer and musical director Henekh Kon."
+  },
+  {
+   "cluster": "DUP-0016",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00804",
+      "NEWP-00805"
+     ],
+     "who": "Henekh Bartshinski (painter)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the painter Henekh Bartshinski."
+  },
+  {
+   "cluster": "DUP-0017",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00816",
+      "NEWP-02655",
+      "NEWP-02656",
+      "NEWP-03804",
+      "NEWP-03805",
+      "NEWP-03806",
+      "NEWP-05221",
+      "NEWP-05222",
+      "NEWP-07853",
+      "NEWP-07854",
+      "NEWP-10061",
+      "NEWP-10062"
+     ],
+     "who": "Henrietta Schnitzer (actress)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the actress Henrietta Schnitzer (including minor spelling variants like Schnitzo)."
+  },
+  {
+   "cluster": "DUP-0018",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03618",
+      "NEWP-03619"
+     ],
+     "who": "Abe Finkel (director on the English stage, son of Morris and Emma Finkel)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Abe Finkel, son of Morris and Emma."
+  },
+  {
+   "cluster": "DUP-0019",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02498",
+      "NEWP-03617",
+      "NEWP-07568"
+     ],
+     "who": "Abe Dorf (actor, husband of Etel Dorf)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Abe Dorf."
+  },
+  {
+   "cluster": "DUP-0020",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02661",
+      "NEWP-02662",
+      "NEWP-07855",
+      "NEWP-07856",
+      "NEWP-07857",
+      "NEWP-10065"
+     ],
+     "who": "Harry Bernstein (Cleveland theatre director and saloon owner)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Harry Bernstein, Cleveland Yiddish theatre manager."
+  },
+  {
+   "cluster": "DUP-0021",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03815",
+      "NEWP-03816"
+     ],
+     "who": "Harrison Grey Fiske (American theatrical producer)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Harrison Grey Fiske."
+  },
+  {
+   "cluster": "DUP-0022",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00823",
+      "NEWP-00824",
+      "NEWP-00825",
+      "NEWP-02666",
+      "NEWP-03819",
+      "NEWP-10067",
+      "NEWP-10068"
+     ],
+     "who": "Herman Heijermans (Dutch playwright)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the playwright Herman Heijermans."
+  },
+  {
+   "cluster": "DUP-0023",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00049",
+      "NEWP-07145"
+     ],
+     "who": "Herman V. (actor, brother of Moshe Weinberg)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Herman Weinberg (brother of Moshe)."
+  },
+  {
+   "cluster": "DUP-0024",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00826",
+      "NEWP-02669",
+      "NEWP-05238",
+      "NEWP-10069"
+     ],
+     "who": "Herman Fenigshteyn (actor)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the actor Herman Fenigshteyn (brother of Adolf)."
+  },
+  {
+   "cluster": "DUP-0025",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05239",
+      "NEWP-06462",
+      "NEWP-10070"
+     ],
+     "who": "Herman Feninshteyn / Fenigshteyn (actor)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Herman Fenigshteyn, actor and brother of Adolf."
+  },
+  {
+   "cluster": "DUP-0026",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00061",
+      "NEWP-00827",
+      "NEWP-00828",
+      "NEWP-00829",
+      "NEWP-00830",
+      "NEWP-00831",
+      "NEWP-00832",
+      "NEWP-00833",
+      "NEWP-00834",
+      "NEWP-00835",
+      "NEWP-00836"
+     ],
+     "who": "Herman Kruk, chronicler of the Vilna Ghetto",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the same Herman Kruk, author of the Vilna Ghetto diary."
+  },
+  {
+   "cluster": "DUP-0027",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01750",
+      "NEWP-01751"
+     ],
+     "who": "Erna Zeiderman, Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actress Erna Zeiderman."
+  },
+  {
+   "cluster": "DUP-0028",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04380",
+      "NEWP-10773"
+     ],
+     "who": "Ernest Bloch, Jewish composer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the well-known composer Ernest Bloch."
+  },
+  {
+   "cluster": "DUP-0029",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01752",
+      "NEWP-03088",
+      "NEWP-05924",
+      "NEWP-08640"
+     ],
+     "who": "Ernst Toller, German-Jewish playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the dramatist Ernst Toller."
+  },
+  {
+   "cluster": "DUP-0031",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04349",
+      "NEWP-04350"
+     ],
+     "who": "Edward G. Robinson, actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor Edward G. Robinson."
+  },
+  {
+   "cluster": "DUP-0032",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03070",
+      "NEWP-03071"
+     ],
+     "who": "Edmund Zayenda, Yiddish actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor Edmund Zayenda."
+  },
+  {
+   "cluster": "DUP-0033",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00753",
+      "NEWP-00754"
+     ],
+     "who": "Dr. Edmund Stein, scholar and acquaintance",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dr. Edmund Stein."
+  },
+  {
+   "cluster": "DUP-0034",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00265",
+      "NEWP-01712",
+      "NEWP-03074"
+     ],
+     "who": "Ozer Glantz, teacher and father of the poet A. Glantz-Leyeles",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Ozer Glantz, teacher and father of the poet."
+  },
+  {
+   "cluster": "DUP-0035",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02674",
+      "NEWP-10081",
+      "NEWP-10082"
+     ],
+     "who": "Vsevolod Ivanov, Russian playwright of 'Armored Train 14-69'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the author V. Ivanov."
+  },
+  {
+   "cluster": "DUP-0036",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00845",
+      "NEWP-07872",
+      "NEWP-10090"
+     ],
+     "who": "Valentin Kataev, playwright/author",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the author V. Kataev."
+  },
+  {
+   "cluster": "DUP-0037",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02438",
+      "NEWP-04865"
+     ],
+     "who": "A. W. Binder, composer and music lecturer in America",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the composer and lecturer A. W. Binder."
+  },
+  {
+   "cluster": "DUP-0038",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03838",
+      "NEWP-10098"
+     ],
+     "who": "Wacław Grubiński, Polish playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the author Wacław Grubiński."
+  },
+  {
+   "cluster": "DUP-0039",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01781",
+      "NEWP-03109"
+     ],
+     "who": "Pepi Weinberg, Yiddish actress and Broder singer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to actress Pepi Weinberg."
+  },
+  {
+   "cluster": "DUP-0040",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01814",
+      "NEWP-03460"
+     ],
+     "who": "Feige-Reizel Seydenweber, wife of Nachman Seydenweber",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same wife of Nachman Seydenweber."
+  },
+  {
+   "cluster": "DUP-0041",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07919",
+      "NEWP-07920"
+     ],
+     "who": "Velvel Shestopal, composer/creator associated with Goldfaden",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Velvel Shestopal."
+  },
+  {
+   "cluster": "DUP-0042",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04636",
+      "NEWP-07918"
+     ],
+     "who": "Velvel der Groyse (Velvel the Great), klezmer and conductor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the musician Velvel der Groyse."
+  },
+  {
+   "cluster": "DUP-0043",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01827",
+      "NEWP-01828"
+     ],
+     "who": "Felix Hasenfeld",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Felix Hasenfeld."
+  },
+  {
+   "cluster": "DUP-0044",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03140",
+      "NEWP-08723",
+      "NEWP-10848"
+     ],
+     "who": "Fanny Blumenthal, Yiddish actress and theatre manager",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Fanny Blumenthal."
+  },
+  {
+   "cluster": "DUP-0045",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04443",
+      "NEWP-07017",
+      "NEWP-10851",
+      "NEWP-10852"
+     ],
+     "who": "Fanny Tomashewsky (née Finkel), Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Fanny Tomashewsky."
+  },
+  {
+   "cluster": "DUP-0046",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05940",
+      "NEWP-10800"
+     ],
+     "who": "Peter Nansen, Danish author",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to author Peter Nansen."
+  },
+  {
+   "cluster": "DUP-0047",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08696",
+      "NEWP-08697"
+     ],
+     "who": "Fi Klug, variety performer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Fi Klug."
+  },
+  {
+   "cluster": "DUP-0048",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00868",
+      "NEWP-00869",
+      "NEWP-02693",
+      "NEWP-05276",
+      "NEWP-05278",
+      "NEWP-06470",
+      "NEWP-07912"
+     ],
+     "who": "Viera Kanievska (Konievska), operetta actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the operetta star Viera Kanievska."
+  },
+  {
+   "cluster": "DUP-0049",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00870",
+      "NEWP-10118"
+     ],
+     "who": "Viera Kanievska-Breitman, actress and troupe leader",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Viera Kanievska-Breitman (identical entries with spelling variations)."
+  },
+  {
+   "cluster": "DUP-0050",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03843",
+      "NEWP-07906"
+     ],
+     "who": "Wilhelm Feldman, Polish-Jewish critic and author",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Wilhelm Feldman."
+  },
+  {
+   "cluster": "DUP-0051",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00863",
+      "NEWP-00864",
+      "NEWP-03844",
+      "NEWP-05271",
+      "NEWP-05272",
+      "NEWP-06467",
+      "NEWP-06468"
+     ],
+     "who": "Willy Goldstein, Yiddish actor, chronicler, and theatre director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the actor and director Willy Goldstein."
+  },
+  {
+   "cluster": "DUP-0052",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02688",
+      "NEWP-07907"
+     ],
+     "who": "Willy Schwartz, actor and singer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same Willy Schwartz (Шварц), active as an actor and singer in Yiddish theatre."
+  },
+  {
+   "cluster": "DUP-0053",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10825",
+      "NEWP-10826"
+     ],
+     "who": "Philip Langman, playwright/author",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the author/playwright Philip Langman."
+  },
+  {
+   "cluster": "DUP-0054",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03351",
+      "NEWP-03847"
+     ],
+     "who": "William Sperling, director in Philadelphia",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to director William Sperling in Philadelphia."
+  },
+  {
+   "cluster": "DUP-0055",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01770",
+      "NEWP-04393"
+     ],
+     "who": "Pinye Katz, writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the writer Pinye Katz."
+  },
+  {
+   "cluster": "DUP-0056",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01771",
+      "NEWP-03102"
+     ],
+     "who": "Pinyek Beigelman, musician and son of David Beigelman and Anja Foderman",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions clearly refer to Pinyek Beigelman, a musician who is the son of the respective subjects."
+  },
+  {
+   "cluster": "DUP-0057",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02253",
+      "NEWP-02254",
+      "NEWP-02255",
+      "NEWP-03329",
+      "NEWP-03330",
+      "NEWP-11196",
+      "NEWP-11197",
+      "NEWP-11198"
+     ],
+     "who": "Fishel Kanapov (Kanapov / Konapov / Knapov), Yiddish actor and troupe leader",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All spelling variants (קאַנאַפּאָוו, קאָנאַפּאָוו, קנאַפּאָוו) refer to the same Yiddish actor and troupe leader Fishel Kanapov."
+  },
+  {
+   "cluster": "DUP-0058",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05933",
+      "NEWP-05947"
+     ],
+     "who": "Pyotr Weinberg / Professor Weinberg, composer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to composer Pyotr Weinberg (referred to as Prof. Weinberg in the second mention)."
+  },
+  {
+   "cluster": "DUP-0059",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01762",
+      "NEWP-03097"
+     ],
+     "who": "Pola Kejzer, actress and wife of Moshe Polakevitch",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actress Pola Kejzer."
+  },
+  {
+   "cluster": "DUP-0060",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06843",
+      "NEWP-07886",
+      "NEWP-07887",
+      "NEWP-07889"
+     ],
+     "who": "Wolf Litwak (Litvak), owner of a garden in Warsaw",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Wolf Litwak/Litvak, owner of the theatrical garden in Warsaw."
+  },
+  {
+   "cluster": "DUP-0061",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07888",
+      "NEWP-07890",
+      "NEWP-10100"
+     ],
+     "who": "Wolf Litwaks (Litvaks), owner of a garden/courtyard in Warsaw",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Wolf Litwaks (possessive form of Litwak), owner of the same Warsaw garden/courtyard."
+  },
+  {
+   "cluster": "DUP-0062",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08706",
+      "NEWP-09098"
+     ],
+     "who": "Florencio Sánchez, Uruguayan playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Uruguayan playwright Florencio Sánchez."
+  },
+  {
+   "cluster": "DUP-0063",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03331",
+      "NEWP-03332",
+      "NEWP-06788"
+     ],
+     "who": "Florence Weiss, actress and singer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to actress and singer Florence Weiss."
+  },
+  {
+   "cluster": "DUP-0064",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07874",
+      "NEWP-07884",
+      "NEWP-10101"
+     ],
+     "who": "Walter Wassermann, German theatre director in Łódź",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to theatre director Walter Wassermann."
+  },
+  {
+   "cluster": "DUP-0065",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03836",
+      "NEWP-10095"
+     ],
+     "who": "Van Rosen, decorator/costumer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Van Rosen (or Van-Rosen), active in set and costume design."
+  },
+  {
+   "cluster": "DUP-0066",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03107",
+      "NEWP-04396",
+      "NEWP-04397",
+      "NEWP-06669"
+     ],
+     "who": "Pinchas Jassinowsky (Yasinovsky / Yosinovsky), cantor and composer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All spelling variants refer to the well-known cantor and composer Pinchas Jassinowsky."
+  },
+  {
+   "cluster": "DUP-0067",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01774",
+      "NEWP-01775",
+      "NEWP-01776"
+     ],
+     "who": "Pinchas Schwartz, painter and writer/chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Pinchas Schwartz, chronicler and artist of the Holocaust period."
+  },
+  {
+   "cluster": "DUP-0068",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03002",
+      "NEWP-03121"
+     ],
+     "who": "President Calvin Coolidge and Mrs. Coolidge",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "These two mentions refer to the presidential couple (President Coolidge and Mrs. Coolidge) in the same anecdote."
+  },
+  {
+   "cluster": "DUP-0069",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01785",
+      "NEWP-10811"
+     ],
+     "who": "Professor Castaldi / Kostaldi, professor of harmony and counterpoint",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the music professor teaching Albert Segalesco."
+  },
+  {
+   "cluster": "DUP-0070",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02479",
+      "NEWP-04944"
+     ],
+     "who": "Efrem Zimbalist, violinist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the famous violinist Efrem Zimbalist."
+  },
+  {
+   "cluster": "DUP-0071",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00417",
+      "NEWP-00418",
+      "NEWP-00485",
+      "NEWP-00486",
+      "NEWP-03585",
+      "NEWP-04945",
+      "NEWP-04946",
+      "NEWP-06388"
+     ],
+     "who": "Ephraim Kaganovsky (Kaganovski), Yiddish writer and chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the well-known Yiddish writer and chronicler Ephraim Kaganovsky."
+  },
+  {
+   "cluster": "DUP-0072",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01831",
+      "NEWP-04444",
+      "NEWP-05997"
+     ],
+     "who": "Franz Lehár, composer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the famous composer Franz Lehár."
+  },
+  {
+   "cluster": "DUP-0073",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02256",
+      "NEWP-10855"
+     ],
+     "who": "Franciszek Wysocki, director of a dramatic school",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Franciszek Wysocki."
+  },
+  {
+   "cluster": "DUP-0074",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10856",
+      "NEWP-11199"
+     ],
+     "who": "František Langer, playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Czech playwright František Langer."
+  },
+  {
+   "cluster": "DUP-0075",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08726",
+      "NEWP-09284"
+     ],
+     "who": "Frank Wedekind, German playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the German playwright Frank Wedekind."
+  },
+  {
+   "cluster": "DUP-0076",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01833",
+      "NEWP-01834"
+     ],
+     "who": "Frau Judt, concession holder / family member",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same individual, Frau Judt."
+  },
+  {
+   "cluster": "DUP-0077",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01795",
+      "NEWP-08685"
+     ],
+     "who": "Karolina Potocka (often referred to as Przybylska-Potocka), Polish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same Polish actress, with minor spelling variation in the surname."
+  },
+  {
+   "cluster": "DUP-0078",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10784",
+      "NEWP-10785"
+     ],
+     "who": "Paul Lindau, German dramatist and writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the well-known dramatist Paul Lindau."
+  },
+  {
+   "cluster": "DUP-0079",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01014",
+      "NEWP-04052"
+     ],
+     "who": "Chayke Laznik, Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same Yiddish actress Chayke Laznik."
+  },
+  {
+   "cluster": "DUP-0080",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02746",
+      "NEWP-03916"
+     ],
+     "who": "Chaim Katilansky, folk singer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the folk singer Chaim Katilansky."
+  },
+  {
+   "cluster": "DUP-0081",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01007",
+      "NEWP-02744",
+      "NEWP-05365"
+     ],
+     "who": "Chaim Levin, Yiddish actor and singer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the same Yiddish actor and cultural activist Chaim Levin, husband of Jenny Lovitz."
+  },
+  {
+   "cluster": "DUP-0082",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01011",
+      "NEWP-01012",
+      "NEWP-01013"
+     ],
+     "who": "Haim-Leib Fuks, Yiddish writer and chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the writer and chronicler Haim-Leib Fuks."
+  },
+  {
+   "cluster": "DUP-0083",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06915",
+      "NEWP-06916",
+      "NEWP-06918"
+     ],
+     "who": "Chaim Lipe Goldenfad, father of Nahum Goldfad and brothers",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the father of the Goldfad brothers."
+  },
+  {
+   "cluster": "DUP-0084",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01008",
+      "NEWP-03892",
+      "NEWP-03915",
+      "NEWP-05366",
+      "NEWP-05367"
+     ],
+     "who": "Hayim Nahman Bialik, renowned Hebrew poet",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the famous Hebrew poet H. N. Bialik."
+  },
+  {
+   "cluster": "DUP-0085",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02741",
+      "NEWP-02742"
+     ],
+     "who": "Chaim Baruch Fishman, stage technician",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to stage technician Chaim Baruch Fishman."
+  },
+  {
+   "cluster": "DUP-0086",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03774",
+      "NEWP-09222"
+     ],
+     "who": "Dr. Chaim Spivak, physician associated with Denver sanatoriums",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dr. Chaim Spivak."
+  },
+  {
+   "cluster": "DUP-0087",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03917",
+      "NEWP-05369"
+     ],
+     "who": "Chaim Shapiro, lawyer and public activist",
+     "confidence": 0.9,
+     "ids_to_split": []
+    },
+    {
+     "ids": [
+      "NEWP-05780"
+     ],
+     "who": "Mrs. Chaim Shapiro, wife of the lawyer/activist",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": false,
+   "reason": "Mentions 3917 and 5369 refer to Chaim Shapiro the lawyer/activist, while 5780 refers to his wife."
+  },
+  {
+   "cluster": "DUP-0088",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08028",
+      "NEWP-10215"
+     ],
+     "who": "The Chafetz Chaim (Rabbi Yisrael Meir Kagan), prominent rabbi in Radin",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the famous Rabbi known as the Chafetz Chaim."
+  },
+  {
+   "cluster": "DUP-0089",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00997",
+      "NEWP-02739"
+     ],
+     "who": "Chayele Gruber, Yiddish singer and Habima member",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the artist and Habima member Chayele Gruber."
+  },
+  {
+   "cluster": "DUP-0090",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00999",
+      "NEWP-01000"
+     ],
+     "who": "Chayele Rosenthal, singer in the Vilna Ghetto",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the singer Chayele Rosenthal."
+  },
+  {
+   "cluster": "DUP-0091",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01001",
+      "NEWP-05358",
+      "NEWP-06497"
+     ],
+     "who": "Chayele Schiper (later wife of Joel Bergman), Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the actress Chayele Schiper."
+  },
+  {
+   "cluster": "DUP-0092",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01019",
+      "NEWP-01021"
+     ],
+     "who": "Chana Gachansky, daughter of Avraham Gachansky",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Chana, daughter of Avraham Gachansky."
+  },
+  {
+   "cluster": "DUP-0093",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02748",
+      "NEWP-03921",
+      "NEWP-08024"
+     ],
+     "who": "Chana Kadison, Yiddish actress and wife of Leib Kadison",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Yiddish actress Chana Kadison."
+  },
+  {
+   "cluster": "DUP-0094",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02731",
+      "NEWP-02732"
+     ],
+     "who": "Cantor Kahan in Vilna",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Cantor Kahan."
+  },
+  {
+   "cluster": "DUP-0095",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03902",
+      "NEWP-08002",
+      "NEWP-08003",
+      "NEWP-10192"
+     ],
+     "who": "Cantor Cooper, liturgical singer in Bucharest and elsewhere",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Cantor Cooper."
+  },
+  {
+   "cluster": "DUP-0096",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04909",
+      "NEWP-09724",
+      "NEWP-09725"
+     ],
+     "who": "Ahad Ha'am (Asher Zvi Hirsch Ginsberg), prominent Zionist thinker and essayist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the celebrated essayist and Zionist thinker Ahad Ha'am."
+  },
+  {
+   "cluster": "DUP-0097",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01135",
+      "NEWP-01151"
+     ],
+     "who": "Jacek Woszczerowicz, prominent Polish actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Polish actor Jacek Woszczerowicz."
+  },
+  {
+   "cluster": "DUP-0098",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02497",
+      "NEWP-02509"
+     ],
+     "who": "Itchele Schwartz, amateur theatre director/organizer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Itchele Schwartz."
+  },
+  {
+   "cluster": "DUP-0099",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02820",
+      "NEWP-04040",
+      "NEWP-04041",
+      "NEWP-05516",
+      "NEWP-10340"
+     ],
+     "who": "Itshok Feld, Yiddish comedian and actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Yiddish comedian and actor Itshok Feld."
+  },
+  {
+   "cluster": "DUP-0100",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04038",
+      "NEWP-06543"
+     ],
+     "who": "Yitskhok Janasowicz, Yiddish writer and chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Yiddish writer Yitskhok Janasowicz."
+  },
+  {
+   "cluster": "DUP-0101",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03205",
+      "NEWP-06081"
+     ],
+     "who": "Rabbi Yitzchak Elchanan Spektor, Chief Rabbi of Kovno",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Rabbi Yitzchak Elchanan."
+  },
+  {
+   "cluster": "DUP-0102",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04036",
+      "NEWP-04037",
+      "NEWP-05512",
+      "NEWP-05513"
+     ],
+     "who": "Yitskhok Berliner, Yiddish poet and writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the same Yiddish poet and writer Yitskhok Berliner."
+  },
+  {
+   "cluster": "DUP-0103",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05001",
+      "NEWP-05002",
+      "NEWP-06380",
+      "NEWP-06381",
+      "NEWP-06382"
+     ],
+     "who": "Itsik Feffer, Soviet Yiddish poet and playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions consistently refer to the well-known Soviet Yiddish poet Itsik Feffer."
+  },
+  {
+   "cluster": "DUP-0104",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10321",
+      "NEWP-10322"
+     ],
+     "who": "Yakov Eichenbaum, Yiddish poet and educator",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the poet and cultural figure R. Yakov Eichenbaum."
+  },
+  {
+   "cluster": "DUP-0105",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01246"
+     ],
+     "who": "Yakov Weinberg, actor",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-01257"
+     ],
+     "who": "Yakov Feinberg, director",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": true,
+   "reason": "The cluster mixes two different individuals with slightly different surnames (Weinberg vs Feinberg)."
+  },
+  {
+   "cluster": "DUP-0106",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05499",
+      "NEWP-05508"
+     ],
+     "who": "Yakov Feinstein, director of a children's theatre troupe",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Hermann Feinstein's brother, director Yakov Feinstein."
+  },
+  {
+   "cluster": "DUP-0107",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02813",
+      "NEWP-02814",
+      "NEWP-04035",
+      "NEWP-08150"
+     ],
+     "who": "Yakov Fishman, founder and director of the Folksbiene in New York",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Yiddish theatre director and writer Yakov Fishman in New York and Shanghai."
+  },
+  {
+   "cluster": "DUP-0108",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06538",
+      "NEWP-09402",
+      "NEWP-09535"
+     ],
+     "who": "Yakov Ginter, actor and director in Australia",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Yakov Ginter, founder of the Yiddish theatre in Melbourne, Australia."
+  },
+  {
+   "cluster": "DUP-0109",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01247",
+      "NEWP-01248"
+     ],
+     "who": "Yakov Moshkovitch, Yiddish actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor Yakov Moshkovitch."
+  },
+  {
+   "cluster": "DUP-0110",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08151",
+      "NEWP-08152"
+     ],
+     "who": "Yakov Rosenfeld, actor and organizer in South Africa",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Yakov Rosenfeld active in South Africa."
+  },
+  {
+   "cluster": "DUP-0111",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01256",
+      "NEWP-08156"
+     ],
+     "who": "Yakov Sherman, member of a dramatic society in Libau",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Yakov Sherman from Libau."
+  },
+  {
+   "cluster": "DUP-0112",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00097",
+      "NEWP-01251",
+      "NEWP-01252",
+      "NEWP-05503",
+      "NEWP-05504",
+      "NEWP-05505",
+      "NEWP-05506",
+      "NEWP-05507",
+      "NEWP-06542",
+      "NEWP-08153",
+      "NEWP-08154",
+      "NEWP-08155"
+     ],
+     "who": "Yankev Shternberg, Yiddish poet, director, and theatrical figure",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the prominent Yiddish poet and theatre director Yankev Shternberg."
+  },
+  {
+   "cluster": "DUP-0113",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01250",
+      "NEWP-05502"
+     ],
+     "who": "Yakov Shudrich, poet and literary figure in Lemberg",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Lemberg poet and activist Yakov Shudrich."
+  },
+  {
+   "cluster": "DUP-0114",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02457",
+      "NEWP-04034",
+      "NEWP-08143",
+      "NEWP-10320"
+     ],
+     "who": "Jacob P. Adler, famous Yiddish actor (and one mention of his cousin, painter Jacob Adler)",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": true,
+   "reason": "Most mentions refer to the famous actor Jacob P. Adler, but one mention (NEWP-08143) refers to his cousin, the painter Jacob Adler."
+  },
+  {
+   "cluster": "DUP-0115",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00136",
+      "NEWP-00141",
+      "NEWP-01233",
+      "NEWP-01234"
+     ],
+     "who": "Yekhiel Burgin, Vilna cultural figure and chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Yekhiel Burgin."
+  },
+  {
+   "cluster": "DUP-0116",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00128",
+      "NEWP-00233",
+      "NEWP-01230"
+     ],
+     "who": "Yekhezkl Konhendler, writer and chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Yekhezkl Konhendler."
+  },
+  {
+   "cluster": "DUP-0117",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02782",
+      "NEWP-02783"
+     ],
+     "who": "Yigal Mossenson, Israeli playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Israeli playwright Yigal Mossenson."
+  },
+  {
+   "cluster": "DUP-0118",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01140",
+      "NEWP-06997",
+      "NEWP-08093"
+     ],
+     "who": "Johan Fabricius, Dutch author/playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Dutch writer Johan (Yon) Fabricius."
+  },
+  {
+   "cluster": "DUP-0119",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01126",
+      "NEWP-01127"
+     ],
+     "who": "Yan Libgold, son of Zalman and Basie Libgold",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Yan, son of Zalman Libgold."
+  },
+  {
+   "cluster": "DUP-0120",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08087",
+      "NEWP-08088"
+     ],
+     "who": "Johann Strauss, composer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the composer Johann Strauss."
+  },
+  {
+   "cluster": "DUP-0121",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01130",
+      "NEWP-08082"
+     ],
+     "who": "Yankl Soroker, cantor in Odesa",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Cantor Yankl Soroker."
+  },
+  {
+   "cluster": "DUP-0122",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00794",
+      "NEWP-00795",
+      "NEWP-06454"
+     ],
+     "who": "Hirsh Glik, poet and partisan songwriter",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the famous ghetto poet and author of the Partisan Hymn, Hirsh Glik."
+  },
+  {
+   "cluster": "DUP-0123",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00791",
+      "NEWP-00792",
+      "NEWP-00793",
+      "NEWP-02651"
+     ],
+     "who": "Hirsh Abramovitch, Vilna educator, writer, and cultural activist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Hirsh Abramovitch."
+  },
+  {
+   "cluster": "DUP-0124",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08102",
+      "NEWP-08103"
+     ],
+     "who": "Yoshe Hand, garden owner and cabaret proprietor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Yoshe Hand."
+  },
+  {
+   "cluster": "DUP-0125",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00450",
+      "NEWP-03616",
+      "NEWP-04982"
+     ],
+     "who": "Izo / Iza Shapiro, Yiddish theatre director",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": false,
+   "reason": "The mentions refer to theatre director Izo/Iza Shapiro (husband of Itzik Heller / associated with the Yiddish State Theatre in Romania)."
+  },
+  {
+   "cluster": "DUP-0126",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01152",
+      "NEWP-05455",
+      "NEWP-08106",
+      "NEWP-09511"
+     ],
+     "who": "Yoshe Slonimer, well-known cantor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the prominent cantor Yoshe Slonimer."
+  },
+  {
+   "cluster": "DUP-0127",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05443",
+      "NEWP-06521"
+     ],
+     "who": "Josef Kainz, famous Austrian actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the famous Austrian actor Josef Kainz."
+  },
+  {
+   "cluster": "DUP-0128",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03992",
+      "NEWP-05444"
+     ],
+     "who": "Joseph Schildkraut, actor and director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Joseph Schildkraut, son of Rudolf Schildkraut and a well-known actor/director."
+  },
+  {
+   "cluster": "DUP-0129",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01147",
+      "NEWP-01148",
+      "NEWP-03998",
+      "NEWP-05450",
+      "NEWP-08095",
+      "NEWP-10286"
+     ],
+     "who": "Yossele Rosenblatt, famous cantor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the renowned cantor Yossele Rosenblatt (spelled slightly differently as Rosenblat/Rosenblot)."
+  },
+  {
+   "cluster": "DUP-0130",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00452",
+      "NEWP-04985"
+     ],
+     "who": "Izi Kharik, Yiddish writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Yiddish writer Izi Kharik."
+  },
+  {
+   "cluster": "DUP-0131",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-09732",
+      "NEWP-09733"
+     ],
+     "who": "Izi Hirsch, art painter",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same son of Edward/Rosa Margolis, an art painter named Izi Hirsch."
+  },
+  {
+   "cluster": "DUP-0132",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-09598",
+      "NEWP-09734",
+      "NEWP-09737",
+      "NEWP-09738"
+     ],
+     "who": "Isidor Edelstein, manager and husband of Anni Tomashevsky",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Isidor Edelstein, son of Joseph and Paulina Edelstein, and husband of Anni Tomashevsky."
+  },
+  {
+   "cluster": "DUP-0133",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02505",
+      "NEWP-02506"
+     ],
+     "who": "Isak Podlubny, conductor killed in pogroms",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same brother and conductor who died in the Ukrainian pogroms, with minor spelling variation in the surname (Podlubny / Fodlubny)."
+  },
+  {
+   "cluster": "DUP-0134",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00449",
+      "NEWP-00451"
+     ],
+     "who": "Izak Gertner, bar/buffet owner in Warsaw",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Warsaw bar/buffet owner Izak/Izok Gertner."
+  },
+  {
+   "cluster": "DUP-0135",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04049",
+      "NEWP-10351"
+     ],
+     "who": "Yisrael Kuper, cantor in Bucharest",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Cantor Yisrael Kuper in Bucharest."
+  },
+  {
+   "cluster": "DUP-0136",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02824",
+      "NEWP-10349"
+     ],
+     "who": "Yisrael Liechtenstein, educator and cultural activist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Yisrael Liechtenstein, leader of dramatic groups and educational activist in Vilna."
+  },
+  {
+   "cluster": "DUP-0137",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01271",
+      "NEWP-04045",
+      "NEWP-10347"
+     ],
+     "who": "Yisrael Alter, cantor and composer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the cantor and composer Yisrael Alter."
+  },
+  {
+   "cluster": "DUP-0138",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10354",
+      "NEWP-10355"
+     ],
+     "who": "Yisrael-Mendl Hertz, singer and badchan",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Yisrael-Mendl Hertz, relative/son of Alter Melitzer (Alter Hertz), active as a singer and badchan."
+  },
+  {
+   "cluster": "DUP-0139",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08169",
+      "NEWP-10352"
+     ],
+     "who": "Yisrael Rabinovich, dramatizer of Mendele's works",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Yisrael Rabinovich who co-dramatized Mendele Mokher Sforim's 'Fishke der Krumer' in 1896."
+  },
+  {
+   "cluster": "DUP-0140",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01274",
+      "NEWP-01275",
+      "NEWP-01276",
+      "NEWP-01277",
+      "NEWP-01278"
+     ],
+     "who": "Yisrael Segal (Segol), chronicler and theater organizer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Yisrael Segal/Segol, a chronicler and theatrical figure who provides historical testimonies about Yiddish theater."
+  },
+  {
+   "cluster": "DUP-0141",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00445",
+      "NEWP-09726",
+      "NEWP-09727"
+     ],
+     "who": "Ida Natan (Ido), Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Ida Natan (also called Ido), daughter of Simcha Natan and Naomi Leventhal, who became a Yiddish actress."
+  },
+  {
+   "cluster": "DUP-0142",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02786",
+      "NEWP-10293"
+     ],
+     "who": "Joel Spiegel, chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Joel Spiegel as a chronicler of Yiddish theatrical information."
+  },
+  {
+   "cluster": "DUP-0143",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01161",
+      "NEWP-10292"
+     ],
+     "who": "Joel Slonim, critic and journalist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Joel Slonim, a known Yiddish theater critic and journalist."
+  },
+  {
+   "cluster": "DUP-0144",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00040",
+      "NEWP-00219",
+      "NEWP-01166",
+      "NEWP-01167",
+      "NEWP-01168",
+      "NEWP-01169",
+      "NEWP-01170",
+      "NEWP-01171",
+      "NEWP-01172",
+      "NEWP-01173",
+      "NEWP-01174",
+      "NEWP-01175",
+      "NEWP-01176",
+      "NEWP-01177",
+      "NEWP-01178",
+      "NEWP-01179",
+      "NEWP-05469",
+      "NEWP-05470",
+      "NEWP-05471",
+      "NEWP-05472",
+      "NEWP-06319",
+      "NEWP-06529",
+      "NEWP-06530"
+     ],
+     "who": "Julian Schwartz (Shvarts / Shvorts), Yiddish theater chronicler and actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Julian Schwartz, a prolific chronicler and memoirist of Yiddish theater in Bessarabia and Romania."
+  },
+  {
+   "cluster": "DUP-0145",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01180",
+      "NEWP-10296"
+     ],
+     "who": "Julius Halle, chief director of the Vienna City Theater",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Julius Halle (Hale), director at the Vienna City Theater."
+  },
+  {
+   "cluster": "DUP-0146",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04009",
+      "NEWP-08118",
+      "NEWP-09275"
+     ],
+     "who": "Julius Holer (Haller), director and teacher in Vienna",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Julius Holer/Haller, director at the Vienna City Theater and diction teacher."
+  },
+  {
+   "cluster": "DUP-0147",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00368",
+      "NEWP-07457"
+     ],
+     "who": "Julius Adler, actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Yiddish actor Julius Adler."
+  },
+  {
+   "cluster": "DUP-0148",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00054",
+      "NEWP-00148",
+      "NEWP-00165",
+      "NEWP-00171",
+      "NEWP-00173",
+      "NEWP-00175",
+      "NEWP-01187",
+      "NEWP-01188",
+      "NEWP-01189",
+      "NEWP-01190",
+      "NEWP-01191",
+      "NEWP-01192",
+      "NEWP-01193",
+      "NEWP-01194",
+      "NEWP-01195",
+      "NEWP-01196",
+      "NEWP-01197"
+     ],
+     "who": "Yoyne Radinov (Rodinov), chronicler of the Riga Ghetto theater",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Yoyne Radinov (or Rodinov), who documented Yiddish theater artists in the Riga Ghetto."
+  },
+  {
+   "cluster": "DUP-0149",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01158",
+      "NEWP-04003",
+      "NEWP-04004"
+     ],
+     "who": "Yehoshua Bar-Yosef, playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the playwright Yehoshua Bar-Yosef."
+  },
+  {
+   "cluster": "DUP-0150",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04717",
+      "NEWP-08126"
+     ],
+     "who": "Joseph Perl, Haskalah figure and educator in Tarnopol",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Joseph Perl, the prominent Hebrew writer and educational leader associated with Tarnopol."
+  },
+  {
+   "cluster": "DUP-0151",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01219",
+      "NEWP-01220"
+     ],
+     "who": "Joseph Kirman, poet and writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the writer and poet Joseph Kirman."
+  },
+  {
+   "cluster": "DUP-0152",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02798",
+      "NEWP-05451",
+      "NEWP-05482",
+      "NEWP-05483",
+      "NEWP-08128"
+     ],
+     "who": "Yosef Kaminsky, composer and violinist, son of Avrom-Yitskhok and Esther-Rhel Kaminsky",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the same composer and musician Yosef Kaminsky, son of the Kaminsky family."
+  },
+  {
+   "cluster": "DUP-0153",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02794",
+      "NEWP-02795"
+     ],
+     "who": "Yosef Green, theatre director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Yiddish theatre director Yosef Green."
+  },
+  {
+   "cluster": "DUP-0154",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00743",
+      "NEWP-07802",
+      "NEWP-09264",
+      "NEWP-10001"
+     ],
+     "who": "Dr. Yosef Luria, editor of 'Der Yud' and intellectual/writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions consistently refer to Dr. Yosef Luria, editor and influential figure associated with 'Der Yud'."
+  },
+  {
+   "cluster": "DUP-0155",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01205",
+      "NEWP-01206"
+     ],
+     "who": "Yosef Neyvirt, actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor Yosef Neyvirt."
+  },
+  {
+   "cluster": "DUP-0156",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01223",
+      "NEWP-01224"
+     ],
+     "who": "Yosef Shayevitch, Yiddish actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor Yosef Shayevitch, husband of Dina and father of Yisrael."
+  },
+  {
+   "cluster": "DUP-0157",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01228",
+      "NEWP-01229"
+     ],
+     "who": "Yosef-Shimen Goldshteyn, writer and refugee",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the writer/refugee Yosef-Shimen Goldshteyn."
+  },
+  {
+   "cluster": "DUP-0158",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00036",
+      "NEWP-00135",
+      "NEWP-01208",
+      "NEWP-01209",
+      "NEWP-01210",
+      "NEWP-01211",
+      "NEWP-01212",
+      "NEWP-01213",
+      "NEWP-01214",
+      "NEWP-01215",
+      "NEWP-01216"
+     ],
+     "who": "Yosef Sandel, art historian and author of 'Umgekumene yidishe kinstler'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions clearly refer to Yosef Sandel, the chronicler and author of books on martyred Jewish artists."
+  },
+  {
+   "cluster": "DUP-0159",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00038",
+      "NEWP-01207"
+     ],
+     "who": "Yosef Sandler (Sandel), chronicler/informant",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Yosef Sandler providing historical/biographical information."
+  },
+  {
+   "cluster": "DUP-0160",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05180",
+      "NEWP-05459"
+     ],
+     "who": "Dr. Yehuda Kaufman, scholar and school principal",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dr. Yehuda Kaufman."
+  },
+  {
+   "cluster": "DUP-0161",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01153",
+      "NEWP-01154",
+      "NEWP-06525"
+     ],
+     "who": "Yehuda Halevi, medieval Hebrew poet",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the classical poet Yehuda Halevi."
+  },
+  {
+   "cluster": "DUP-0162",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04001",
+      "NEWP-04734",
+      "NEWP-05460",
+      "NEWP-09145"
+     ],
+     "who": "Yehuda Steinberg, Hebrew and Yiddish writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the well-known Hebrew-Yiddish writer Yehuda Steinberg."
+  },
+  {
+   "cluster": "DUP-0163",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02791",
+      "NEWP-04008"
+     ],
+     "who": "Yudel Mark, Yiddish linguist and educator",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Yiddishist Yudel Mark."
+  },
+  {
+   "cluster": "DUP-0164",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-09932",
+      "NEWP-09933"
+     ],
+     "who": "Georg Kaiser, German expressionist playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the playwright Georg Kaiser."
+  },
+  {
+   "cluster": "DUP-0165",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03189",
+      "NEWP-06058",
+      "NEWP-06059"
+     ],
+     "who": "Clifford Odets, American playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the American playwright Clifford Odets."
+  },
+  {
+   "cluster": "DUP-0166",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01978",
+      "NEWP-08846"
+     ],
+     "who": "Kalman Ebel, Yiddish theatre director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to theatre director Kalman Ebel."
+  },
+  {
+   "cluster": "DUP-0167",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02402",
+      "NEWP-06061"
+     ],
+     "who": "Kalman Reisen, father of Zalman and Sarah Reisen, writer and maskil",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Kalman Reisen, father of the Reisen siblings."
+  },
+  {
+   "cluster": "DUP-0168",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07714",
+      "NEWP-09903"
+     ],
+     "who": "Golde Shapiro, Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actress Golde Shapiro (Shapiro)."
+  },
+  {
+   "cluster": "DUP-0169",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08777",
+      "NEWP-08802"
+     ],
+     "who": "Kanievska-Breytman, Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actress Kanievska-Breytman touring with Max Bryn."
+  },
+  {
+   "cluster": "DUP-0170",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01917",
+      "NEWP-08795",
+      "NEWP-08796",
+      "NEWP-08797"
+     ],
+     "who": "Kantor Bachman (Bochman), cantor in Lemberg/Budapest",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Cantor Bachman/Bochman in Lemberg and Budapest."
+  },
+  {
+   "cluster": "DUP-0171",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00241",
+      "NEWP-09309"
+     ],
+     "who": "Kantor Avrom-Ber Birnboym, cantor in Czestochowa",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Cantor Avrom-Ber Birnboym."
+  },
+  {
+   "cluster": "DUP-0172",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03708",
+      "NEWP-07711",
+      "NEWP-07712",
+      "NEWP-09900"
+     ],
+     "who": "Gabriela Zapolska, Polish playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the playwright Gabriela Zapolska."
+  },
+  {
+   "cluster": "DUP-0173",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07727",
+      "NEWP-07728",
+      "NEWP-07729",
+      "NEWP-09914",
+      "NEWP-09915"
+     ],
+     "who": "Gabriel Finkelstein, composer, actor, and troupe leader",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the composer and Yiddish theatre entrepreneur Gabriel Finkelstein."
+  },
+  {
+   "cluster": "DUP-0174",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05118",
+      "NEWP-06426"
+     ],
+     "who": "Grisha Grossman, chronicler/informant on Yiddish theatre",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Grisha Grossman as a source of theatre history."
+  },
+  {
+   "cluster": "DUP-0175",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00074",
+      "NEWP-00209",
+      "NEWP-00655",
+      "NEWP-00656",
+      "NEWP-00657",
+      "NEWP-00658",
+      "NEWP-09947"
+     ],
+     "who": "Grishe/Grisha Rotshteyn (Rotshtein), make-up artist, chronicler, husband of Pela",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Grisha Rotshteyn, the theatre make-up artist and chronicler."
+  },
+  {
+   "cluster": "DUP-0176",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01925",
+      "NEWP-01926"
+     ],
+     "who": "Karl Ebel, Yiddish actor and theatre director in Galicia",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Galician Yiddish theatre director Karl Ebel."
+  },
+  {
+   "cluster": "DUP-0177",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03172",
+      "NEWP-08814",
+      "NEWP-10902"
+     ],
+     "who": "Karl Schönherr, Austrian dramatist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the well-known playwright Karl Schönherr."
+  },
+  {
+   "cluster": "DUP-0178",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08783",
+      "NEWP-10903"
+     ],
+     "who": "Karl Schramek (Schromek), actor from Lemberg",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor Karl Schramek/Schromek."
+  },
+  {
+   "cluster": "DUP-0179",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01921",
+      "NEWP-06041",
+      "NEWP-08810",
+      "NEWP-08811",
+      "NEWP-10899"
+     ],
+     "who": "Karol Adwentowicz, prominent Polish actor and director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the famous Polish actor and director Karol Adwentowicz."
+  },
+  {
+   "cluster": "DUP-0180",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05175",
+      "NEWP-09992",
+      "NEWP-09993"
+     ],
+     "who": "Dr. Gershon Levin, physician and communal activist in Warsaw",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Dr. Gershon Levin."
+  },
+  {
+   "cluster": "DUP-0181",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03165",
+      "NEWP-03166",
+      "NEWP-04469"
+     ],
+     "who": "Kadia Molodowsky, Yiddish poet and writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Yiddish writer Kadia Molodowsky."
+  },
+  {
+   "cluster": "DUP-0182",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01946",
+      "NEWP-03179",
+      "NEWP-03180",
+      "NEWP-06052"
+     ],
+     "who": "Kurt Katsch (Kotsch), actor and theatre ensemble leader",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Kurt Katsch/Kotsch."
+  },
+  {
+   "cluster": "DUP-0183",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00202",
+      "NEWP-01989",
+      "NEWP-05213"
+     ],
+     "who": "Hillel Zeitlin, prominent Jewish writer, philosopher, and critic",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Hillel Zeitlin."
+  },
+  {
+   "cluster": "DUP-0184",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05579",
+      "NEWP-10400"
+     ],
+     "who": "Lea Weiner, author and journalist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Lea Weiner."
+  },
+  {
+   "cluster": "DUP-0185",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08229",
+      "NEWP-10401",
+      "NEWP-10402"
+     ],
+     "who": "Leo Wiener, historian of Yiddish literature and professor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Leo Wiener, author of the History of Yiddish Literature."
+  },
+  {
+   "cluster": "DUP-0186",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01345",
+      "NEWP-01346",
+      "NEWP-02856",
+      "NEWP-02857",
+      "NEWP-02858",
+      "NEWP-02859",
+      "NEWP-02860",
+      "NEWP-04096",
+      "NEWP-04097",
+      "NEWP-04098",
+      "NEWP-04099",
+      "NEWP-05580",
+      "NEWP-05581",
+      "NEWP-05583",
+      "NEWP-05584",
+      "NEWP-06560"
+     ],
+     "who": "Leo Fuchs (Leah Fuchs), well-known Yiddish actor and comedian",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the famous Yiddish actor Leo Fuchs (sometimes misspelled as Leah or female in OCR)."
+  },
+  {
+   "cluster": "DUP-0187",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04067"
+     ],
+     "who": "Lola Goldberg (Etie Menye)",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-06553"
+     ],
+     "who": "Leah Goldberg, playwright and poet",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": true,
+   "reason": "The mentions refer to two different individuals with similar names: Lola Goldberg (actress in a studio) and Leah Goldberg (dramatist)."
+  },
+  {
+   "cluster": "DUP-0188",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05043",
+      "NEWP-05543"
+     ],
+     "who": "Leah Bogova, Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actress Leah Bogova."
+  },
+  {
+   "cluster": "DUP-0189",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10372",
+      "NEWP-10373"
+     ],
+     "who": "Leah Simon, daughter of Simon who acted on the Yiddish stage",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Leah Simon."
+  },
+  {
+   "cluster": "DUP-0190",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-09646",
+      "NEWP-09647"
+     ],
+     "who": "Alexandre Dumas (author of 'Kean')",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the author Alexandre Dumas."
+  },
+  {
+   "cluster": "DUP-0191",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02866",
+      "NEWP-04113"
+     ],
+     "who": "Leopold Spachner, theatre manager and husband of Berta Kalich",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Leopold Spachner."
+  },
+  {
+   "cluster": "DUP-0192",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00382"
+     ],
+     "who": "Alex Schwartz",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-00744"
+     ],
+     "who": "Dr. Joseph Schwartz",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": true,
+   "reason": "The cluster conflates two different individuals: Alex Schwartz and Dr. Joseph Schwartz."
+  },
+  {
+   "cluster": "DUP-0193",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00384",
+      "NEWP-09656",
+      "NEWP-09657"
+     ],
+     "who": "Aleksander Zelwerowicz, prominent Polish actor and director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Aleksander Zelwerowicz."
+  },
+  {
+   "cluster": "DUP-0194",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02864",
+      "NEWP-04106"
+     ],
+     "who": "Leon Fuchs, actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor Leon Fuchs."
+  },
+  {
+   "cluster": "DUP-0195",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01350",
+      "NEWP-01351"
+     ],
+     "who": "Leon Schiller, famous Polish director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the director Leon Schiller."
+  },
+  {
+   "cluster": "DUP-0196",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01354",
+      "NEWP-04109",
+      "NEWP-04110",
+      "NEWP-04111",
+      "NEWP-05589",
+      "NEWP-06561"
+     ],
+     "who": "Leonid Sokolov, actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the actor Leonid Sokolov."
+  },
+  {
+   "cluster": "DUP-0197",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00143",
+      "NEWP-01297"
+     ],
+     "who": "Leib Kolodny, father of Yosale Kolodny",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Leib Kolodny."
+  },
+  {
+   "cluster": "DUP-0198",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00746",
+      "NEWP-02848"
+     ],
+     "who": "Dr. Leib Hammer, critic",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dr. Leib Hammer."
+  },
+  {
+   "cluster": "DUP-0199",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01330",
+      "NEWP-01331"
+     ],
+     "who": "Leibele Maler, prompter and communal figure",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Leibele Maler."
+  },
+  {
+   "cluster": "DUP-0200",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07350",
+      "NEWP-10394"
+     ],
+     "who": "Leibele Schwartz, actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor Leibele Schwartz."
+  },
+  {
+   "cluster": "DUP-0201",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04089",
+      "NEWP-04090",
+      "NEWP-05572"
+     ],
+     "who": "Leibush Lehrer, Yiddish educator, writer, and director of Boyberik",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Leibush Lehrer."
+  },
+  {
+   "cluster": "DUP-0202",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00004",
+      "NEWP-01337",
+      "NEWP-01338"
+     ],
+     "who": "Leyzer Ran, a Yiddish cultural chronicler, writer, and biographer from Vilna",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the same writer and chronicler Leyzer Ran."
+  },
+  {
+   "cluster": "DUP-0203",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-09652",
+      "NEWP-09653"
+     ],
+     "who": "Aleksandr Zederboym, editor of Ha-Melitz and chronicler of Shlomo Ettinger",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions clearly refer to Aleksandr Zederboym, the well-known Hebrew/Yiddish publisher and editor."
+  },
+  {
+   "cluster": "DUP-0204",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00126",
+      "NEWP-05003"
+     ],
+     "who": "Eliezer Schindler, author of 'Yidish un khasidish'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Eliezer Schindler, connected to the book 'Yidish un khasidish'."
+  },
+  {
+   "cluster": "DUP-0205",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05575",
+      "NEWP-10396"
+     ],
+     "who": "Lili Shapiro, a dance arranger and choreographer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the dance arranger Lili Shapiro."
+  },
+  {
+   "cluster": "DUP-0206",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04087",
+      "NEWP-04088"
+     ],
+     "who": "Liza Finkel, a pianist in Bucharest, daughter of Morris and Aneta Finkel",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same daughter and pianist Liza Finkel."
+  },
+  {
+   "cluster": "DUP-0207",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00476"
+     ],
+     "who": "Elisha Kahn, a visitor",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-05569"
+     ],
+     "who": "Liza, wife of Solomon Kahan",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "These are completely different individuals sharing only a first name or distinct surnames."
+  },
+  {
+   "cluster": "DUP-0208",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05565",
+      "NEWP-05567",
+      "NEWP-05568",
+      "NEWP-06557",
+      "NEWP-08216"
+     ],
+     "who": "Liza Rozenblum (later Zilbert), actress, daughter of Aaron Rozenblum",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions clearly trace the actress Liza Rozenblum, daughter of Aaron, who later married/became Zilbert."
+  },
+  {
+   "cluster": "DUP-0209",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01325",
+      "NEWP-02847"
+     ],
+     "who": "Liza/Lize Schlosberg, Yiddish actress and daughter of Yitskhok Schlosberg",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Yiddish actress Liza/Lize Schlosberg from Lemberg/family context."
+  },
+  {
+   "cluster": "DUP-0210",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03201",
+      "NEWP-10959"
+     ],
+     "who": "Rabbi Eliyahu Chaim Meisel, the Rabbi of Lodz",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the historical Rabbi Eliyahu Chaim Meisel of Lodz."
+  },
+  {
+   "cluster": "DUP-0211",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06917",
+      "NEWP-07193",
+      "NEWP-07465"
+     ],
+     "who": "Eliyahu-Mordechai Werbel, Hebrew writer and father-in-law of Avrom Goldfaden",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Hebrew writer Eliyahu-Mordechai Werbel."
+  },
+  {
+   "cluster": "DUP-0212",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04085",
+      "NEWP-04086",
+      "NEWP-05563"
+     ],
+     "who": "Liuba Kadison, Yiddish actress, daughter of Leib Kadison and wife of Joseph Buloff",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions consistently point to the Yiddish actress Liuba Kadison."
+  },
+  {
+   "cluster": "DUP-0213",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04064",
+      "NEWP-04065",
+      "NEWP-06549",
+      "NEWP-10365"
+     ],
+     "who": "Lazar Weiner, prominent Yiddish composer and piano accompanist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the composer and musician Lazar Weiner."
+  },
+  {
+   "cluster": "DUP-0214",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08198",
+      "NEWP-10376"
+     ],
+     "who": "Louis Mann (Lui Men), American actor on the English stage",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor Louis Mann active on the English stage around 1920."
+  },
+  {
+   "cluster": "DUP-0215",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05533",
+      "NEWP-10364"
+     ],
+     "who": "Laura Elliot, acting student and music pedagogue",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Laura Elliot, associated with theatre/music training."
+  },
+  {
+   "cluster": "DUP-0216",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04080",
+      "NEWP-04081"
+     ],
+     "who": "Luther Adler, actor and director belonging to the famous Adler family",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the well-known actor and director Luther Adler."
+  },
+  {
+   "cluster": "DUP-0217",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02989",
+      "NEWP-04251",
+      "NEWP-04252",
+      "NEWP-08473"
+     ],
+     "who": "May Schoenfeld (Sheynfeld), Yiddish actress and performer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Yiddish actress May Schoenfeld/Sheynfeld, often associated with Irving Jacobson."
+  },
+  {
+   "cluster": "DUP-0218",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02994",
+      "NEWP-10607"
+     ],
+     "who": "Mendele Rotman (known as Roth), Brod-singer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Brod-singer Mendele Rotman."
+  },
+  {
+   "cluster": "DUP-0219",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00093"
+     ],
+     "who": "Mendl Ackerman, soda-water factory owner and cloakroom manager in Warsaw",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-02991"
+     ],
+     "who": "Mendl Ackerman, author/figure whose books had title pages drawn by Louis Markowitz",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": true,
+   "reason": "It is uncertain whether the Warsaw theatre cloakroom/factory owner and the author Mendl Ackerman are the same person."
+  },
+  {
+   "cluster": "DUP-0220",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01561",
+      "NEWP-04254"
+     ],
+     "who": "Mendel Mann, writer and author of 'Oyfgevakchte erd'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the writer Mendel Mann."
+  },
+  {
+   "cluster": "DUP-0221",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05737"
+     ],
+     "who": "Michael, son of Fraydele Oysher and guitarist",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-05764"
+     ],
+     "who": "Merelynn Michaels, daughter of Fraydele Oysher and English stage star",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "These are clearly two different children of Fraydele Oysher (a son Michael and a daughter Merelynn)."
+  },
+  {
+   "cluster": "DUP-0222",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04241",
+      "NEWP-04242"
+     ],
+     "who": "Mikhail Ya / Mikhail Yo, critic and decorator",
+     "confidence": 0.8
+    }
+   ],
+   "needs_human": true,
+   "reason": "Slight variation in name and different roles (critic vs. decorator) make it uncertain without outside knowledge."
+  },
+  {
+   "cluster": "DUP-0223",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01533",
+      "NEWP-01536"
+     ],
+     "who": "Mikhol Yo / Michael Yo, painter and scenic designer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the painter and stage decorator Mikhol/Michael Yo."
+  },
+  {
+   "cluster": "DUP-0224",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05739",
+      "NEWP-06616"
+     ],
+     "who": "Mikhol Mikhalovitch, actor and singer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor and singer Mikhol Mikhalovitch."
+  },
+  {
+   "cluster": "DUP-0225",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02973",
+      "NEWP-02974",
+      "NEWP-02975",
+      "NEWP-04243",
+      "NEWP-04244"
+     ],
+     "who": "Mikhol Rosenberg, Yiddish actor and Second Avenue Theatre manager",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions consistently refer to the Yiddish actor and manager Mikhol Rosenberg."
+  },
+  {
+   "cluster": "DUP-0226",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01539"
+     ],
+     "who": "Mindl (Manie), wife of Gdalye Gurman",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-06618"
+     ],
+     "who": "Mindl (Manie), Yiddish actress and mother/grandmother character",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": true,
+   "reason": "It is unclear if the wife of Gdalye Gurman and the actress Mindl (Manie) from Minsk are the same individual."
+  },
+  {
+   "cluster": "DUP-0227",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04186",
+      "NEWP-05672",
+      "NEWP-10497"
+     ],
+     "who": "Meir Wolf Schwartz, Yiddish actor and theatre founder in Romania",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the same actor named Meir Wolf Schwartz."
+  },
+  {
+   "cluster": "DUP-0228",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02982",
+      "NEWP-08460"
+     ],
+     "who": "Michel Fokin (Michel Fokine), ballet master and dance teacher",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the famous choreographer Michel Fokine."
+  },
+  {
+   "cluster": "DUP-0229",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04154",
+      "NEWP-05665"
+     ],
+     "who": "Max Helfman, composer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "The spelling variants refer to the same composer Max Helfman."
+  },
+  {
+   "cluster": "DUP-0230",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01409",
+      "NEWP-04153"
+     ],
+     "who": "Max Hickl, editor and publisher in Brno/Vienna",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Max Hickl, editor and publisher."
+  },
+  {
+   "cluster": "DUP-0231",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05632",
+      "NEWP-08306",
+      "NEWP-08307",
+      "NEWP-08308",
+      "NEWP-08309"
+     ],
+     "who": "Max Goldberg, choir member and later actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Max Goldberg, chorist and actor."
+  },
+  {
+   "cluster": "DUP-0232",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05664",
+      "NEWP-06585"
+     ],
+     "who": "Max Holzman, cultural activist in Detroit",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Max Holzman active in Detroit cultural life."
+  },
+  {
+   "cluster": "DUP-0233",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04152",
+      "NEWP-10459",
+      "NEWP-10488"
+     ],
+     "who": "Max Halbe, German playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the German dramatist Max Halbe."
+  },
+  {
+   "cluster": "DUP-0234",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05635",
+      "NEWP-06586",
+      "NEWP-08311",
+      "NEWP-08312",
+      "NEWP-10460"
+     ],
+     "who": "Max N. Maisel, Yiddish publisher in New York",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the New York Yiddish publisher Max N. Maisel."
+  },
+  {
+   "cluster": "DUP-0235",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02903",
+      "NEWP-02904",
+      "NEWP-04159",
+      "NEWP-05637",
+      "NEWP-05638",
+      "NEWP-08315",
+      "NEWP-08927"
+     ],
+     "who": "Max Reinhardt, famous theatre director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the renowned director Max Reinhardt."
+  },
+  {
+   "cluster": "DUP-0236",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05640",
+      "NEWP-10464",
+      "NEWP-10498"
+     ],
+     "who": "Maximilian Steinberg, composer and professor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to composer Maximilian Steinberg."
+  },
+  {
+   "cluster": "DUP-0237",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01385",
+      "NEWP-02924",
+      "NEWP-05659",
+      "NEWP-06575"
+     ],
+     "who": "Malvina Rappel, Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to actress Malvina Rappel."
+  },
+  {
+   "cluster": "DUP-0238",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08295",
+      "NEWP-08296"
+     ],
+     "who": "Malvina Treitler (later Lobel), actress and daughter of Treitler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Malvina/Malvine Treitler."
+  },
+  {
+   "cluster": "DUP-0239",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01549",
+      "NEWP-05751"
+     ],
+     "who": "Melech Grafstein, publisher and writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to publisher Melech Grafstein."
+  },
+  {
+   "cluster": "DUP-0240",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02983",
+      "NEWP-05752"
+     ],
+     "who": "Malka Lee, Yiddish poet",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Yiddish poet Malka Lee."
+  },
+  {
+   "cluster": "DUP-0241",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01554",
+      "NEWP-10597"
+     ],
+     "who": "Malka Locker, Yiddish poet and translator",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to poet and translator Malka Locker."
+  },
+  {
+   "cluster": "DUP-0242",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01407",
+      "NEWP-02899"
+     ],
+     "who": "Mané-Katz, painter",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the artist Mané-Katz."
+  },
+  {
+   "cluster": "DUP-0243",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10457",
+      "NEWP-10458"
+     ],
+     "who": "Manya Rappel, student/actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Manya Rappel, student at the dramatic school."
+  },
+  {
+   "cluster": "DUP-0244",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01423",
+      "NEWP-10470"
+     ],
+     "who": "Marek Szwarc (Marek Schwartz), painter and sculptor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the artist Marek Szwarc."
+  },
+  {
+   "cluster": "DUP-0245",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02915",
+      "NEWP-10489"
+     ],
+     "who": "Mori Rumshinsky, pianist and composer in Yiddish theatre",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Mori Rumshinsky, son of Joseph Rumshinsky and Sabina Laxer respectively."
+  },
+  {
+   "cluster": "DUP-0246",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01572",
+      "NEWP-05777"
+     ],
+     "who": "Miriam Karalova, actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to actress Miriam Karalova."
+  },
+  {
+   "cluster": "DUP-0247",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01570",
+      "NEWP-05775",
+      "NEWP-05778",
+      "NEWP-10615"
+     ],
+     "who": "Miriam Silberzweig (first wife of Zalmen Silberzweig), actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Miriam Silberzweig, actress and Zalmen's first wife."
+  },
+  {
+   "cluster": "DUP-0248",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01421",
+      "NEWP-01422"
+     ],
+     "who": "Marishe Winder, daughter of Meir Winder",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Marishe Winder."
+  },
+  {
+   "cluster": "DUP-0249",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02919",
+      "NEWP-02920",
+      "NEWP-04183",
+      "NEWP-04184",
+      "NEWP-04185",
+      "NEWP-10492"
+     ],
+     "who": "Maurice Kroner, actor, manager, and director in Yiddish theatre",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Yiddish theatre figure Maurice Kroner/Kraner."
+  },
+  {
+   "cluster": "DUP-0250",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02918",
+      "NEWP-04182"
+     ],
+     "who": "Morris Carnovsky, actor and director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Morris Carnovsky."
+  },
+  {
+   "cluster": "DUP-0251",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04181",
+      "NEWP-08322",
+      "NEWP-08323"
+     ],
+     "who": "Morris Lipshitz, manager and community leader in Yiddish theatre",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Morris Lipshitz, Yiddish theatre manager and organizer."
+  },
+  {
+   "cluster": "DUP-0252",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05650",
+      "NEWP-05651",
+      "NEWP-05652"
+     ],
+     "who": "Mark Feder, Yiddish theatre director, chronicler, and brother of Yosef Feder",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the same Mark Feder, active in Yiddish theatre and brother of Yosef Feder."
+  },
+  {
+   "cluster": "DUP-0253",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02365",
+      "NEWP-05647"
+     ],
+     "who": "Mark Markov, director and actor in London's Grand Palais theatre",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions clearly refer to Mark Markov, associated with the Grand Palais in London."
+  },
+  {
+   "cluster": "DUP-0254",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01426",
+      "NEWP-08325"
+     ],
+     "who": "Mark Rakovsky, translator of Shakespeare's Shylock",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Mark Rakovsky as the translator of Shakespeare's Shylock alongside Yisrael Shtern."
+  },
+  {
+   "cluster": "DUP-0255",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00248",
+      "NEWP-05648",
+      "NEWP-06589"
+     ],
+     "who": "Mark Razumny, Yiddish writer and translator",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Mark Razumny, the writer and translator."
+  },
+  {
+   "cluster": "DUP-0256",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10473",
+      "NEWP-10474"
+     ],
+     "who": "Mark Twain, the famous author whose works were translated into Yiddish",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the well-known author Mark Twain."
+  },
+  {
+   "cluster": "DUP-0257",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00666",
+      "NEWP-00667",
+      "NEWP-02907"
+     ],
+     "who": "Dr. Mark Dvorjetski, chronicler and author of works on the Vilna Ghetto theatre",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Dr. Mark Dvorjetski, the researcher and chronicler."
+  },
+  {
+   "cluster": "DUP-0258",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06445",
+      "NEWP-10612"
+     ],
+     "who": "Dr. Mordechai Ehrenpreis, rabbi and intellectual figure",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dr. Mordechai Ehrenpreis in intellectual and religious circles."
+  },
+  {
+   "cluster": "DUP-0259",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01567",
+      "NEWP-04260"
+     ],
+     "who": "Mordechai Spektor, Yiddish writer and colleague of Sholem Aleichem",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the prominent Yiddish writer Mordechai Spektor."
+  },
+  {
+   "cluster": "DUP-0260",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01583",
+      "NEWP-01584",
+      "NEWP-01585",
+      "NEWP-01586",
+      "NEWP-01587",
+      "NEWP-01588"
+     ],
+     "who": "Moshe Puławer, Yiddish actor, director, and author of a memoir about the Łódź ghetto",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions consistently refer to the actor and Łódź ghetto survivor Moshe Puławer."
+  },
+  {
+   "cluster": "DUP-0261",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01589",
+      "NEWP-03006",
+      "NEWP-04277"
+     ],
+     "who": "Moshe Kleinman, editor and educator",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Moshe Kleinman, an editor and cultural figure."
+  },
+  {
+   "cluster": "DUP-0262",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03005",
+      "NEWP-04275",
+      "NEWP-04276",
+      "NEWP-05788",
+      "NEWP-05789",
+      "NEWP-06630"
+     ],
+     "who": "Moshe Koussevitzky, renowned cantor and singer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the famous cantor and concert singer Moshe Koussevitzky."
+  },
+  {
+   "cluster": "DUP-0263",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01578",
+      "NEWP-01579"
+     ],
+     "who": "Moshe Levin, activist and author",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Moshe Levin in cultural/literary contexts."
+  },
+  {
+   "cluster": "DUP-0264",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05172",
+      "NEWP-05784"
+     ],
+     "who": "Moshe Halpern, architect and artist associated with the Cleveland Theater Studio",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Moshe Halpern, the architect and artist from Cleveland (note that NEWP-05172 has a mismatched name 'Dr. Asher Halpern' in the id entry, but the context within Cleveland Theater Studio matches)."
+  },
+  {
+   "cluster": "DUP-0265",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04273",
+      "NEWP-09334"
+     ],
+     "who": "Moshe Mordechai, descendant of rabbinic figures",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions connect Moshe Mordechai as part of the same family lineage."
+  },
+  {
+   "cluster": "DUP-0266",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06947",
+      "NEWP-08482",
+      "NEWP-08483",
+      "NEWP-10618",
+      "NEWP-10968"
+     ],
+     "who": "Moshe Bass (Bos), cantor, teacher, and painter",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to cantor/teacher Moshe Bass/Bos in Białystok and elsewhere."
+  },
+  {
+   "cluster": "DUP-0267",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10624",
+      "NEWP-10625"
+     ],
+     "who": "Moshe Rappaport, composer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to composer Moshe Rappaport (spelled slightly differently in OCR) working with Michol Gelbart."
+  },
+  {
+   "cluster": "DUP-0268",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05791",
+      "NEWP-05792"
+     ],
+     "who": "Moshe Rubinstein, editor and writer in Mexico City",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Moshe Rubinstein, editor and writer."
+  },
+  {
+   "cluster": "DUP-0269",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04279",
+      "NEWP-04280",
+      "NEWP-05794",
+      "NEWP-08491"
+     ],
+     "who": "Moshe Starkman, Yiddish journalist, historian, and chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the well-known Yiddish journalist and writer Moshe Starkman."
+  },
+  {
+   "cluster": "DUP-0270",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01574",
+      "NEWP-05782"
+     ],
+     "who": "Moshe Unger, author and co-author of Yiddish plays",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Moshe Unger, writer of Hasidic and theatrical works."
+  },
+  {
+   "cluster": "DUP-0271",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00749",
+      "NEWP-01444"
+     ],
+     "who": "Dr. Maurycy Gimpel, lawyer and son of Emil Gimpel",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions clearly refer to Dr. Maurycy Gimpel, son of Emil Gimpel from Lemberg."
+  },
+  {
+   "cluster": "DUP-0272",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01382",
+      "NEWP-05671"
+     ],
+     "who": "Mauriciu Secler, Romanian Yiddish actor and director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Mauriciu (Maurycin) Secler, a prominent figure in Romanian Yiddish theatre."
+  },
+  {
+   "cluster": "DUP-0273",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03575",
+      "NEWP-06362"
+     ],
+     "who": "Anne Frank, subject of the famous diary and theatrical adaptations",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Anne Frank."
+  },
+  {
+   "cluster": "DUP-0274",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02468",
+      "NEWP-02469",
+      "NEWP-02470"
+     ],
+     "who": "Anna Schamer-Rattenberg, singer of Yiddish folk songs and sister of Rose Schamer-Batchelis",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Anna Schamer-Rattenberg, performer of Yiddish folk songs."
+  },
+  {
+   "cluster": "DUP-0275",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00390",
+      "NEWP-04928"
+     ],
+     "who": "Anja Rappel, Yiddish actress and daughter of Leyser Rappel",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Anja Rappel, actress and daughter of Leyser Rappel."
+  },
+  {
+   "cluster": "DUP-0276",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03577",
+      "NEWP-04956"
+     ],
+     "who": "Aneta (Oneta) Schwartz, actress and wife of Maurice Finkel",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Aneta/Oneta Schwartz, Yiddish actress and sister of Margareta Schwartz."
+  },
+  {
+   "cluster": "DUP-0277",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07202",
+      "NEWP-08507"
+     ],
+     "who": "R. Noh Lider, a cantor and teacher/father figure in Poland",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same person named Noh Lider."
+  },
+  {
+   "cluster": "DUP-0278",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01618",
+      "NEWP-05819"
+     ],
+     "who": "Nechama Lipschitz, an actress and singer",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actress and singer Nechama Lipschitz."
+  },
+  {
+   "cluster": "DUP-0279",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01620",
+      "NEWP-01621",
+      "NEWP-05820",
+      "NEWP-06635",
+      "NEWP-06636",
+      "NEWP-10650"
+     ],
+     "who": "Nechemiah Zucker, a writer, chronicler, and dramatist in Argentina",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions clearly refer to the same well-known writer and chronicler Nechemiah Zucker."
+  },
+  {
+   "cluster": "DUP-0280",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10647",
+      "NEWP-10648"
+     ],
+     "who": "Nechemiah Lin, director of 'Habima Ivrit' and publisher in New York",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Nechemiah Lin, theatrical director and publisher."
+  },
+  {
+   "cluster": "DUP-0281",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03018",
+      "NEWP-06087"
+     ],
+     "who": "Rabbi Nachman Krochmal, a prominent Haskalah figure",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the historical Jewish philosopher and Haskalah figure Nachman Krochmal."
+  },
+  {
+   "cluster": "DUP-0282",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03016",
+      "NEWP-10645",
+      "NEWP-10646"
+     ],
+     "who": "Nachum Lauter, a theatre director in Soviet Russia/Ukraine",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the director Nachum Lauter."
+  },
+  {
+   "cluster": "DUP-0283",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01616",
+      "NEWP-01617"
+     ],
+     "who": "Nachum Rembo, an underground activist and former community secretary",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Nachum Rembo."
+  },
+  {
+   "cluster": "DUP-0284",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05818",
+      "NEWP-08509"
+     ],
+     "who": "Nahum Sokolow, Zionist leader and writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the prominent Zionist leader Nahum Sokolow."
+  },
+  {
+   "cluster": "DUP-0285",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00394",
+      "NEWP-00398"
+     ],
+     "who": "Anya/Anie Fischer, daughter of Herman Fischer",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same daughter/sister named Anya/Anie in the Fischer family."
+  },
+  {
+   "cluster": "DUP-0286",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01627",
+      "NEWP-08520"
+     ],
+     "who": "Nica Paienaru / Poianaru, leader of a Romanian operetta troupe",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same Romanian operetta director with a slight spelling variation in the surname."
+  },
+  {
+   "cluster": "DUP-0287",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04302",
+      "NEWP-04720"
+     ],
+     "who": "Nisi Belzer (Nis/Nissan Spivak), the world-famous cantor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the legendary cantor Nisi (Nissan) Belzer."
+  },
+  {
+   "cluster": "DUP-0288",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01625",
+      "NEWP-05824",
+      "NEWP-08515",
+      "NEWP-08516",
+      "NEWP-08517",
+      "NEWP-08518",
+      "NEWP-10655",
+      "NEWP-10656",
+      "NEWP-10657"
+     ],
+     "who": "Nissan Belzer (Spivak), renowned cantor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the famous cantor Nissan Belzer."
+  },
+  {
+   "cluster": "DUP-0289",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03015",
+      "NEWP-04291",
+      "NEWP-04294",
+      "NEWP-06633"
+     ],
+     "who": "Norbert Horowitz, actor, writer, and chronicler of post-WWII theatre",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Norbert Horowitz."
+  },
+  {
+   "cluster": "DUP-0290",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01630",
+      "NEWP-10666"
+     ],
+     "who": "Nison Goldberg, actor and prompter in Poland",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to actor Nison Goldberg."
+  },
+  {
+   "cluster": "DUP-0291",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03014",
+      "NEWP-04292",
+      "NEWP-10639"
+     ],
+     "who": "Note Kozlowski, illustrator",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the illustrator Note Kozlowski."
+  },
+  {
+   "cluster": "DUP-0292",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02096",
+      "NEWP-03251"
+     ],
+     "who": "S. L. Handwahl (S. Wohl), director of the Gordin amateur dramatic troupe in Warsaw",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the exact same director and troupe."
+  },
+  {
+   "cluster": "DUP-0293",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01606",
+      "NEWP-01607"
+     ],
+     "who": "Nadie Gachansky, daughter of Avraham Gachansky",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Nadie, daughter of Avraham Gachansky."
+  },
+  {
+   "cluster": "DUP-0294",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01602",
+      "NEWP-01603",
+      "NEWP-03013",
+      "NEWP-05805",
+      "NEWP-05806",
+      "NEWP-05807",
+      "NEWP-08500",
+      "NEWP-10635"
+     ],
+     "who": "Nadia Neraslavska, Yiddish actress, manager, and co-director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to actress Nadia Neraslavska."
+  },
+  {
+   "cluster": "DUP-0295",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03572",
+      "NEWP-04929",
+      "NEWP-09667"
+     ],
+     "who": "Andy Bernstein, playwright/author",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the playwright Andy Bernstein."
+  },
+  {
+   "cluster": "DUP-0296",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03608",
+      "NEWP-03610"
+     ],
+     "who": "Irwin H. Fenn (son of Morris Finkel and Aneta Schwartz), mathematics professor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions explicitly identify the same son of Morris Finkel who changed his name to Irwin H. Fenn."
+  },
+  {
+   "cluster": "DUP-0297",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03587",
+      "NEWP-03588",
+      "NEWP-04947",
+      "NEWP-04948",
+      "NEWP-04949",
+      "NEWP-07485",
+      "NEWP-09693",
+      "NEWP-09694"
+     ],
+     "who": "Abraham Cahan, editor of the Forward and prominent critic",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the famous journalist and Forward editor Abraham Cahan."
+  },
+  {
+   "cluster": "DUP-0298",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00340",
+      "NEWP-04892"
+     ],
+     "who": "Abel Eisenberg, composer and conductor in Mexico",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Abel Eisenberg, conductor and composer."
+  },
+  {
+   "cluster": "DUP-0299",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05063",
+      "NEWP-05064"
+     ],
+     "who": "Bella Frank, daughter of Jacob and Chana Frank, Yiddish stage actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Bella, daughter of Jacob and Chana Frank."
+  },
+  {
+   "cluster": "DUP-0300",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00554",
+      "NEWP-09836"
+     ],
+     "who": "Bella Shapiro, wife of Jacob Nissenbaum, labour activist and theatre reviewer in Lublin",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Bella Shapiro, wife of Jacob Nissenbaum."
+  },
+  {
+   "cluster": "DUP-0301",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00553",
+      "NEWP-05061"
+     ],
+     "who": "Bella Daniel, Hungarian-Jewish theatre director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Hungarian-Jewish theatre director Bella Daniel."
+  },
+  {
+   "cluster": "DUP-0302",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02544",
+      "NEWP-05065"
+     ],
+     "who": "The Belzer Rebbe (Rabbi Aharon Rokeach or his predecessor)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Hasidic Rebbe of Belz."
+  },
+  {
+   "cluster": "DUP-0303",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00558",
+      "NEWP-09838"
+     ],
+     "who": "Ben Jonson, the English dramatist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the classic English playwright Ben Jonson as author of 'Volpone'."
+  },
+  {
+   "cluster": "DUP-0304",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02545",
+      "NEWP-02546"
+     ],
+     "who": "Ben Gitlitz, creator/filmmaker",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Ben Gitlitz in connection with the film/play 'Kol Nidre'."
+  },
+  {
+   "cluster": "DUP-0305",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00559",
+      "NEWP-00560",
+      "NEWP-02547",
+      "NEWP-02548",
+      "NEWP-03681",
+      "NEWP-03682",
+      "NEWP-05067",
+      "NEWP-05068",
+      "NEWP-05069"
+     ],
+     "who": "Beno / Bena Schneider, Yiddish theatre director associated with Artef",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the well-known Artef director Beno/Bena Schneider (spelled with variant matres lectionis)."
+  },
+  {
+   "cluster": "DUP-0306",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05049",
+      "NEWP-07633",
+      "NEWP-07634"
+     ],
+     "who": "Binem (Bynush) Steinman, Yiddish playwright and collective member",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Bynush/Binem Steinman, playwright and Artef/Kharkov circle member."
+  },
+  {
+   "cluster": "DUP-0307",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05075",
+      "NEWP-05076"
+     ],
+     "who": "Ber Green, Yiddish critic and memoirist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the writer and critic Ber Green."
+  },
+  {
+   "cluster": "DUP-0308",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00570",
+      "NEWP-00571"
+     ],
+     "who": "Ber Mark, Marxist literary critic and historian",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Marxist literary critic Ber Mark."
+  },
+  {
+   "cluster": "DUP-0309",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00565",
+      "NEWP-00566",
+      "NEWP-00567",
+      "NEWP-00568",
+      "NEWP-00569"
+     ],
+     "who": "Ber Y. Rosen, Yiddish writer and chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the writer and memoirist Ber Y. Rosen."
+  },
+  {
+   "cluster": "DUP-0310",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00572",
+      "NEWP-06403"
+     ],
+     "who": "Berl (Ber) Schwartzstein, Yiddish actor and underground resistance/group member",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Berl Schwartzstein associated with Zishe Katz."
+  },
+  {
+   "cluster": "DUP-0311",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00574"
+     ],
+     "who": "Berta Gutman, actress and wife of Menachem-Mendel Rabin",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-00630"
+     ],
+     "who": "Mr. Gutman, Hebrew-Yiddish teacher in Grodno (father of Berta)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": true,
+   "reason": "NEWP-00630 refers to the father (Gutman the teacher), whereas NEWP-00574 refers to Berta Gutman herself."
+  },
+  {
+   "cluster": "DUP-0312",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-09841",
+      "NEWP-09843"
+     ],
+     "who": "Bessie F. White, translator of Yiddish literature into English",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to translator Bessie F. White."
+  },
+  {
+   "cluster": "DUP-0313",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02537",
+      "NEWP-02538",
+      "NEWP-02539",
+      "NEWP-03673",
+      "NEWP-03674",
+      "NEWP-05058",
+      "NEWP-05059",
+      "NEWP-07646",
+      "NEWP-07647",
+      "NEWP-07648"
+     ],
+     "who": "Betty Frank, Yiddish actress and director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Yiddish actress Betty Frank (daughter of Jacob Frank, wife of Benjamin Blank)."
+  },
+  {
+   "cluster": "DUP-0314",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03665",
+      "NEWP-03667",
+      "NEWP-05054"
+     ],
+     "who": "Ben-Zion Gordon, Yiddish director and leader in Chicago and Los Angeles",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to director Ben-Zion Gordon."
+  },
+  {
+   "cluster": "DUP-0315",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02437"
+     ],
+     "who": "A. Ben Tzvi, theatre director",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-02532"
+     ],
+     "who": "Yitzhak Ben-Zvi, President of Israel",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": true,
+   "reason": "The cluster conflates a theatre director named A. Ben Tzvi with Yitzhak Ben-Zvi, the President of Israel."
+  },
+  {
+   "cluster": "DUP-0316",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07640"
+     ],
+     "who": "Ben Yaakov (co-author/chronicler)",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-09829"
+     ],
+     "who": "Isaac Ben-Jacob, bibliographer",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": true,
+   "reason": "The mentions refer to different historical figures cited as bibliographers or chroniclers (Ben Yaakov vs Isaac Ben-Jacob)."
+  },
+  {
+   "cluster": "DUP-0317",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00543",
+      "NEWP-02534",
+      "NEWP-02535",
+      "NEWP-02536",
+      "NEWP-03248",
+      "NEWP-03671",
+      "NEWP-05057",
+      "NEWP-09830",
+      "NEWP-09831",
+      "NEWP-09832"
+     ],
+     "who": "Binyomin Ressler (Benjamin Ressler), Yiddish writer, playwright, and librettist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Yiddish author and playwright Binyomin Ressler."
+  },
+  {
+   "cluster": "DUP-0318",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03670",
+      "NEWP-07642"
+     ],
+     "who": "Binyomin Rabinovich, student at the Zhitomir Rabbinical School in 1854",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same student from the Zhitomir Rabbinical School records."
+  },
+  {
+   "cluster": "DUP-0319",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05041",
+      "NEWP-06395"
+     ],
+     "who": "Boris Vershilov, director from the Moscow Art Theatre",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to director Boris Vershilov."
+  },
+  {
+   "cluster": "DUP-0320",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00517",
+      "NEWP-00530"
+     ],
+     "who": "Boris Fisher, engineer son of Liza and Herman Fisher",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Boris Fisher, the son of Herman and Liza, who became an engineer in America."
+  },
+  {
+   "cluster": "DUP-0321",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03652",
+      "NEWP-03654",
+      "NEWP-09812"
+     ],
+     "who": "Boris Glagolin, theatre director and actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the theatre director Boris Glagolin."
+  },
+  {
+   "cluster": "DUP-0322",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00527",
+      "NEWP-00528",
+      "NEWP-00529",
+      "NEWP-00533"
+     ],
+     "who": "Boris Bukantz, Yiddish theatre director/impresario in Kovno",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the theatre manager/director Boris Bukantz."
+  },
+  {
+   "cluster": "DUP-0323",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00349",
+      "NEWP-07439",
+      "NEWP-09614",
+      "NEWP-09615"
+     ],
+     "who": "Avrom Veviorka (Abraham Weviorka), Yiddish writer and dramatist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the writer and dramatist Avrom Veviorka (with minor spelling variations in surname)."
+  },
+  {
+   "cluster": "DUP-0324",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00355",
+      "NEWP-00356",
+      "NEWP-00357",
+      "NEWP-00358",
+      "NEWP-04900"
+     ],
+     "who": "Avrom Kirschenbaum, Yiddish actor and chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to actor and survivor-chronicler Avrom Kirschenbaum."
+  },
+  {
+   "cluster": "DUP-0325",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03500",
+      "NEWP-07715"
+     ],
+     "who": "Avrom Goldfaden, father of modern Yiddish theatre",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Avrom Goldfaden."
+  },
+  {
+   "cluster": "DUP-0326",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04901",
+      "NEWP-05099"
+     ],
+     "who": "Avrom Goldfaden (son of Jacob Frank / playwright Goldfaden confusion)",
+     "confidence": 0.8
+    }
+   ],
+   "needs_human": true,
+   "reason": "NEWP-04901 refers to Avrom, son of Jacob Frank, while NEWP-05099 refers to the playwright Goldfaden; the matcher incorrectly merged them."
+  },
+  {
+   "cluster": "DUP-0327",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06370",
+      "NEWP-07437"
+     ],
+     "who": "Avraham Golubtchik, a conductor and husband of Sonyush Grenshtat",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions clearly refer to the same conductor Avraham Golubtchik."
+  },
+  {
+   "cluster": "DUP-0328",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06350",
+      "NEWP-09708"
+     ],
+     "who": "Avraham Kahan (Kahon), a writer and dramatist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the writer/dramatist Avraham Kahan with spelling variants."
+  },
+  {
+   "cluster": "DUP-0329",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00346",
+      "NEWP-00347"
+     ],
+     "who": "Avraham Gantzweig, founder and leader of the '13-teyl'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Avraham Gantzweig, leader of the '13-teyl'."
+  },
+  {
+   "cluster": "DUP-0330",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03532",
+      "NEWP-03547"
+     ],
+     "who": "Avraham Babitsh, Zionist public worker and contributor to 'Di Yidishe Shtime'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same Abraham Babitsh connected to Viera Gordon's family."
+  },
+  {
+   "cluster": "DUP-0331",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03550",
+      "NEWP-03599"
+     ],
+     "who": "Avraham Rosenstein, actor and folksinger",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Leyzer Rosenstein's brother Abraham, an actor/singer."
+  },
+  {
+   "cluster": "DUP-0332",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07440",
+      "NEWP-07535"
+     ],
+     "who": "Avraham Zilberman, Yiddish actor and troupe director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor and troupe director Avraham Zilberman."
+  },
+  {
+   "cluster": "DUP-0333",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00352",
+      "NEWP-04897",
+      "NEWP-07443",
+      "NEWP-07444"
+     ],
+     "who": "Avraham Slobodsky (Slabodsky), actor and director of dramatic studios in Vilna",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the same Yiddish actor, director, and studio head Avraham Slobodsky."
+  },
+  {
+   "cluster": "DUP-0334",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00360",
+      "NEWP-06351"
+     ],
+     "who": "Avraham Streitzman, Yiddish actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Yiddish actor Avraham Streitzman."
+  },
+  {
+   "cluster": "DUP-0335",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07608",
+      "NEWP-07624",
+      "NEWP-09795"
+     ],
+     "who": "Baron Maurice de Hirsch, philanthropist and colonizer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the historical Baron Hirsch and his colonies/schools."
+  },
+  {
+   "cluster": "DUP-0336",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00608",
+      "NEWP-07229",
+      "NEWP-07700",
+      "NEWP-07701"
+     ],
+     "who": "Boruch Kintsler, Cantor in Lemberg",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the same Lemberg Cantor Boruch Kintsler."
+  },
+  {
+   "cluster": "DUP-0337",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04547",
+      "NEWP-06747",
+      "NEWP-08933",
+      "NEWP-08934",
+      "NEWP-11038",
+      "NEWP-11039"
+     ],
+     "who": "Regine Zuckerberg, singer and guest performer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the singer and performer Regine Zuckerberg."
+  },
+  {
+   "cluster": "DUP-0338",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00668",
+      "NEWP-10011"
+     ],
+     "who": "Dr. Raphael Mahler, historian and teacher",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the historian Dr. Raphael Mahler."
+  },
+  {
+   "cluster": "DUP-0339",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02026",
+      "NEWP-10997"
+     ],
+     "who": "Rochel Paskevitch, actress and daughter of Albert Segalesco",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Albert Segalesco's daughter, actress Rochel Paskevitch."
+  },
+  {
+   "cluster": "DUP-0340",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02001",
+      "NEWP-04509"
+     ],
+     "who": "Rakhi Berman, Yiddish actor and director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor and director Rakhi Berman."
+  },
+  {
+   "cluster": "DUP-0341",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02056",
+      "NEWP-02057",
+      "NEWP-02058",
+      "NEWP-02059",
+      "NEWP-02060",
+      "NEWP-02061",
+      "NEWP-06122",
+      "NEWP-06743"
+     ],
+     "who": "Rachel Auerbach, writer, chronicler, and public figure",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the well-known writer and chronicler Rachel Auerbach."
+  },
+  {
+   "cluster": "DUP-0342",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02062",
+      "NEWP-02063",
+      "NEWP-02064"
+     ],
+     "who": "Rachel Sutzkever, artist and painter",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the artist and painter Rachel Sutzkever."
+  },
+  {
+   "cluster": "DUP-0343",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03580",
+      "NEWP-03634"
+     ],
+     "who": "Arieh Shamri, Yiddish writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Yiddish writer Arieh Shamri."
+  },
+  {
+   "cluster": "DUP-0344",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04598",
+      "NEWP-07586",
+      "NEWP-07587",
+      "NEWP-09684"
+     ],
+     "who": "Arieh Schrage (Shrage), Odessa folksinger and actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Odessa folksinger and actor Arieh Schrage."
+  },
+  {
+   "cluster": "DUP-0345",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03242",
+      "NEWP-08931",
+      "NEWP-11032",
+      "NEWP-11034"
+     ],
+     "who": "Richard Foss (FasS), playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the playwright Richard Foss."
+  },
+  {
+   "cluster": "DUP-0346",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03241",
+      "NEWP-08930",
+      "NEWP-11033"
+     ],
+     "who": "Richard Beer-Hofmann, author of 'Jakobs Traum'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the well-known author Richard Beer-Hofmann."
+  },
+  {
+   "cluster": "DUP-0347",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06134",
+      "NEWP-06135"
+     ],
+     "who": "Nikolai Rimsky-Korsakov, Russian composer and teacher",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the famous Russian composer Nikolai Rimsky-Korsakov."
+  },
+  {
+   "cluster": "DUP-0348",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00415",
+      "NEWP-00777",
+      "NEWP-07831"
+     ],
+     "who": "Harlamp-Kanievska, troupe director/manager",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the theatrical manager/director Harlamp-Kanievska with spelling variants."
+  },
+  {
+   "cluster": "DUP-0349",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03604",
+      "NEWP-07542",
+      "NEWP-09711"
+     ],
+     "who": "Aharon Morgenbesser, Yiddish actor, vaudeville star, and first husband of Meimi Morgenbesser",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the actor and vaudeville figure Aharon Morgenbesser."
+  },
+  {
+   "cluster": "DUP-0350",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07544",
+      "NEWP-09713"
+     ],
+     "who": "Aharon Shalom Sherman, municipal cantor and choir conductor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the cantor and choir conductor Aharon Shalom Sherman."
+  },
+  {
+   "cluster": "DUP-0351",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04965",
+      "NEWP-06371",
+      "NEWP-07546"
+     ],
+     "who": "Aharon Schnap, merchant and acquaintance/supporter of Goldfaden in Bucharest",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Aharon Schnap who helped Goldfaden secure the Zignita theatre."
+  },
+  {
+   "cluster": "DUP-0352",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08893",
+      "NEWP-10979"
+     ],
+     "who": "Roneti Roman, playwright or translator",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the exact same translator/author Roneti Roman."
+  },
+  {
+   "cluster": "DUP-0353",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02477",
+      "NEWP-03583",
+      "NEWP-07484",
+      "NEWP-09772"
+     ],
+     "who": "Arnold Zweig, the famous German-Jewish writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the author Arnold Zweig."
+  },
+  {
+   "cluster": "DUP-0354",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04524",
+      "NEWP-04525"
+     ],
+     "who": "Rabbi Neches",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Rabbi Neches (and the associated school/institution named after him)."
+  },
+  {
+   "cluster": "DUP-0355",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02012",
+      "NEWP-02019",
+      "NEWP-02020",
+      "NEWP-02021"
+     ],
+     "who": "Rosa Heller, chronicler and wife of Chaim Gutman",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Rosa Heller who provides historical accounts and testimonies."
+  },
+  {
+   "cluster": "DUP-0356",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02013",
+      "NEWP-08881"
+     ],
+     "who": "Rosa Mandeltort, actress/performer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Identical entries detailing Rosa Mandeltort joining the troupe in 1890."
+  },
+  {
+   "cluster": "DUP-0357",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04516",
+      "NEWP-10986"
+     ],
+     "who": "Rosa Raisa, world-famous opera singer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the renowned opera singer Rosa Raisa."
+  },
+  {
+   "cluster": "DUP-0358",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04522",
+      "NEWP-06109"
+     ],
+     "who": "Rochel Rosenfeld, actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Yiddish actress Rochel Rosenfeld."
+  },
+  {
+   "cluster": "DUP-0359",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07481",
+      "NEWP-09681"
+     ],
+     "who": "Arthur Hopkins, American theatre producer/director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Broadway producer/director Arthur Hopkins."
+  },
+  {
+   "cluster": "DUP-0360",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02031",
+      "NEWP-06111"
+     ],
+     "who": "Reuven Rubinstein, writer in Israel",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the writer Reuven Rubinstein."
+  },
+  {
+   "cluster": "DUP-0361",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01693",
+      "NEWP-01694",
+      "NEWP-01695",
+      "NEWP-01696",
+      "NEWP-01697",
+      "NEWP-01698"
+     ],
+     "who": "Severin Zwerling, former actor and Holocaust survivor from Lemberg",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions consistently refer to the former Lemberg actor and chronicler Severin Zwerling."
+  },
+  {
+   "cluster": "DUP-0362",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03053",
+      "NEWP-03054"
+     ],
+     "who": "Sadie Schoengold, actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actress Sadie Schoengold performing alongside Sam Auerbach."
+  },
+  {
+   "cluster": "DUP-0363",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08569",
+      "NEWP-10723"
+     ],
+     "who": "Sam H. Harris, American theatre manager",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the prominent Broadway theatre manager Sam H. Harris."
+  },
+  {
+   "cluster": "DUP-0364",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03058",
+      "NEWP-08570",
+      "NEWP-10726"
+     ],
+     "who": "Sam Klinetsky, actor/performer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the performer Sam Klinetsky."
+  },
+  {
+   "cluster": "DUP-0365",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04337",
+      "NEWP-04338"
+     ],
+     "who": "Sam Rose, theatre manager in Newark",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Sam Rose, manager of the Yiddish theatre in Newark."
+  },
+  {
+   "cluster": "DUP-0366",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06354",
+      "NEWP-07507",
+      "NEWP-10731"
+     ],
+     "who": "Sam Adler (Jacob P. Adler), Yiddish actor and theatre director",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": false,
+   "reason": "Mentions refer to the famous actor/manager Sam (Jacob) Adler or his troupe."
+  },
+  {
+   "cluster": "DUP-0367",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00936",
+      "NEWP-00937",
+      "NEWP-00939",
+      "NEWP-05320",
+      "NEWP-05321",
+      "NEWP-05322",
+      "NEWP-05323",
+      "NEWP-05324",
+      "NEWP-06485",
+      "NEWP-06486",
+      "NEWP-10159"
+     ],
+     "who": "Zina Rappel (Zina Tex), Yiddish actress, author of 'Four Generations of Yiddish Theatre'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to actress and author Zina Rappel (daughter of Jacob Zipkus, wife of Leizer Rappel)."
+  },
+  {
+   "cluster": "DUP-0368",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05318",
+      "NEWP-05319"
+     ],
+     "who": "Zina Tex, later Zina Rappel, actress and author",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions explicitly link Zina Tex to her later married name Rappel and her theatrical career."
+  },
+  {
+   "cluster": "DUP-0369",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07452",
+      "NEWP-07500",
+      "NEWP-07501",
+      "NEWP-09635"
+     ],
+     "who": "Jacob P. Adler (often referred to simply by surname Adler in co-star contexts)",
+     "confidence": 0.95
+    }
+   ],
+   "needs_human": false,
+   "reason": "Mentions refer to the legendary actor Jacob Adler in early troupe contexts."
+  },
+  {
+   "cluster": "DUP-0370",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01683",
+      "NEWP-01684",
+      "NEWP-01685"
+     ],
+     "who": "Sadie Glick, actress and chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Sadie Glick."
+  },
+  {
+   "cluster": "DUP-0371",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01686",
+      "NEWP-03046",
+      "NEWP-05868",
+      "NEWP-08562",
+      "NEWP-10709"
+     ],
+     "who": "Sadie Schoengold (Sheyngold), Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the touring Yiddish actress Sadie Schoengold/Sheyngold."
+  },
+  {
+   "cluster": "DUP-0372",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05869",
+      "NEWP-05870"
+     ],
+     "who": "Sadie Shapiro, daughter of Charles and Anna Shapiro, wife of Jacob Goldstein",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Sadie Shapiro, daughter of the Shapiros."
+  },
+  {
+   "cluster": "DUP-0373",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01682",
+      "NEWP-04324",
+      "NEWP-04325"
+     ],
+     "who": "Sidor Belarsky, renowned bass singer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the singer Sidor Belarsky."
+  },
+  {
+   "cluster": "DUP-0374",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01659",
+      "NEWP-03034",
+      "NEWP-04318",
+      "NEWP-08550",
+      "NEWP-08551",
+      "NEWP-08552"
+     ],
+     "who": "Sven Lange, Danish playwright (author of 'Samson and Delilah')",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the European playwright Sven Lange."
+  },
+  {
+   "cluster": "DUP-0375",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04316",
+      "NEWP-04317",
+      "NEWP-08542",
+      "NEWP-10682",
+      "Nu-10683",
+      "NEWP-10683"
+     ],
+     "who": "Sophie Goldstein (later Karp), pioneer Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Sophie Goldstein, early actress and wife of Max Karp / Schar Goldstein / Sigmund Mogulesko's troupe peer."
+  },
+  {
+   "cluster": "DUP-0376",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01656",
+      "NEWP-05858"
+     ],
+     "who": "Sofia Markovna, head of the gymnasium in Vilna",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Sofia Markovna and her educational institution in Vilna."
+  },
+  {
+   "cluster": "DUP-0377",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08544",
+      "NEWP-08545"
+     ],
+     "who": "Sofie Bernzon, dancer and teacher",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same dancer and teacher Sofie Bernzon."
+  },
+  {
+   "cluster": "DUP-0378",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03030",
+      "NEWP-08541"
+     ],
+     "who": "Sofia Belo (Sofio Belo), playwright and author",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same author/playwright of the play 'The Devil's Kiss' / 'When the Devil Laughs'."
+  },
+  {
+   "cluster": "DUP-0379",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05856",
+      "NEWP-05857"
+     ],
+     "who": "Sofia Belaya (Bielajo), writer and translator",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Russian writer/translator Sofia Belaya."
+  },
+  {
+   "cluster": "DUP-0380",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10684",
+      "NEWP-10685"
+     ],
+     "who": "Sofie Simon, daughter of Simon who acted on the Yiddish stage",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same daughter Sofie of the actor Simon."
+  },
+  {
+   "cluster": "DUP-0381",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05872",
+      "NEWP-05873"
+     ],
+     "who": "Silvia Feder, actress and one of the Feder sisters",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Silvia Feder, actress and daughter of Moshe Feder."
+  },
+  {
+   "cluster": "DUP-0382",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02165",
+      "NEWP-02166"
+     ],
+     "who": "Shimek Hazenfeld, child of Rivke and Felix Hazenfeld",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same child Shimek Hazenfeld."
+  },
+  {
+   "cluster": "DUP-0383",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03881",
+      "NEWP-03882",
+      "NEWP-05325",
+      "NEWP-06487"
+     ],
+     "who": "Zina Rappel, Yiddish actress and memoirist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the actress and writer Zina Rappel."
+  },
+  {
+   "cluster": "DUP-0384",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03049",
+      "NEWP-03050",
+      "NEWP-04333"
+     ],
+     "who": "Sinclair Lewis, American novelist and playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the author Sinclair Lewis."
+  },
+  {
+   "cluster": "DUP-0385",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00948",
+      "NEWP-00949",
+      "NEWP-03883"
+     ],
+     "who": "Ziskind Lev, playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the playwright Ziskind Lev."
+  },
+  {
+   "cluster": "DUP-0386",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00945",
+      "NEWP-00946",
+      "NEWP-00947"
+     ],
+     "who": "Zisl Weinik, daughter of actor Shlomo Hershkowitz",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Zisl Weinik, daughter of Hershkowitz who survived in Israel."
+  },
+  {
+   "cluster": "DUP-0387",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03042",
+      "NEWP-04322"
+     ],
+     "who": "Sidney Lumet, actor who played Yosale",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Sidney Lumet performing the role of Yosale."
+  },
+  {
+   "cluster": "DUP-0388",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03594",
+      "NEWP-09702",
+      "NEWP-09703"
+     ],
+     "who": "Oscar Wilde, English writer and playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the author Oscar Wilde."
+  },
+  {
+   "cluster": "DUP-0389",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00426",
+      "NEWP-09704"
+     ],
+     "who": "Oskar Beregi, actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actor Oskar Beregi."
+  },
+  {
+   "cluster": "DUP-0390",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03285",
+      "NEWP-04580"
+     ],
+     "who": "Shlomo Mendelson, teacher and literary critic",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Shlomo Mendelson."
+  },
+  {
+   "cluster": "DUP-0391",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06202",
+      "NEWP-06767"
+     ],
+     "who": "Shlomo Rabinovitsh (Robinovitch), chronicler and writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Shlomo Rabinovitsh writing reviews/articles."
+  },
+  {
+   "cluster": "DUP-0392",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03286",
+      "NEWP-06152"
+     ],
+     "who": "Shlomo Rozovsky (S. Rozovsky), composer and music committee member",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the composer Prof. Shlomo Rozovsky."
+  },
+  {
+   "cluster": "DUP-0393",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02175",
+      "NEWP-05186"
+     ],
+     "who": "Dr. Shlomo Saiman (Syman), writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dr. Shlomo Saiman."
+  },
+  {
+   "cluster": "DUP-0394",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06089",
+      "NEWP-09010"
+     ],
+     "who": "Shlomo Schein, wealthy patron (gvire) in Bendin",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Shlomo Schein from Bendin around 1887."
+  },
+  {
+   "cluster": "DUP-0395",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-09011",
+      "NEWP-11119"
+     ],
+     "who": "Shlomo Schiller, educator and Zionist activist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Shlomo Schiller associated with Adolf Stand and Joshua Thon."
+  },
+  {
+   "cluster": "DUP-0396",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00150",
+      "NEWP-00155",
+      "NEWP-00159",
+      "NEWP-00228",
+      "NEWP-00952",
+      "NEWP-00953",
+      "NEWP-00954",
+      "NEWP-00955",
+      "NEWP-00956",
+      "NEWP-00957",
+      "NEWP-00958",
+      "NEWP-00959",
+      "NEWP-00960",
+      "NEWP-00961",
+      "NEWP-00962",
+      "NEWP-00963",
+      "NEWP-06488",
+      "NEWP-06489"
+     ],
+     "who": "Zalman Koleshnikov, Yiddish actor, director, and memoirist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the actor and troupe leader Zalman Koleshnikov."
+  },
+  {
+   "cluster": "DUP-0397",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04311",
+      "NEWP-04312",
+      "NEWP-05843"
+     ],
+     "who": "Solomon Golub, poet and composer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the composer/poet Solomon Golub."
+  },
+  {
+   "cluster": "DUP-0398",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00964",
+      "NEWP-00965"
+     ],
+     "who": "Zalman Schneour, Yiddish writer and poet",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the writer Zalman Schneour."
+  },
+  {
+   "cluster": "DUP-0399",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-09690",
+      "NEWP-09691"
+     ],
+     "who": "Sholom Asch, Yiddish playwright and novelist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the prominent writer Sholom Asch."
+  },
+  {
+   "cluster": "DUP-0400",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03283",
+      "NEWP-11116"
+     ],
+     "who": "Sholom Sheikeles, salon/garden owner in New York / Yossi",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Sholom Sheikeles, venue owner."
+  },
+  {
+   "cluster": "DUP-0401",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04589",
+      "NEWP-09018",
+      "NEWP-09019",
+      "NEWP-09020"
+     ],
+     "who": "Shimon Mark (Mork), garden/theater owner in Iași",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Shimon Mark/Mork who owned the summer garden in Iași where Goldfaden and others performed."
+  },
+  {
+   "cluster": "DUP-0402",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02390",
+      "NEWP-03290",
+      "NEWP-09256",
+      "NEWP-11127"
+     ],
+     "who": "Shimon Marks, owner of the garden in Jassy (Iasi) where Goldfaden's theatrical performances first took place",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer unambiguously to the same historical person associated with Goldfaden's garden in Iasi."
+  },
+  {
+   "cluster": "DUP-0403",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02195",
+      "NEWP-02196"
+     ],
+     "who": "Shimon Hrol, grandchild of Samuel Leresco / Adela Kerner, who survived to Israel",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same grandchild of the Leresco-Kerner family."
+  },
+  {
+   "cluster": "DUP-0404",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06209",
+      "NEWP-06774"
+     ],
+     "who": "Simcha Schwartz, director of the 'Kameleons' ensemble and 'Hakol Hevel'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Simcha Schwartz, the theatre director/leader."
+  },
+  {
+   "cluster": "DUP-0405",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04588",
+      "NEWP-04807"
+     ],
+     "who": "Simcha Scharf, husband of Shari Scharf and brother of Aaron Scharf",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Simcha Scharf in connection with the Scharf family."
+  },
+  {
+   "cluster": "DUP-0406",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02203",
+      "NEWP-04590",
+      "NEWP-04591"
+     ],
+     "who": "Shimshon Meltzer, Hebrew writer and translator",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the well-known author and translator Shimshon Meltzer."
+  },
+  {
+   "cluster": "DUP-0407",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02181",
+      "NEWP-02182"
+     ],
+     "who": "Shmuel Fishler, actor at the Bucharest Yiddish State Theatre",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Shmuel Fishler, actor in Bucharest."
+  },
+  {
+   "cluster": "DUP-0408",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00203",
+      "NEWP-07816",
+      "NEWP-11123"
+     ],
+     "who": "Dr. Shmuel Gutman, chief rabbi in Lemberg",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions consistently identify Dr. Shmuel Gutman as the chief rabbi of Lemberg and brother of Julius Gutman."
+  },
+  {
+   "cluster": "DUP-0409",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06205",
+      "NEWP-09014"
+     ],
+     "who": "Shmuel Rosenfeld",
+     "confidence": 0.8
+    }
+   ],
+   "needs_human": true,
+   "reason": "These appear to be different individuals named Shmuel Rosenfeld in different contexts (Detroit vs. Kalisz), but insufficient biographical data makes it uncertain."
+  },
+  {
+   "cluster": "DUP-0410",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04585",
+      "NEWP-04586",
+      "NEWP-06206",
+      "NEWP-06770",
+      "NEWP-06771",
+      "NEWP-06772",
+      "NEWP-06773"
+     ],
+     "who": "Shmuel Rozansky, Yiddish theatre critic and writer in Argentina",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the prominent Yiddish theatre chronicler and writer Shmuel Rozansky."
+  },
+  {
+   "cluster": "DUP-0411",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05295",
+      "NEWP-06480"
+     ],
+     "who": "Zanvel Zilberts, composer and conductor of the 'Hazamir' choir",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions clearly refer to the well-known musician and conductor Zanvel Zilberts."
+  },
+  {
+   "cluster": "DUP-0412",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01654",
+      "NEWP-05853"
+     ],
+     "who": "Sonia Friedman, literary and underground activist in Lemberg",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Sonia Friedman associated with Lemberg's literary circle and underground resistance."
+  },
+  {
+   "cluster": "DUP-0413",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01646",
+      "NEWP-10690"
+     ],
+     "who": "Sonia (Sara) Mintz, actress and wife of Sasha Lipovsky (Zhelazo)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the wife and stage partner of Sasha Lipovsky."
+  },
+  {
+   "cluster": "DUP-0414",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01662",
+      "NEWP-01663"
+     ],
+     "who": "Soyke Gakhansky, daughter of Avrom Gakhansky",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Soyke, daughter of Avrom Gakhansky."
+  },
+  {
+   "cluster": "DUP-0415",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05007",
+      "NEWP-07122",
+      "NEWP-07583",
+      "NEWP-07584",
+      "NEWP-07585",
+      "NEWP-09766"
+     ],
+     "who": "Esther Waxman, Yiddish actress and troupe manager",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Yiddish actress Esther Waxman, sister of Jacob Waxman."
+  },
+  {
+   "cluster": "DUP-0416",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00482",
+      "NEWP-00483"
+     ],
+     "who": "Esther Gakhansky, daughter of Avrom Gakhansky",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Esther, daughter of Avrom Gakhansky."
+  },
+  {
+   "cluster": "DUP-0417",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04602",
+      "NEWP-09034"
+     ],
+     "who": "Sara Goldstein (later Karp), Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions explicitly link Sara Goldstein to her later surname Karp and her theatrical troupe."
+  },
+  {
+   "cluster": "DUP-0418",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00480",
+      "NEWP-06386"
+     ],
+     "who": "Esther Rapel, Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the actress Esther Rapel."
+  },
+  {
+   "cluster": "DUP-0419",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00481",
+      "NEWP-05011",
+      "NEWP-06387"
+     ],
+     "who": "Esther Rochel, Yiddish actress and troupe leader",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the notable actress associated with the 'Esther Rochel Troupe'."
+  },
+  {
+   "cluster": "DUP-0420",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03256",
+      "NEWP-03257",
+      "NEWP-04557",
+      "NEWP-06160"
+     ],
+     "who": "Charlotte Goldstein, Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the actress Charlotte Goldstein (often performing alongside Jacob Goldstein)."
+  },
+  {
+   "cluster": "DUP-0421",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01679",
+      "NEWP-01680",
+      "NEWP-02152",
+      "NEWP-03040"
+     ],
+     "who": "Stefan Zweig, renowned Austrian author and dramatist",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer clearly to the famous author Stefan Zweig."
+  },
+  {
+   "cluster": "DUP-0422",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02145",
+      "NEWP-02146",
+      "NEWP-02147"
+     ],
+     "who": "Shoshana Kahan, director of the Scala Theatre in Lodz",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions consistently identify Shoshana Kahan as co-director of the Scala Theatre in Lodz along with Lazar."
+  },
+  {
+   "cluster": "DUP-0423",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02615",
+      "NEWP-06920",
+      "NEWP-07781"
+     ],
+     "who": "David Belasco, famous American theatre director and playwright",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the well-known American director David Belasco (spelled slightly differently in Yiddish as Belasko/Belosko)."
+  },
+  {
+   "cluster": "DUP-0424",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03951",
+      "NEWP-05400"
+     ],
+     "who": "Ten Wayne (Then Veyen), theatre director in Los Angeles",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same director (Ten Wayne / Then Veyen) active in Los Angeles theatre."
+  },
+  {
+   "cluster": "DUP-0425",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03763",
+      "NEWP-07784",
+      "NEWP-09980"
+     ],
+     "who": "Dyne Stettin (later Feinman), early Yiddish actress and wife of Sigmund Feinman",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the early Yiddish actress Dyne Stettin, associated with Goldfaden's troupe and Sigmund Feinman."
+  },
+  {
+   "cluster": "DUP-0426",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01068",
+      "NEWP-06506"
+     ],
+     "who": "Teodar / Teodor Rider, conductor of the Lodz Philharmonic and music teacher",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the prominent Lodz conductor and professor Teodar/Teodor Rider."
+  },
+  {
+   "cluster": "DUP-0427",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00683",
+      "NEWP-09961"
+     ],
+     "who": "Dovid Leitner, restaurant owner in Marienbad",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the exact same restaurant owner in Marienbad."
+  },
+  {
+   "cluster": "DUP-0428",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02755",
+      "NEWP-05403"
+     ],
+     "who": "Tili Rabinovich, actress and daughter of Avrom Rabinovich",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "The mentions consistently point to Tili Rabinovich, actress and daughter of Avrom."
+  },
+  {
+   "cluster": "DUP-0429",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03944",
+      "NEWP-03945"
+     ],
+     "who": "Tina Kaner, actress and daughter of Leopold/Sara Kaner",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions identify Tina as the actress daughter of Kaner."
+  },
+  {
+   "cluster": "DUP-0430",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00727",
+      "NEWP-07786"
+     ],
+     "who": "Director Wieland, head of a dramatic school",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Director Wieland's dramatic school."
+  },
+  {
+   "cluster": "DUP-0431",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01064",
+      "NEWP-03943"
+     ],
+     "who": "Titta Ruffo, opera singer and opera company director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both refer to the famous opera singer/director Titta Ruffo (spelled Tita Rufa in Yiddish)."
+  },
+  {
+   "cluster": "DUP-0432",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07508",
+      "NEWP-09624"
+     ],
+     "who": "Adler-Lipovski, circus theater director in Lodz",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Lodz circus director Adler-Lipovski."
+  },
+  {
+   "cluster": "DUP-0433",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00366",
+      "NEWP-07492"
+     ],
+     "who": "Adolf Gimpel, conductor and brother/son of theater figures",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both refer to Adolf Gimpel from the theatrical Gimpel family in Lemberg."
+  },
+  {
+   "cluster": "DUP-0434",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00364",
+      "NEWP-02455",
+      "NEWP-07489"
+     ],
+     "who": "Adolf Lipshitz, tavern owner",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All three mentions refer to Adolf Lipshitz, owner of the tavern where 'Shulamis' was performed."
+  },
+  {
+   "cluster": "DUP-0435",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07448",
+      "NEWP-09619"
+     ],
+     "who": "Adolf Stand, Zionist leader and public figure",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dr. Adolf Stand, associated with prominent Zionist circles."
+  },
+  {
+   "cluster": "DUP-0436",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00365",
+      "NEWP-06352"
+     ],
+     "who": "Adolf Streitman, Yiddish actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions clearly refer to the well-known Yiddish actor Adolf Streitman."
+  },
+  {
+   "cluster": "DUP-0437",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00756",
+      "NEWP-10009"
+     ],
+     "who": "Dr. Frisch, teacher at the Free Yiddish Folks-Stage school",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dr. Frisch, teacher alongside Egon Brecher and Jacob Mestel."
+  },
+  {
+   "cluster": "DUP-0438",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00747",
+      "NEWP-00748",
+      "NEWP-00758"
+     ],
+     "who": "Dr. M. Kanfer, editor and theater critic for 'Nowy Dziennik'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Dr. M. Kanfer, the Kraków critic and editor."
+  },
+  {
+   "cluster": "DUP-0439",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00750",
+      "NEWP-09998"
+     ],
+     "who": "Dr. I. Milejkowski, physician and lecturer at the Yiddish Theater Studio",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both refer to Dr. Milejkowski participating in discussions and teaching hygiene at the theater studio."
+  },
+  {
+   "cluster": "DUP-0440",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00166",
+      "NEWP-07795"
+     ],
+     "who": "Dr. Broyde, director of the Hebrew-Polish gymnasium in Lodz",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dr. Broyde and his Lodz gymnasium."
+  },
+  {
+   "cluster": "DUP-0441",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00760",
+      "NEWP-03784",
+      "NEWP-04769",
+      "NEWP-07813",
+      "NEWP-07814"
+     ],
+     "who": "Dr. Rosenzol (Rosenzal), theatrical entrepreneur and partner of Mark Arnstein",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Dr. Rosenzol/Rosenzal, who founded the Warsaw Yiddish theater with Mark Arnstein."
+  },
+  {
+   "cluster": "DUP-0442",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00691",
+      "NEWP-00692",
+      "NEWP-00693",
+      "NEWP-00694",
+      "NEWP-05126"
+     ],
+     "who": "Dora Rubina, Yiddish actress",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the Yiddish actress Dora Rubina (sister of Sonia Rubina, wife of Maks Sadowski)."
+  },
+  {
+   "cluster": "DUP-0443",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02629",
+      "NEWP-07806"
+     ],
+     "who": "Dr. M. Horowitz, physician and acquaintance of theatrical figures in Warsaw",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dr. M. Horowitz in Warsaw."
+  },
+  {
+   "cluster": "DUP-0444",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-05130",
+      "NEWP-05131",
+      "NEWP-07760",
+      "NEWP-09965"
+     ],
+     "who": "David Hofstein (Hopshteyn), Soviet Yiddish poet and writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the well-known Soviet Yiddish poet David Hofstein."
+  },
+  {
+   "cluster": "DUP-0445",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00700",
+      "NEWP-06432"
+     ],
+     "who": "Dovid Minster, Yiddish actor from Warsaw's 'Jung Theater' and husband of Dora Fakel",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to actor Dovid Minster of the Jung Theater."
+  },
+  {
+   "cluster": "DUP-0446",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06846",
+      "NEWP-06849"
+     ],
+     "who": "Dovid Mayer, father of Jacob Goldwurm and brother of Moshe Goldwurm",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to Dovid Mayer within the Goldwurm family context."
+  },
+  {
+   "cluster": "DUP-0447",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03734",
+      "NEWP-07757"
+     ],
+     "who": "David Bahuslawuski (Bahuslovsky), student at the Zhitomir Rabbinical School in 1854",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to David Bahuslawuski performing in the 1854 student production in Berdichev."
+  },
+  {
+   "cluster": "DUP-0448",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03737",
+      "NEWP-03738"
+     ],
+     "who": "David Shapiro, Yiddish actor of the Vilna Troupe",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Yiddish actor David Shapiro."
+  },
+  {
+   "cluster": "DUP-0449",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03607",
+      "NEWP-07547",
+      "NEWP-07548",
+      "NEWP-07549",
+      "NEWP-07551",
+      "NEWP-07552",
+      "NEWP-09716"
+     ],
+     "who": "U. Finkel (Uri Finkel), researcher and author on Abraham Goldfaden",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the researcher and author U. Finkel, co-author of the book on Goldfaden."
+  },
+  {
+   "cluster": "DUP-0450",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07832",
+      "NEWP-10041"
+     ],
+     "who": "Hugo Zuckermann, Viennese poet",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the Viennese poet Hugo Zuckermann."
+  },
+  {
+   "cluster": "DUP-0451",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00782",
+      "NEWP-03799",
+      "NEWP-10040"
+     ],
+     "who": "Hugo Baruch, owner of a theater workshop/studio in Berlin",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to Hugo Baruch, proprietor of the Berlin theater art/decor workshop."
+  },
+  {
+   "cluster": "DUP-0452",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04974",
+      "NEWP-07561",
+      "NEWP-09722"
+     ],
+     "who": "Uriel Mazik (pseudonym of Alter Epstein)",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "All mentions refer to the same writer and critic Uriel Mazik."
+  },
+  {
+   "cluster": "DUP-0453",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06514"
+     ],
+     "who": "I. Lubelski",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-06569"
+     ],
+     "who": "M. Lubelski",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": true,
+   "reason": "The entry lists both an initial 'I.' and an initial 'M.' Lubelski, likely different individuals or a typo in the source text."
+  },
+  {
+   "cluster": "DUP-0454",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-04854"
+     ],
+     "who": "Katz",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-04855"
+     ],
+     "who": "Levinstein",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-04856"
+     ],
+     "who": "Pancer",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-04857"
+     ],
+     "who": "Pratt",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-04858"
+     ],
+     "who": "Steger",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-04859"
+     ],
+     "who": "Stikas",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-04860"
+     ],
+     "who": "Utsey",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": true,
+   "reason": "These are completely different surnames listed in a bibliography or source list."
+  },
+  {
+   "cluster": "DUP-0455",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00586",
+      "NEWP-07674"
+     ],
+     "who": "Braslavsky (Bronslovsky), theatre director/troupe leader",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Minor spelling variation of the same name in the same sentence."
+  },
+  {
+   "cluster": "DUP-0456",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01704",
+      "NEWP-08583"
+     ],
+     "who": "Ebel, theatre director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Identical names referring to the same director in Przemyśl."
+  },
+  {
+   "cluster": "DUP-0457",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08080"
+     ],
+     "who": "I. Sherman",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-09025"
+     ],
+     "who": "Sherman (actor and music hall leader)",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": true,
+   "reason": "It is unclear if the actor Sherman from 1910 is the same person as I. Sherman involved in a 1915 production."
+  },
+  {
+   "cluster": "DUP-0458",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06706",
+      "NEWP-08817"
+     ],
+     "who": "Kalinsky, actor and cousin/husband of Rosa Becker",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Spelling variants referring to the exact same relative and actor."
+  },
+  {
+   "cluster": "DUP-0459",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00422",
+      "NEWP-07516"
+     ],
+     "who": "Olginska, Russian theatre director in Warsaw",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Identical references to the same director."
+  },
+  {
+   "cluster": "DUP-0460",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07980"
+     ],
+     "who": "H. Weissman",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-08644"
+     ],
+     "who": "P. Weissman",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": false,
+   "reason": "These represent a male (H.) and female (P.) Weissman performing together."
+  },
+  {
+   "cluster": "DUP-0461",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07819"
+     ],
+     "who": "H. London",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-08645"
+     ],
+     "who": "P. London",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": false,
+   "reason": "These represent a male (H.) and female (P.) London performing together."
+  },
+  {
+   "cluster": "DUP-0462",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01709",
+      "NEWP-08595"
+     ],
+     "who": "Ebenholn, choir member/acquaintance",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Minor spelling variations referring to the same person."
+  },
+  {
+   "cluster": "DUP-0463",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01884",
+      "NEWP-08763"
+     ],
+     "who": "Zolman, theatre director/manager",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Grammatical variants of the same director's surname."
+  },
+  {
+   "cluster": "DUP-0464",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01977",
+      "NEWP-08843"
+     ],
+     "who": "Klug, theatre figure in Prague",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Identical mentions of Klug in Prague."
+  },
+  {
+   "cluster": "DUP-0465",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01933",
+      "NEWP-10891"
+     ],
+     "who": "Kozhevnikov, Russian actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Spelling variants of the same Russian actor's surname."
+  },
+  {
+   "cluster": "DUP-0466",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01913",
+      "NEWP-08776"
+     ],
+     "who": "Emmerich Kálmán, composer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Spelling variants referring to the composer Kálmán."
+  },
+  {
+   "cluster": "DUP-0467",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07502"
+     ],
+     "who": "Adler-Vaksman",
+     "confidence": 0.9
+    },
+    {
+     "ids": [
+      "NEWP-07503"
+     ],
+     "who": "Adler-Sieradzki",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": true,
+   "reason": "These appear to be compound theatre director names involving an Adler, but with different partners (Vaksman vs. Sieradzki)."
+  },
+  {
+   "cluster": "DUP-0468",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01360",
+      "NEWP-10414"
+     ],
+     "who": "Lermanke, troupe leader",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Identical mentions of the same troupe leader."
+  },
+  {
+   "cluster": "DUP-0469",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00876",
+      "NEWP-10127"
+     ],
+     "who": "Wertheimer, director in Budapest",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Identical mentions of Wertheimer in Budapest."
+  },
+  {
+   "cluster": "DUP-0470",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01707",
+      "NEWP-10741"
+     ],
+     "who": "Ebel, theatre director/manager",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Identical references to the director Ebel."
+  },
+  {
+   "cluster": "DUP-0471",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02078",
+      "NEWP-11031"
+     ],
+     "who": "Reif, province troupe leader",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Identical mentions of the same troupe leader Reif."
+  },
+  {
+   "cluster": "DUP-0472",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01919",
+      "NEWP-10895"
+     ],
+     "who": "Kanievska, operetta troupe leader",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Spelling variants referring to the same Kanievska-Breitman troupe."
+  },
+  {
+   "cluster": "DUP-0473",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00866",
+      "NEWP-10115"
+     ],
+     "who": "Vinokur, theatre musician",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Identical mentions of the musician Vinokur."
+  },
+  {
+   "cluster": "DUP-0474",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00407",
+      "NEWP-09678"
+     ],
+     "who": "Afrati, school head/director in Odessa",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Identical references to Afrati's school."
+  },
+  {
+   "cluster": "DUP-0475",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01137",
+      "NEWP-10287"
+     ],
+     "who": "Yakovkin, theatre musician",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Spelling variants of the same musician's name."
+  },
+  {
+   "cluster": "DUP-0476",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00622",
+      "NEWP-09898"
+     ],
+     "who": "Garbarsky, musician and conductor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Identical mentions of the musician Garbarsky."
+  },
+  {
+   "cluster": "DUP-0477",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01437",
+      "NEWP-10482"
+     ],
+     "who": "Molnar, creator of the play 'Der Teyvl'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same play by Molnar within the same entry."
+  },
+  {
+   "cluster": "DUP-0478",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02094",
+      "NEWP-10703"
+     ],
+     "who": "Sh. Y. Stupnitsky, publicist and editor of 'Lubliner Togblat'",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions clearly refer to the same editor and publicist Sh. Y. Stupnitsky."
+  },
+  {
+   "cluster": "DUP-0479",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02639"
+     ],
+     "who": "H. Pyurnik",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-03092"
+     ],
+     "who": "P. Pyurnik",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": true,
+   "reason": "The initials H' and F'/P' refer to two different individuals (likely partners in a troupe sharing a surname)."
+  },
+  {
+   "cluster": "DUP-0480",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00628",
+      "NEWP-02578"
+     ],
+     "who": "Gutharts, professional actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same actor Gutharts listed in a troupe."
+  },
+  {
+   "cluster": "DUP-0481",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01358",
+      "NEWP-02869"
+     ],
+     "who": "Lerman, leader of a professional troupe",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same troupe leader Lerman."
+  },
+  {
+   "cluster": "DUP-0482",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01085",
+      "NEWP-10259"
+     ],
+     "who": "I. Baltukh, teacher",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same teacher I. Baltukh."
+  },
+  {
+   "cluster": "DUP-0483",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02155",
+      "NEWP-11104"
+     ],
+     "who": "Stramer, troupe leader",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same troupe leader Stramer."
+  },
+  {
+   "cluster": "DUP-0484",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00875",
+      "NEWP-10128"
+     ],
+     "who": "Wertheimer, director in Budapest",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same director Wertheimer."
+  },
+  {
+   "cluster": "DUP-0485",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01611",
+      "NEWP-10641"
+     ],
+     "who": "Nomberg, Yiddish writer",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same Yiddish writer Nomberg."
+  },
+  {
+   "cluster": "DUP-0486",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00387",
+      "NEWP-09662"
+     ],
+     "who": "Aleksandrov, actor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same actor Aleksandrov."
+  },
+  {
+   "cluster": "DUP-0487",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-09791"
+     ],
+     "who": "B. Schiff",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-10781"
+     ],
+     "who": "P. Schiff",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": true,
+   "reason": "Different initials (B. and P.) indicate two distinct individuals with the surname Schiff."
+  },
+  {
+   "cluster": "DUP-0489",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-00843",
+      "NEWP-10079"
+     ],
+     "who": "Hryniewiecka, founder/teacher of a dramatic school",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same dramatic school founder/teacher Hryniewiecka."
+  },
+  {
+   "cluster": "DUP-0490",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01061",
+      "NEWP-08043"
+     ],
+     "who": "Tortshinsky, Polish art connoisseur",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same art connoisseur Tortshinsky."
+  },
+  {
+   "cluster": "DUP-0491",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02245",
+      "NEWP-11157"
+     ],
+     "who": "Foni/Fani, sister of Ernestine Jungwirth",
+     "confidence": 0.9
+    }
+   ],
+   "needs_human": false,
+   "reason": "Foni and Fani are spelling variants of the same name referring to the same sister."
+  },
+  {
+   "cluster": "DUP-0492",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-06655",
+      "NEWP-06656"
+     ],
+     "who": "The Skatshev brothers",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": true,
+   "reason": "Refers collectively to 'brothers Skatshev' as a unit, but represents two distinct people."
+  },
+  {
+   "cluster": "DUP-0493",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-02217",
+      "NEWP-11154"
+     ],
+     "who": "Fogelnest, cantor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Fogelnest and Fagelnest are spelling variants referring to the same person."
+  },
+  {
+   "cluster": "DUP-0494",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01359",
+      "NEWP-10416"
+     ],
+     "who": "Lermanke, troupe director",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same troupe leader Lermanke."
+  },
+  {
+   "cluster": "DUP-0495",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-01563",
+      "NEWP-10608"
+     ],
+     "who": "Mendelevitch, cantor",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same cantor Mendelevitch."
+  },
+  {
+   "cluster": "DUP-0496",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-08943",
+      "NEWP-08944"
+     ],
+     "who": "Sh. L. Citron, writer/chronicler",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "Both mentions refer to the same writer Sh. L. Citron."
+  },
+  {
+   "cluster": "DUP-0497",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-07893"
+     ],
+     "who": "Varshavsky, father of poet M. Varshavsky",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-08268"
+     ],
+     "who": "M. Varshavsky, celebrated poet",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": false,
+   "reason": "One mention refers to the father and the other to the son (M. Varshavsky)."
+  },
+  {
+   "cluster": "DUP-0498",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-10780"
+     ],
+     "who": "P. Rosner",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-10976"
+     ],
+     "who": "R. Rosner",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": true,
+   "reason": "Different initials (P. and R.) likely indicate two different individuals."
+  },
+  {
+   "cluster": "DUP-0499",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03860"
+     ],
+     "who": "Saltzberg, decorator",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-03861"
+     ],
+     "who": "Saltzberg, actor playing the mother role",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": true,
+   "reason": "It is unclear if the decorator Saltzberg is the same person who played the role of the mother."
+  },
+  {
+   "cluster": "DUP-0500",
+   "groups": [
+    {
+     "ids": [
+      "NEWP-03644"
+     ],
+     "who": "B. Feynman",
+     "confidence": 1.0
+    },
+    {
+     "ids": [
+      "NEWP-03965"
+     ],
+     "who": "I. Weinman",
+     "confidence": 1.0
+    }
+   ],
+   "needs_human": true,
+   "reason": "Completely different names (B. Feynman vs I. Weinman) erroneously grouped together."
+  }
+ ]
+}

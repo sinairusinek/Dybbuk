@@ -1,0 +1,678 @@
+<title>TOWER Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: fixed header with task tabs + progress, one evidence card per screen,
+   answer bar pinned at the bottom. Palette keyed to archival paper and ink —
+   warm neutral greys biased to the ochre accent, never a flat mid-grey. */
+:root{
+  --bg:#f7f5f1; --panel:#fffefb; --fg:#241f1a; --muted:#6d6459; --line:#ddd6cb;
+  --accent:#9a6b2f; --accent-soft:#f0e4d2;
+  --same:#2f6b4a; --same-soft:#e2efe7;
+  --diff:#9c3328; --diff-soft:#f6e3e0;
+  --warn:#8a6a14; --warn-soft:#f6edd4;
+  --f-ui:"Inter",system-ui,-apple-system,sans-serif;
+  --f-head:"Space Grotesk","Inter",system-ui,sans-serif;
+  --f-heb:"Frank Ruhl Libre","Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17150f; --panel:#201d16; --fg:#ece6dc; --muted:#9c9183; --line:#352f25;
+  --accent:#d6a35c; --accent-soft:#2e2517;
+  --same:#6fbd8e; --same-soft:#1b2c22;
+  --diff:#e08878; --diff-soft:#2e1b18;
+  --warn:#d8b65c; --warn-soft:#2b2412;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#17150f; --panel:#201d16; --fg:#ece6dc; --muted:#9c9183; --line:#352f25;
+  --accent:#d6a35c; --accent-soft:#2e2517;
+  --same:#6fbd8e; --same-soft:#1b2c22;
+  --diff:#e08878; --diff-soft:#2e1b18;
+  --warn:#d8b65c; --warn-soft:#2b2412;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);margin:0;
+  display:flex;flex-direction:column;overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  z-index:20;background:var(--panel)}
+
+/* ---- header ---- */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--panel);
+  border-bottom:1px solid var(--line);flex:none}
+.hwrap{padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-family:var(--f-head);font-size:15px;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--muted);border:1px solid var(--line)}
+.tab[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.tab .n{opacity:.75;margin-left:4px;font-variant-numeric:tabular-nums}
+.who{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.who input{font:inherit;font-size:12px;padding:5px 8px;border:1px solid var(--line);
+  border-radius:6px;background:var(--bg);color:var(--fg);width:120px}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+
+/* ---- scroll area ---- */
+main{flex:1;overflow-y:auto;overflow-x:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 8px}
+.card{max-width:860px;margin:0 auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;overflow:hidden}
+.chead{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;
+  align-items:baseline;flex-wrap:wrap}
+.cid{font-family:var(--f-head);font-weight:600;font-size:14px}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);
+  color:var(--muted);white-space:nowrap}
+.pill.flag{background:var(--warn-soft);color:var(--warn);border-color:transparent;font-weight:600}
+.pill.ok{background:var(--same-soft);color:var(--same);border-color:transparent}
+.pill.no{background:var(--diff-soft);color:var(--diff);border-color:transparent}
+.cbody{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+
+/* ---- mention rows ---- */
+.mention{border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:0;
+  display:flex;flex-direction:column;gap:5px;background:var(--bg)}
+.mention.g0{border-left:3px solid var(--accent)}
+.mention.g1{border-left:3px solid var(--same)}
+.mention.g2{border-left:3px solid var(--diff)}
+.mention.g3{border-left:3px solid var(--warn)}
+.mname{font-family:var(--f-heb);font-size:19px;direction:rtl;text-align:right;line-height:1.3}
+.meta{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.meta b{font-weight:600;color:var(--fg)}
+.sent{font-family:var(--f-heb);font-size:15px;direction:rtl;text-align:right;
+  line-height:1.65;color:var(--fg)}
+.lab{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+/* the mention's own words, marked inside its sentence */
+.sent mark{background:var(--warn-soft);color:var(--fg);border-radius:3px;
+  padding:0 2px;box-shadow:inset 0 -2px 0 var(--warn);font-weight:600}
+.nomark{font-size:11px;color:var(--warn);margin-top:4px;line-height:1.45}
+.mhead{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.mhead .mname{min-width:0}
+.fixname{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+.fixname label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);
+  display:flex;flex-direction:column;gap:3px}
+.fixname .fixin{font:inherit;font-family:var(--f-heb);font-size:15px;direction:rtl;text-align:right;
+  padding:5px 8px;border:1px solid var(--warn);border-radius:6px;
+  background:var(--panel);color:var(--fg)}
+.fixname .hint{font-size:10.5px;color:var(--muted);line-height:1.4}
+.pid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;
+  color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+  white-space:nowrap;flex:none;direction:ltr}
+.inferred{font-size:12px;color:var(--muted);direction:rtl;text-align:right}
+.inferred b{font-family:var(--f-heb);font-size:15px;color:var(--fg);font-weight:400}
+.inferred .tag{direction:ltr;display:inline-block;font-family:inherit;font-size:10px;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--warn);
+  border:1px solid var(--warn);border-radius:999px;padding:1px 6px;margin-inline-start:6px}
+.entrybtn{font:inherit;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--muted);border:1px solid var(--line);align-self:flex-start}
+.entrybtn:hover{color:var(--fg);border-color:var(--accent)}
+.entrybox{border-top:1px dashed var(--line);margin-top:4px;padding-top:8px;
+  max-height:340px;overflow:auto}
+.entrybox .etext{font-family:var(--f-heb);font-size:14px;direction:rtl;text-align:right;
+  line-height:1.75;white-space:pre-wrap}
+.entrybox .ehead{font-size:11px;color:var(--muted);margin-bottom:6px}
+
+/* ---- side-by-side (conflict / crosscluster) ---- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+.side{border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0;background:var(--bg)}
+.side h3{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:600}
+.side.a{border-top:3px solid var(--accent)}
+.side.b{border-top:3px solid var(--same)}
+
+/* ---- judges ---- */
+.judges{display:flex;flex-direction:column;gap:6px;background:var(--accent-soft);
+  border-radius:8px;padding:9px 11px}
+.jrow{font-size:12px;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+.jrow .tagn{font-weight:600;font-family:var(--f-head);font-size:11px;
+  text-transform:uppercase;letter-spacing:.05em;min-width:42px}
+.jrow .txt{color:var(--muted);min-width:0}
+
+/* ---- answer bar ---- */
+footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
+  padding-block:9px;padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-bottom:calc(9px + env(safe-area-inset-bottom,0px))}
+.fwrap{max-width:860px;margin:0 auto;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-size:13px;padding:8px 14px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line);background:var(--bg);color:var(--fg);font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn[aria-pressed="true"]{font-weight:600}
+.btn.same[aria-pressed="true"]{background:var(--same);border-color:var(--same);color:#fff}
+.btn.diff[aria-pressed="true"]{background:var(--diff);border-color:var(--diff);color:#fff}
+.btn.uns[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#fff}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;
+  margin-left:auto}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.nav{padding:8px 11px;color:var(--muted)}
+#note{font:inherit;font-size:12px;padding:7px 9px;border:1px solid var(--line);
+  border-radius:6px;background:var(--bg);color:var(--fg);flex:1;min-width:140px}
+#msg{font-size:12px;color:var(--muted);width:100%;min-height:16px}
+#msg.ok{color:var(--same)} #msg.err{color:var(--diff)}
+.empty{max-width:560px;margin:40px auto;text-align:center;color:var(--muted);font-size:14px;
+  line-height:1.6}
+.empty b{color:var(--fg);font-family:var(--f-head)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Frank+Ruhl+Libre:wght@400;500&display=swap">
+
+<header>
+  <div class="hwrap">
+    <h1>TOWER Review</h1>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="who">
+      <label for="who">you</label>
+      <input id="who" placeholder="your name" autocomplete="off">
+    </div>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+
+<main id="main"><div class="empty">Loading the review items…</div></main>
+
+<footer>
+  <div class="fwrap" id="fwrap">
+    <button class="btn nav" id="prev" title="Previous (←)">←</button>
+    <button class="btn same" id="b-same" data-v="same">Same person</button>
+    <button class="btn diff" id="b-diff" data-v="different">Different</button>
+    <button class="btn uns" id="b-unsure" data-v="unsure">Unsure</button>
+    <input id="note" placeholder="note (what decided it)" autocomplete="off">
+    <button class="btn nav" id="skip" title="Skip for now (s) — records no answer">Skip</button>
+    <button class="btn nav" id="next" title="Next (→)">→</button>
+    <button class="btn go" id="save">Save</button>
+    <div id="msg"></div>
+  </div>
+</footer>
+
+<script>
+/* TOWER review GUI — three queues over Tomer's TOWER output.
+ *
+ *   dedupe        501 clusters: are these provisional "new persons" one person?
+ *   conflict      332 mentions where TOWER contradicts our LLM checker
+ *   crosscluster   28 pairs of clusters that may be the same person
+ *
+ * Conventions carried over from lp_review_artifact.html, each one bought with a
+ * past mistake:
+ *   - ONE SHARED WORKLIST. An item leaves the deck as soon as anyone answers it,
+ *     so two reviewers never redo each other's work. Answered items stay
+ *     reachable (the "answered" toggle) so a wrong answer can be corrected.
+ *   - NEVER mark an answer saved before the server acks it: the await on set()
+ *     comes first, and only then does the row join the local state.
+ *   - Identity matches on reviewer_uid (the signed-in account), falling back to
+ *     the typed name only for rows with no uid. Matching on the typed name alone
+ *     lost a reviewer's progress whenever the name box came back empty.
+ *   - The live listener can die for good; re-subscribe on a terminal error and
+ *     never let the listener's health gate saving.
+ */
+const TASKS=[
+  {key:"dedupe",      label:"Duplicates"},
+  {key:"conflict",    label:"Checker conflicts"},
+  {key:"crosscluster",label:"Cross-cluster"},
+];
+let DATA={}, task="dedupe", idx=0, choice="", db=null, me="", ROWS=[],
+    mine={}, done={}, showDone=false;
+/* Skipped items record NO answer: they stay in the shared worklist for whoever
+ * comes next, and only drop out of this reviewer's deck for this session. Kept
+ * per browser, never in the answer store, so a skip never looks like a verdict. */
+let skipped={};
+try{skipped=JSON.parse(localStorage.getItem("tower_skipped")||"{}")}catch(e){skipped={}}
+const saveSkips=()=>{try{localStorage.setItem("tower_skipped",JSON.stringify(skipped))}catch(e){}};
+
+const el=id=>document.getElementById(id);
+const esc=s=>{const d=document.createElement("div");d.textContent=s==null?"":String(s);return d.innerHTML};
+const who=()=>el("who").value.trim();
+const slug=s=>(s||"").toLowerCase().replace(/\s+/g," ").trim();
+const msg=(t,c)=>{const m=el("msg");m.textContent=t||"";m.className=c||""};
+const keyOf=it=>it.task+"::"+it.item;
+/* Name corrections typed on the current card, keyed by mention id. A merge answer
+ * only says whether two mentions are one person; it never repairs an inferred
+ * full_name. DUP-0311 is the case: answering "different" is correct AND leaves the
+ * father recorded as "בערטאַ גוטמאַן", his daughter's name. So the fix is captured
+ * with the verdict, and saved in the same row -- never left for a later pass. */
+let FIXES={};
+/* A db doc id may hold only letters, digits and _ - . ~ : @ + -- and many of our
+ * item ids carry Yiddish letters (M-Volume5IIIorg-NOXID-###-004). So the doc id is
+ * NOT the logical key: it is the key's ASCII skeleton plus a short hash of the full
+ * key + reviewer, which keeps it unique, stable across sessions, and path-legal.
+ * row.key itself stays unchanged -- it is what ROWS, the export and apply_answers.py
+ * match on, and must remain human-readable. */
+function h32(s){let h=5381;for(let i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}return h.toString(36)}
+function docId(key,name){
+  const who=slug(name).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"anon";
+  const skel=(key+"__"+who).replace(/[^A-Za-z0-9_.~:+-]+/g,"-").replace(/-{2,}/g,"-").slice(0,80);
+  return skel+"-"+h32(key+"\u0000"+who);
+}
+
+/* ---------- deck ---------- */
+function all(){return DATA[task]||[]}
+function deck(){
+  const a=all().filter(it=>it.route!=="auto");
+  if(showDone)return a;
+  const open=a.filter(it=>!done[keyOf(it)]);
+  const unskipped=open.filter(it=>!skipped[keyOf(it)]);
+  /* when only skipped items are left, show them again rather than an empty deck */
+  return unskipped.length?unskipped:open;
+}
+function nSkipped(){
+  return all().filter(it=>it.route!=="auto"&&!done[keyOf(it)]&&skipped[keyOf(it)]).length;
+}
+function cur(){const d=deck();return d.length?d[Math.min(idx,d.length-1)]:null}
+/* Moving on after an item leaves the deck.
+ * idx is a POSITION, but answering removes the current item and everything after
+ * it shifts down, so the next item slides into the place just vacated -- keeping
+ * idx is what moves forward. The old code instead clamped idx to the new length,
+ * which walks the reviewer BACKWARDS near the end of the deck: answer the last
+ * item and idx drops by one, re-serving an item already passed, every time.
+ * Past the end we wrap to the front, where the remaining unanswered items are;
+ * retreating would show the reviewer work they have just been through. */
+function advancePast(prevIdx){
+  const d=deck();
+  idx=d.length?(prevIdx<d.length?prevIdx:0):0;
+}
+
+function partition(){
+  mine={};done={};
+  const m=slug(who());
+  ROWS.forEach(v=>{
+    if(!v||!v.key)return;
+    done[v.key]=(done[v.key]||0)+1;
+    const isMine=(v.reviewer_uid&&me)?v.reviewer_uid===me:(m&&slug(v.reviewer)===m);
+    if(isMine)mine[v.key]=v;
+  });
+}
+
+/* ---------- header ---------- */
+function renderTabs(){
+  el("tabs").innerHTML=TASKS.map(t=>{
+    const items=(DATA[t.key]||[]).filter(x=>x.route!=="auto");
+    const left=items.filter(x=>!done[x.task+"::"+x.item]).length;
+    return `<button class="tab" role="tab" data-k="${t.key}" aria-selected="${t.key===task}">`
+      +esc(t.label)+`<span class="n">${left}</span></button>`;
+  }).join("");
+  [...el("tabs").querySelectorAll(".tab")].forEach(b=>b.onclick=()=>{
+    task=b.dataset.k;idx=0;choice="";renderTabs();render();
+  });
+  const items=all().filter(x=>x.route!=="auto");
+  const d=items.filter(x=>done[x.task+"::"+x.item]).length;
+  el("prog").style.width=items.length?(100*d/items.length)+"%":"0";
+}
+
+/* ---------- evidence renderers ---------- */
+function groupIndexFor(it){
+  /* colour each mention by the grouping the judges agreed on, so a split is
+     visible before reading a word. Only used when both judges agree. */
+  const j=it.judges||{}, g=(j.pro||j.flash||{}).groups||[];
+  if(g.length<2)return {};
+  const map={};g.forEach((grp,i)=>(grp.ids||[]).forEach(id=>map[id]=i%4));
+  return map;
+}
+/* ---------- the mention's own words ----------
+ * The heading used to show full_name for every mention. But full_name is often
+ * INFERRED by the extractor, not read off the page: in 119 of our 1,487 mentions
+ * it differs from the surface string. DUP-0311 is the clean example -- the text
+ * says only "גוטמאַן" (the father) and the extractor filled in "בערטאַ גוטמאַן",
+ * so both mentions rendered under one heading and the reviewer could not tell
+ * which person each row was about. So: the surface name is the heading, and an
+ * inferred full name is shown beside it, labelled as inferred. */
+function baseLetters(s){
+  return (s||"").normalize("NFD").replace(/[̀-֑ͯ-ׇ]/g,"");
+}
+const FINALS={"ן":"נ","ם":"מ","ך":"כ","ף":"פ","ץ":"צ"};
+function normTok(w){
+  return baseLetters(w).replace(/[ןםךףץ]/g,c=>FINALS[c]||c)
+    .replace(/[^\p{L}\p{N}]/gu,"").toLowerCase();
+}
+/* Highlight the mention's name inside its sentence, token by token. Whole-string
+ * matching fails on 92 of these -- the name is reconstructed from a coordinated
+ * list ("מאַלווינאַ, אסתר, צילאַ" -> "צילאַ ראַפּעל") or from an initial
+ * ("ה. קאָן" -> "הענעך קאָן"). Token matching recovers all but 50, and where
+ * nothing matches we say so rather than show a sentence with no mark in it. */
+function markSentence(sentence,name){
+  const toks=new Set((name||"").split(/[\s,.;:()"'—–״׳]+/)
+    .map(normTok).filter(w=>w.length>1));
+  if(!toks.size)return {html:esc(sentence),hit:0,of:0};
+  const parts=sentence.split(/(\s+)/);
+  let hit=0;
+  const html=parts.map(p=>{
+    if(/^\s+$/.test(p))return esc(p);
+    const core=normTok(p);
+    if(core&&toks.has(core)){hit++;return '<mark>'+esc(p)+'</mark>'}
+    return esc(p);
+  }).join("");
+  return {html:html,hit:hit,of:toks.size};
+}
+function mentionHTML(m,gi){
+  const bits=[];
+  if(m.entry)bits.push(`in <b>${esc(m.entry)}</b>`);
+  if(m.gender)bits.push(esc(m.gender));
+  if(m.date)bits.push(esc(m.date));
+  if(m.place)bits.push(esc(m.place));
+  if(m.desc)bits.push(esc(m.desc));
+  const surface=m.name||m.full_name||"";
+  const inferred=m.full_name&&m.name&&m.full_name!==m.name;
+  let sent="";
+  if(m.sentence){
+    const r=markSentence(m.sentence,surface);
+    sent=`<div class="sent">${r.html}</div>`+
+      (r.hit===0?`<div class="nomark">the extractor's name for this mention does not appear in this sentence — read the full entry before deciding</div>`:"");
+  }
+  const eid=m.mention_id?` data-mid="${esc(m.mention_id)}"`:"";
+  return `<div class="mention${gi==null?"":" g"+gi}">
+    <div class="mhead">
+      <div class="mname">${esc(surface)}</div>
+      ${m.id?`<span class="pid" title="the id the machine judges argue about">${esc(m.id)}</span>`:""}
+    </div>
+    ${inferred?`<div class="inferred">recorded as <b>${esc(m.full_name)}</b> <span class="tag">inferred, not in the text</span></div>
+      <div class="fixname">
+        <label>correct the recorded name
+          <input class="fixin" data-nid="${esc(m.id)}" value="${esc(FIXES[m.id]!=null?FIXES[m.id]:m.full_name)}"
+                 placeholder="${esc(m.full_name)}" dir="rtl" autocomplete="off">
+        </label>
+        <span class="hint">if this mention is a different person, the inferred name is wrong — fix it here and it is saved with your verdict</span>
+      </div>`:""}
+    <div class="meta">${bits.join(" · ")}</div>
+    ${sent}
+    ${m.mention_id?`<button class="entrybtn" data-mid="${esc(m.mention_id)}">read the full entry</button><div class="entrybox" id="eb-${esc(m.mention_id)}" hidden></div>`:""}
+  </div>`;
+}
+function judgesHTML(it){
+  const j=it.judges||{};
+  if(!j.flash&&!j.pro)return "";
+  const row=(tag,v)=>{
+    if(!v)return `<div class="jrow"><span class="tagn">${tag}</span>
+      <span class="txt">not judged yet</span></div>`;
+    const n=(v.groups||[]).length;
+    return `<div class="jrow"><span class="tagn">${tag}</span>
+      <span class="pill ${n>1?"no":"ok"}">${n>1?n+" people":"one person"}</span>
+      <span class="txt">${esc(v.reason||"")}</span></div>`;
+  };
+  return `<div class="judges"><div class="lab">machine judges</div>
+    ${row("Pro",j.pro)}${row("Flash",j.flash)}</div>`;
+}
+
+function renderDedupe(it){
+  const gi=groupIndexFor(it);
+  return `<div class="cbody">
+    ${judgesHTML(it)}
+    <div class="lab">${it.mentions.length} mentions grouped by “${esc(it.reason)}”</div>
+    ${it.mentions.map(m=>mentionHTML(m,gi[m.id])).join("")}
+  </div>`;
+}
+function renderConflict(it){
+  const bits=[];
+  if(it.entry)bits.push(`in <b>${esc(it.entry)}</b>`);
+  if(it.relation)bits.push(esc(it.relation));
+  if(it.date)bits.push(esc(it.date));
+  if(it.place)bits.push(esc(it.place));
+  if(it.desc)bits.push(esc(it.desc));
+  const side=(cls,title,hub,heading,dates,extra)=>`<div class="side ${cls}">
+    <h3>${title}</h3>
+    ${heading?`<div class="mname">${esc(heading)}</div>`:`<div class="meta">no hub — a person with no record</div>`}
+    <div class="meta">${hub?esc(hub):""}${dates?" · "+esc(dates):""}</div>
+    ${extra||""}</div>`;
+  return `<div class="cbody">
+    <div class="mention">
+      <div class="mname">${esc(it.name)}</div>
+      <div class="meta">${bits.join(" · ")}</div>
+      ${it.sentence?`<div class="sent">${esc(it.sentence)}</div>`:""}
+    </div>
+    <div class="two">
+      ${side("a","Our LLM checker said",it.existing_hub,it.existing_heading,it.existing_dates,"")}
+      ${side("b","TOWER says",it.tower_hub,it.tower_heading,it.tower_dates,
+        `<div class="meta" style="margin-top:6px">
+           <span class="pill">${esc(it.link_type)}</span>
+           <span class="pill">conf ${esc(it.confidence)}</span></div>
+         ${it.judge_reason?`<div class="meta" style="margin-top:6px">${esc(it.judge_reason)}</div>`:""}`)}
+    </div>
+  </div>`;
+}
+function renderCross(it){
+  const side=(cls,s)=>`<div class="side ${cls}">
+    <h3>${esc(s.cluster)} · ${s.n} mentions</h3>
+    <div class="mname">${esc(s.names.join(" / "))}</div>
+    ${s.rows.map(r=>`<div style="margin-top:7px">
+      <div class="meta">in <b>${esc(r.entry)}</b></div>
+      <div class="sent">${esc(r.sentence)}</div></div>`).join("")}
+  </div>`;
+  return `<div class="cbody">
+    <div class="lab">do these two clusters name the same person?</div>
+    <div class="two">${side("a",it.a)}${side("b",it.b)}</div>
+  </div>`;
+}
+
+let SHOWN=null;
+function render(){
+  const it=cur(), m=el("main");
+  /* a correction belongs to the card it was typed on: moving to another item
+   * drops anything unsaved rather than carrying it onto the next person */
+  const k=it?keyOf(it):null;
+  if(k!==SHOWN){FIXES={};SHOWN=k}
+  if(!it){
+    const n=all().filter(x=>x.route!=="auto").length;
+    m.innerHTML=`<div class="empty"><b>Nothing left here.</b><br>
+      All ${n} items in this queue have an answer.
+      Tick “answered” below to revisit them.</div>`;
+    setButtons(false);renderTabs();return;
+  }
+  const prior=mine[keyOf(it)], count=done[keyOf(it)]||0;
+  const pills=[];
+  if(it.flags)pills.push(`<span class="pill flag">${esc(it.flags)}</span>`);
+  pills.push(`<span class="pill">${esc(it.why)}</span>`);
+  if(count)pills.push(`<span class="pill ${prior?"ok":""}">${prior?"your answer: "+esc(prior.verdict):count+" answered"}</span>`);
+  const body = it.task==="dedupe"?renderDedupe(it)
+             : it.task==="conflict"?renderConflict(it)
+             : renderCross(it);
+  m.innerHTML=`<div class="card">
+    <div class="chead"><span class="cid">${esc(it.item)}</span>${pills.join("")}</div>
+    ${body}</div>`;
+  m.scrollTop=0;
+  choice = prior?prior.verdict:"";
+  el("note").value = prior?(prior.note||""):"";
+  setButtons(true);
+  syncChoice();
+  const d=deck(), sk=nSkipped();
+  msg(`${Math.min(idx+1,d.length)} of ${d.length} in this queue`
+      +(sk?` · ${sk} skipped`:""));
+  renderTabs();
+}
+function setButtons(on){
+  ["b-same","b-diff","b-unsure","save","note","skip"].forEach(i=>el(i).disabled=!on);
+  el("b-same").textContent = task==="crosscluster"?"Merge them":"Same person";
+  el("b-diff").textContent = task==="crosscluster"?"Keep apart":"Different";
+  if(task==="conflict"){el("b-same").textContent="TOWER is right";
+    el("b-diff").textContent="Checker is right"}
+}
+function syncChoice(){
+  ["b-same","b-diff","b-unsure"].forEach(i=>
+    el(i).setAttribute("aria-pressed", el(i).dataset.v===choice));
+}
+
+/* ---------- saving ---------- */
+async function save(){
+  const it=cur();if(!it||!choice)return;
+  const name=who();
+  if(!name){msg("Enter your name first, so your answers stay yours.","err");el("who").focus();return}
+  if(!db){msg("No connection to the answer store — nothing was saved.","err");return}
+  /* only corrections that actually change the recorded name travel with the row */
+  const fixes={};
+  for(const m of (it.mentions||[])){
+    const v=FIXES[m.id];
+    if(v!=null&&v.trim()&&v.trim()!==(m.full_name||""))fixes[m.id]=v.trim();
+  }
+  const row={key:keyOf(it),task:it.task,item:it.item,verdict:choice,
+    name_fixes:fixes,
+    note:el("note").value||"",reviewer:name,reviewer_uid:me,
+    reviewed_at:new Date().toISOString().replace(/\.\d+Z$/,"")};
+  el("save").disabled=true;msg("Saving…");
+  try{
+    /* the await comes FIRST: nothing is marked answered until the store acks it */
+    await db.collection("answers").doc(docId(row.key,name)).set(row);
+    ROWS=ROWS.filter(v=>!(v.key===row.key&&slug(v.reviewer)===slug(name))).concat(row);
+    if(skipped[row.key]){delete skipped[row.key];saveSkips()}
+    partition();
+    msg("Saved "+it.item+".","ok");
+    choice="";el("note").value="";FIXES={};
+    if(!showDone)advancePast(idx);else idx++;
+    render();
+  }catch(e){
+    msg("Save failed — "+(e&&e.message?e.message:"unknown error")+". Nothing was recorded.","err");
+    el("save").disabled=false;
+  }
+}
+
+/* ---------- live store ---------- */
+let unsub=null;
+function subscribe(first){
+  if(!db)return;
+  try{if(unsub)unsub()}catch(e){}
+  let settled=false;
+  try{
+    unsub=db.collection("answers").limit(5000).onSnapshot(snap=>{
+      /* One answer per (item, reviewer), latest wins. The doc id changed once (it used
+       * to embed the item id verbatim, which is illegal for Yiddish ids), so an item
+       * answered before and after that change can sit in the store under two ids.
+       * Collapsing here keeps the GUI and the export agreeing on a single verdict. */
+      const seen=new Map();
+      for(const d of snap.docs){
+        const v=d.data(); if(!v||!v.key)continue;
+        const k=v.key+"\u0000"+slug(v.reviewer);
+        const p=seen.get(k);
+        if(!p||(v.reviewed_at||"")>(p.reviewed_at||""))seen.set(k,v);
+      }
+      ROWS=[...seen.values()];
+      if(!who()&&me){
+        const p=ROWS.filter(v=>v.reviewer_uid===me&&v.reviewer)
+          .sort((a,b)=>(b.reviewed_at||"").localeCompare(a.reviewed_at||""))[0];
+        if(p){el("who").value=p.reviewer;try{localStorage.setItem("tower_reviewer",p.reviewer)}catch(e){}}
+      }
+      /* hold the reviewer's place across a colleague's write: keep showing the
+       * same item if it is still in the deck, rather than letting the list shift
+       * under them */
+      const held=cur(), heldKey=held?keyOf(held):null;
+      partition();
+      if(!settled&&!snap.metadata.fromCache){settled=true;if(first)idx=0;render()}
+      else{
+        if(heldKey){
+          const d=deck(), at=d.findIndex(x=>keyOf(x)===heldKey);
+          if(at>=0&&at!==idx){idx=at;render()}
+        }
+        renderTabs();
+      }
+    },err=>{ /* terminal: resubscribe, but saving stays available */
+      setTimeout(()=>subscribe(false),4000);
+    });
+  }catch(e){}
+}
+
+/* ---------- boot ---------- */
+el("prev").onclick=()=>{if(idx>0){idx--;render()}};
+el("next").onclick=()=>{const d=deck();if(idx<d.length-1){idx++;render()}};
+el("skip").onclick=()=>{
+  const it=cur();if(!it)return;
+  skipped[keyOf(it)]=1;saveSkips();
+  choice="";el("note").value="";
+  advancePast(idx);
+  render();msg("Skipped — no answer recorded, it stays in the queue.");
+};
+["b-same","b-diff","b-unsure"].forEach(i=>el(i).onclick=()=>{
+  choice=el(i).dataset.v;syncChoice();msg("")});
+el("save").onclick=save;
+el("who").oninput=()=>{try{localStorage.setItem("tower_reviewer",who())}catch(e){}
+  partition();renderTabs()};
+/* ---------- reading the source entry ----------
+ * A sentence is not enough to settle who a mention is: DUP-0311 only resolves
+ * once you read that the entry says the wife was the daughter of Gutman the
+ * teacher. The entries are too big to ship inside the page (15MB in all), so
+ * entry_index.json maps mention -> file and each entry is fetched when asked
+ * for, then cached. The mention's own sentence is marked inside the entry so
+ * the reviewer lands on the right paragraph. */
+let ENTRY_IDX=null, ENTRY_CACHE={};
+fetch("entry_index.json").then(r=>r.json()).then(j=>{ENTRY_IDX=j}).catch(()=>{ENTRY_IDX=null});
+
+function sentenceInEntry(text,sentence){
+  if(!sentence)return esc(text);
+  const probe=sentence.trim().slice(0,60);
+  const at=text.indexOf(probe);
+  if(at<0)return esc(text);
+  const end=at+sentence.trim().length;
+  return esc(text.slice(0,at))+'<mark>'+esc(text.slice(at,end))+'</mark>'+esc(text.slice(end));
+}
+async function toggleEntry(mid,btn){
+  const box=el("eb-"+mid);
+  if(!box)return;
+  if(!box.hidden){box.hidden=true;btn.textContent="read the full entry";return}
+  btn.textContent="hide the entry";box.hidden=false;
+  if(box.dataset.loaded){return}
+  box.innerHTML='<div class="ehead">loading the entry…</div>';
+  if(!ENTRY_IDX){box.innerHTML='<div class="nomark">the entry index did not load, so the full text is unavailable here.</div>';return}
+  const key=ENTRY_IDX.by_mention&&ENTRY_IDX.by_mention[mid];
+  if(!key){box.innerHTML='<div class="nomark">no source entry is on file for this mention.</div>';return}
+  try{
+    let rec=ENTRY_CACHE[key];
+    if(!rec){
+      /* entries are bundled into a dozen shards, so one fetch brings in a whole
+       * group and the next few entries a reviewer opens cost nothing */
+      const sh=(ENTRY_IDX.shard||{})[key];
+      if(sh==null){box.innerHTML='<div class="nomark">no source entry is on file for this mention.</div>';return}
+      let bundle=ENTRY_CACHE["#"+sh];
+      if(!bundle){bundle=await (await fetch("entries/shard_"+String(sh).padStart(2,"0")+".json")).json();ENTRY_CACHE["#"+sh]=bundle}
+      rec=bundle[key];
+      if(!rec){box.innerHTML='<div class="nomark">no source entry is on file for this mention.</div>';return}
+      ENTRY_CACHE[key]=rec;
+    }
+    const it=cur()||{};
+    const m=(it.mentions||[]).find(x=>x.mention_id===mid)||{};
+    box.innerHTML='<div class="ehead">'+esc(rec.heading||"")+(rec.vol?" · volume "+esc(rec.vol):"")+'</div>'+
+      '<div class="etext">'+sentenceInEntry(rec.text||"",m.sentence||"")+'</div>';
+    box.dataset.loaded="1";
+  }catch(e){
+    box.innerHTML='<div class="nomark">the entry could not be loaded.</div>';
+  }
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest(".entrybtn");
+  if(b)toggleEntry(b.dataset.mid,b);
+});
+document.addEventListener("input",e=>{
+  const f=e.target.closest&&e.target.closest(".fixin");
+  if(f)FIXES[f.dataset.nid]=f.value;
+});
+
+
+document.addEventListener("keydown",e=>{
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+  if(e.key==="ArrowLeft")el("prev").click();
+  else if(e.key==="ArrowRight")el("next").click();
+  else if(e.key==="1")el("b-same").click();
+  else if(e.key==="2")el("b-diff").click();
+  else if(e.key==="3")el("b-unsure").click();
+  else if(e.key==="s"||e.key==="S")el("skip").click();
+  else if(e.key==="Enter"&&choice)save();
+});
+
+(async()=>{
+  try{el("who").value=localStorage.getItem("tower_reviewer")||""}catch(e){}
+  try{
+    const r=await fetch("review_items.json");
+    DATA=await r.json();
+  }catch(e){
+    el("main").innerHTML=`<div class="empty"><b>Could not load the items.</b><br>
+      review_items.json did not load, so there is nothing to review.</div>`;
+    return;
+  }
+  partition();renderTabs();render();
+  const t=setTimeout(()=>{if(!db)msg("Working offline — answers cannot be saved.","err")},10000);
+  try{
+    const u=await window.claude?.use?.("user");
+    if(u)me=(await u.id())||"";
+    db=await window.claude?.use?.("db")||null;
+  }catch(e){}
+  clearTimeout(t);
+  if(db)subscribe(true); else msg("No answer store — answers cannot be saved.","err");
+})();
+</script>
