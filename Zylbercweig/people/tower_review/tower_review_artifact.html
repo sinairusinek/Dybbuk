@@ -152,6 +152,9 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 .btn.same[aria-pressed="true"]{background:var(--same);border-color:var(--same);color:#fff}
 .btn.diff[aria-pressed="true"]{background:var(--diff);border-color:var(--diff);color:#fff}
 .btn.uns[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#fff}
+.btn.epo{border-style:dashed}
+.btn.epo[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);
+  color:#fff;border-style:solid}
 .btn.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;
   margin-left:auto}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -200,6 +203,14 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
   width:min(320px,88vw);background:var(--panel);border-right:1px solid var(--line);
   display:flex;flex-direction:column;box-shadow:8px 0 24px rgba(0,0,0,.10)}
 @media (max-width:620px){#listpanel{width:100%;border-right:none}}
+/* With the list open by default it is part of the layout, not something floating
+ * over the card: on a wide screen the content is inset by the panel's width so
+ * the two sit side by side. Below 620px the panel is a full-width overlay you
+ * open deliberately and close again, so nothing is inset there. */
+@media (min-width:621px){
+  body.listopen main, body.listopen footer, body.listopen header>.hwrap{
+    padding-left:calc(min(320px,88vw) + 16px)}
+}
 .lpwrap{display:flex;flex-direction:column;min-height:0;height:100%}
 .lphead{display:flex;gap:6px;align-items:center;padding:10px 12px 8px;
   border-bottom:1px solid var(--line);flex:none}
@@ -225,6 +236,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 .lrow .lvd.person{background:var(--diff-soft);color:var(--diff)}
 .lrow .lvd.notp{background:var(--same-soft);color:var(--same)}
 .lrow .lvd.uns{background:var(--warn-soft);color:var(--warn)}
+.lrow .lvd.epo{background:var(--accent-soft);color:var(--accent)}
 .listbtn{font:inherit;font-size:11px;padding:4px 10px;border-radius:999px;cursor:pointer;
   background:transparent;color:var(--muted);border:1px solid var(--line)}
 .listbtn:hover{color:var(--fg);border-color:var(--accent)}
@@ -247,7 +259,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 
 <header>
   <div class="hwrap">
-    <h1>TOWER Review <span class="build" title="which build of the page you are running">b19</span></h1>
+    <h1>TOWER Review <span class="build" title="which build of the page you are running">b20</span></h1>
     <span class="build" id="diag" title="live state: db connection, rows loaded, items marked done">…</span>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="who">
@@ -284,6 +296,8 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
     <button class="btn same" id="b-same" data-v="same">Same person</button>
     <button class="btn diff" id="b-diff" data-v="different">Different</button>
     <button class="btn uns" id="b-unsure" data-v="unsure">Unsure</button>
+    <button class="btn epo" id="b-eponym" data-v="eponym" hidden
+            title="Not one person: an org named after people — route to the eponym layer">Eponymous org</button>
     <input id="note" placeholder="note (what decided it)" autocomplete="off">
     <button class="btn nav" id="skip" title="Skip for now (s) — records no answer">Skip</button>
     <button class="btn nav" id="unskip" title="Clear every skip mark in this browser" hidden>Unskip all</button>
@@ -326,6 +340,9 @@ const TASKS=[
 /* Each task asks its own question, so the answer buttons are relabelled per tab
  * rather than forcing every queue into "same / different". Memory's rule: two
  * questions merged under one verdict manufactures disagreements. */
+/* queues that ask "is this string a person?" -- only these can answer
+ * "neither: it is an org named after people" */
+const EPONYM_TASKS=new Set(["notperson","conflict","dedupe"]);
 const VERDICTS={
   dedupe:      {same:"Same person",   diff:"Different",        uns:"Unsure"},
   conflict:    {same:"TOWER is right",diff:"Checker is right", uns:"Unsure"},
@@ -341,8 +358,23 @@ let DATA={}, task="dedupe", idx=0, choice="", db=null, me="", ROWS=[],
  * per browser, never in the answer store, so a skip never looks like a verdict. */
 /* list panel state: declared HERE, not beside the panel code, because
  * renderTabs() -> renderList() runs at boot and a `let` read before its
- * declaration throws a ReferenceError that would kill the page. */
-let LISTON=false, LISTQ="";
+ * declaration throws a ReferenceError that would kill the page.
+ *
+ * The list is OPEN by default: scanning is the normal way into these queues --
+ * on not-a-person the collective nouns are obvious at a glance and the real
+ * people hide among them, so the reviewer wants the whole list in front of them
+ * before they start, not after they remember a button exists. Closing it is
+ * remembered per browser, so anyone who prefers the bare deck gets it back on
+ * every later visit. Narrow screens stay closed: there the panel is a full-width
+ * overlay and would bury the card it is meant to help you choose. */
+let LISTQ="";
+let LISTON=(()=>{
+  try{
+    const v=localStorage.getItem("tower_list");
+    if(v!=null)return v==="1";
+  }catch(e){}
+  return !(window.matchMedia&&window.matchMedia("(max-width:620px)").matches);
+})();
 let skipped={};
 try{skipped=JSON.parse(localStorage.getItem("tower_skipped")||"{}")}catch(e){skipped={}}
 const saveSkips=()=>{try{localStorage.setItem("tower_skipped",JSON.stringify(skipped))}catch(e){}};
@@ -795,7 +827,7 @@ function render(){
     ? `<div class="stale"><b>You have already answered this one.</b>
         ${prior?`Your verdict was “${esc(prior.verdict)}”${prior.reviewed_at?" on "+esc(prior.reviewed_at.slice(0,10)):""}. `:""}
         It should not have been offered again — the queue is not filtering.
-        Reload the page; if it comes back, tell Sinai the build is <b>b19</b>.</div>`
+        Reload the page; if it comes back, tell Sinai the build is <b>b20</b>.</div>`
     : "";
   m.innerHTML=warn+`<div class="card">
     <div class="chead"><span class="cid">${esc(it.item)}</span>${pills.join("")}</div>
@@ -803,6 +835,11 @@ function render(){
   m.scrollTop=0;
   choice = prior?prior.verdict:"";
   el("note").value = prior?(prior.note||""):"";
+  /* reset the prompt, or an eponym card's "name the people" placeholder follows
+   * the reviewer onto the next, unrelated item */
+  el("note").placeholder = choice==="eponym"
+    ?"name the people in it, e.g. אַדלער, יוליוס + סיעראָצקי, הערמאַן"
+    :"note (what decided it)";
   setButtons(true);
   syncChoice();
   const d=deck(), sk=nSkipped();
@@ -812,7 +849,14 @@ function render(){
   renderTabs();
 }
 function setButtons(on){
-  ["b-same","b-diff","b-unsure","save","note","skip"].forEach(i=>el(i).disabled=!on);
+  ["b-same","b-diff","b-unsure","b-eponym","save","note","skip"]
+    .forEach(i=>el(i).disabled=!on);
+  /* An eponymous org is a real third answer on the queues that ask whether a
+   * string is a person, and meaningless on the merge queues. אַדלער-סיעראָצקי
+   * is the case: two directors of the Lodz Scala-Teater, so neither "not a
+   * person" nor "IS a person" is true -- answering either mints a person who
+   * never existed or discards two who did. */
+  el("b-eponym").hidden=!EPONYM_TASKS.has(task);
   el("unskip").disabled=false;
   const v=VERDICTS[task]||VERDICTS.dedupe;
   el("b-same").textContent=v.same;
@@ -820,7 +864,7 @@ function setButtons(on){
   el("b-unsure").textContent=v.uns;
 }
 function syncChoice(){
-  ["b-same","b-diff","b-unsure"].forEach(i=>
+  ["b-same","b-diff","b-unsure","b-eponym"].forEach(i=>
     el(i).setAttribute("aria-pressed", el(i).dataset.v===choice));
 }
 
@@ -839,7 +883,8 @@ async function save(){
   /* record the LABEL the reviewer actually pressed, not just same/different:
    * "same" means a different thing in each queue, and a bare verdict read back
    * months later cannot be mapped to its question with confidence */
-  const vl=(VERDICTS[it.task]||{})[{same:"same",different:"diff",unsure:"uns"}[choice]]||"";
+  const vl=choice==="eponym"?"Eponymous org"
+    :((VERDICTS[it.task]||{})[{same:"same",different:"diff",unsure:"uns"}[choice]]||"");
   const row={key:keyOf(it),task:it.task,item:it.item,verdict:choice,
     verdict_label:vl,
     /* a grouped not-a-person verdict settles every row carrying that string */
@@ -975,8 +1020,19 @@ el("unskip").onclick=()=>{
   skipped={};saveSkips();idx=0;render();
   msg("Cleared "+n+" skip mark"+(n===1?"":"s")+".","ok");
 };
-["b-same","b-diff","b-unsure"].forEach(i=>el(i).onclick=()=>{
-  choice=el(i).dataset.v;syncChoice();msg("")});
+["b-same","b-diff","b-unsure","b-eponym"].forEach(i=>el(i).onclick=()=>{
+  choice=el(i).dataset.v;syncChoice();
+  /* the eponym layer needs WHICH people the name is built from, and the note is
+   * the only field that can carry them, so ask for them here rather than
+   * discovering later that the verdict cannot be acted on */
+  if(choice==="eponym"){
+    el("note").placeholder="name the people in it, e.g. אַדלער, יוליוס + סיעראָצקי, הערמאַן";
+    msg("Name the people this org is called after in the note — "
+       +"that is what the eponym layer links.");
+  }else{
+    el("note").placeholder="note (what decided it)";msg("");
+  }
+});
 el("save").onclick=save;
 el("who").oninput=()=>{try{localStorage.setItem("tower_reviewer",who())}catch(e){}
   partition();renderTabs()};
@@ -1124,7 +1180,7 @@ function renderList(){
   if(!LISTON)return;
   const rows=listRows(), curK=cur()?keyOf(cur()):null;
   const vmap={different:["person","IS a person"],same:["notp","not a person"],
-              unsure:["uns","unsure"]};
+              unsure:["uns","unsure"],eponym:["epo","eponymous org"]};
   el("lpbody").innerHTML=rows.map(it=>{
     const k=keyOf(it), a=mine[k]||null, n=done[k]||0;
     const v=a?vmap[a.verdict]:null;
@@ -1144,11 +1200,17 @@ function renderList(){
   const act=el("lpbody").querySelector('[aria-current="true"]');
   if(act&&act.scrollIntoView)act.scrollIntoView({block:"nearest"});
 }
-function setList(on){
+/* `focus` is false when the panel is restored at boot rather than opened by a
+ * deliberate press: focusing the filter box there would send the reviewer's
+ * first keystroke into the filter instead of the verdict keys (1/2/3, s, l),
+ * and the keydown handler ignores keys typed in an input. */
+function setList(on,focus){
   LISTON=on;
   el("listpanel").hidden=!on;
   el("listtoggle").setAttribute("aria-pressed",on?"true":"false");
-  if(on){renderList();el("lpfind").focus()}
+  /* remembered per browser: whoever closes it keeps the bare deck next time */
+  try{localStorage.setItem("tower_list",on?"1":"0")}catch(e){}
+  if(on){renderList();if(focus!==false)el("lpfind").focus()}
 }
 el("listtoggle").onclick=()=>setList(!LISTON);
 el("lpclose").onclick=()=>setList(false);
@@ -1184,6 +1246,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="1")el("b-same").click();
   else if(e.key==="2")el("b-diff").click();
   else if(e.key==="3")el("b-unsure").click();
+  else if(e.key==="4"&&!el("b-eponym").hidden)el("b-eponym").click();
   else if(e.key==="s"||e.key==="S")el("skip").click();
   else if(e.key==="l"||e.key==="L")setList(!LISTON);
   else if(e.key==="Enter"&&choice)save();
@@ -1200,6 +1263,9 @@ document.addEventListener("keydown",e=>{
     return;
   }
   partition();renderTabs();render();diag({via:"boot"});
+  /* show the list if it is on -- LISTON is only the intent, setList is what puts
+   * the panel on screen. No focus: the reviewer has not asked to type in it. */
+  setList(LISTON,false);
   /* until the store answers, the page cannot know what is already done: say so
    * rather than letting an un-filtered deck look like lost work */
   msg(who()?"Loading your saved answers…":"Loading…");

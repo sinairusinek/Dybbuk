@@ -127,7 +127,13 @@ def write_rows(path, fieldnames, recs):
                            lineterminator='\r\n', extrasaction='ignore')
         w.writeheader(); w.writerows(recs)
 
-npr, npo = [], []
+# An `eponym` verdict is NOT a person/not-person answer: the string names an org
+# built from people's names (אַדלער-סיעראָצקי = Julius Adler + Herman Sierotsky,
+# the two directors of the Lodz Scala-Teater). Answering "not a person" would
+# drop two real people; "IS a person" would mint one who never existed. So these
+# are routed to the eponym layer as candidates instead, carrying the reviewer's
+# note, which is where the person names are recorded.
+npr, npo, epo = [], [], []
 for r in sorted(by_task['notperson'], key=lambda x: x['item']):
     base = {'group': r['item'], 'mention_name': r.get('name', ''),
             'verdict': r['verdict'],
@@ -138,11 +144,35 @@ for r in sorted(by_task['notperson'], key=lambda x: x['item']):
         if not mid:
             continue
         rec = dict(base, mention_id=mid)
-        (npo if r['verdict'] == 'unsure' else npr).append(rec)
+        if r['verdict'] == 'eponym':
+            epo.append(rec)
+        elif r['verdict'] == 'unsure':
+            npo.append(rec)
+        else:
+            npr.append(rec)
 fn_np = ['mention_id', 'group', 'mention_name', 'is_person', 'verdict',
          'note', 'reviewer', 'reviewed_at']
 write_rows(T + "/notperson_decided.tsv", fn_np, npr)
 write_rows(T + "/notperson_open.tsv", fn_np, npo)
+fn_ep = ['mention_id', 'group', 'org_name_yiddish', 'people_named',
+         'reviewer', 'reviewed_at']
+write_rows(T + "/eponym_candidates.tsv", fn_ep,
+           [{'mention_id': x['mention_id'], 'group': x['group'],
+             'org_name_yiddish': x['mention_name'],
+             'people_named': x['note'],
+             'reviewer': x['reviewer'], 'reviewed_at': x['reviewed_at']}
+            for x in epo])
+if epo:
+    print(f"\neponymous orgs: {len(epo)} mention rows over "
+          f"{len(set(x['group'] for x in epo))} names -> eponym_candidates.tsv")
+    for g in sorted({(x['group'], x['mention_name'], x['note']) for x in epo}):
+        print(f"   {g[0]}  {g[1]}  -> {g[2] or '(no people named!)'}")
+    missing = [g for g in {(x['group'], x['mention_name'], x['note']) for x in epo}
+               if not g[2].strip()]
+    if missing:
+        print(f"   !! {len(missing)} carry NO people in the note, so the eponym "
+              f"layer cannot link them -- send them back")
+
 flag = [x for x in npr if x['is_person'] == 'yes']
 print(f"\nnot-a-person: {len(npr)} mention rows decided from "
       f"{len(set(x['group'] for x in npr))} strings "
