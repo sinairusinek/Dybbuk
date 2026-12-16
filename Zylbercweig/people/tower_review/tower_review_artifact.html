@@ -195,6 +195,40 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
   background:transparent;color:var(--muted);border:1px solid var(--line);
   float:inline-end;margin-inline-start:8px}
 .hpclose:hover{color:var(--fg);border-color:var(--accent)}
+/* ---- queue list panel ---- */
+#listpanel{position:fixed;z-index:25;inset:env(safe-area-inset-top,0px) auto 0 0;
+  width:min(320px,88vw);background:var(--panel);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;box-shadow:8px 0 24px rgba(0,0,0,.10)}
+@media (max-width:620px){#listpanel{width:100%;border-right:none}}
+.lpwrap{display:flex;flex-direction:column;min-height:0;height:100%}
+.lphead{display:flex;gap:6px;align-items:center;padding:10px 12px 8px;
+  border-bottom:1px solid var(--line);flex:none}
+.lphead input{font:inherit;font-size:12px;padding:5px 8px;border:1px solid var(--line);
+  border-radius:6px;background:var(--bg);color:var(--fg);flex:1;min-width:0}
+.lpnote{font-size:10.5px;color:var(--muted);padding:6px 12px;line-height:1.45;flex:none}
+.lplist{overflow-y:auto;flex:1;min-height:0;
+  padding:0 8px calc(14px + env(safe-area-inset-bottom,0px))}
+.lrow{display:flex;gap:7px;align-items:baseline;width:100%;text-align:start;
+  font:inherit;font-size:12px;background:transparent;color:var(--fg);cursor:pointer;
+  border:none;border-bottom:1px solid var(--line);padding:7px 5px;border-radius:0}
+.lrow:hover{background:var(--accent-soft)}
+.lrow[aria-current="true"]{background:var(--accent-soft);font-weight:600;
+  box-shadow:inset 3px 0 0 var(--accent)}
+.lrow .lid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;
+  color:var(--muted);flex:none;width:52px}
+.lrow .lnm{font-family:var(--f-heb);font-size:14px;direction:rtl;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .lct{font-size:9.5px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+.lrow.done{opacity:.5}
+.lrow.done .lnm{text-decoration:line-through}
+.lrow .lvd{font-size:9px;flex:none;border-radius:999px;padding:1px 5px;font-weight:600}
+.lrow .lvd.person{background:var(--diff-soft);color:var(--diff)}
+.lrow .lvd.notp{background:var(--same-soft);color:var(--same)}
+.lrow .lvd.uns{background:var(--warn-soft);color:var(--warn)}
+.listbtn{font:inherit;font-size:11px;padding:4px 10px;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--muted);border:1px solid var(--line)}
+.listbtn:hover{color:var(--fg);border-color:var(--accent)}
+.listbtn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .prow{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12px;
   align-items:baseline}
 .prow:last-child{border-bottom:none}
@@ -213,7 +247,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 
 <header>
   <div class="hwrap">
-    <h1>TOWER Review <span class="build" title="which build of the page you are running">b18</span></h1>
+    <h1>TOWER Review <span class="build" title="which build of the page you are running">b19</span></h1>
     <span class="build" id="diag" title="live state: db connection, rows loaded, items marked done">…</span>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="who">
@@ -233,6 +267,17 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
   </div>
 </aside>
 
+<aside id="listpanel" hidden aria-label="queue list">
+  <div class="lpwrap">
+    <div class="lphead">
+      <input id="lpfind" placeholder="filter this list" autocomplete="off">
+      <button class="hpclose" id="lpclose" title="Hide the list (l)">hide ✕</button>
+    </div>
+    <div class="lpnote" id="lpnote"></div>
+    <div id="lpbody" class="lplist"></div>
+  </div>
+</aside>
+
 <footer>
   <div class="fwrap" id="fwrap">
     <button class="btn nav" id="prev" title="Previous (←)">←</button>
@@ -242,6 +287,8 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
     <input id="note" placeholder="note (what decided it)" autocomplete="off">
     <button class="btn nav" id="skip" title="Skip for now (s) — records no answer">Skip</button>
     <button class="btn nav" id="unskip" title="Clear every skip mark in this browser" hidden>Unskip all</button>
+    <button class="listbtn" id="listtoggle" title="Show the whole queue as a list (l)"
+            aria-pressed="false">List</button>
     <button class="btn nav" id="next" title="Next (→)">→</button>
     <button class="btn go" id="save">Save</button>
     <div id="msg"></div>
@@ -292,6 +339,10 @@ let DATA={}, task="dedupe", idx=0, choice="", db=null, me="", ROWS=[],
 /* Skipped items record NO answer: they stay in the shared worklist for whoever
  * comes next, and only drop out of this reviewer's deck for this session. Kept
  * per browser, never in the answer store, so a skip never looks like a verdict. */
+/* list panel state: declared HERE, not beside the panel code, because
+ * renderTabs() -> renderList() runs at boot and a `let` read before its
+ * declaration throws a ReferenceError that would kill the page. */
+let LISTON=false, LISTQ="";
 let skipped={};
 try{skipped=JSON.parse(localStorage.getItem("tower_skipped")||"{}")}catch(e){skipped={}}
 const saveSkips=()=>{try{localStorage.setItem("tower_skipped",JSON.stringify(skipped))}catch(e){}};
@@ -384,6 +435,7 @@ function renderTabs(){
   const items=all().filter(x=>x.route!=="auto");
   const d=items.filter(x=>done[x.task+"::"+x.item]).length;
   el("prog").style.width=items.length?(100*d/items.length)+"%":"0";
+  renderList();
 }
 
 /* ---------- evidence renderers ---------- */
@@ -743,7 +795,7 @@ function render(){
     ? `<div class="stale"><b>You have already answered this one.</b>
         ${prior?`Your verdict was “${esc(prior.verdict)}”${prior.reviewed_at?" on "+esc(prior.reviewed_at.slice(0,10)):""}. `:""}
         It should not have been offered again — the queue is not filtering.
-        Reload the page; if it comes back, tell Sinai the build is <b>b18</b>.</div>`
+        Reload the page; if it comes back, tell Sinai the build is <b>b19</b>.</div>`
     : "";
   m.innerHTML=warn+`<div class="card">
     <div class="chead"><span class="cid">${esc(it.item)}</span>${pills.join("")}</div>
@@ -1053,6 +1105,66 @@ function openHub(id){
 }
 function closeHub(){el("hubpanel").hidden=true}
 el("hpclose").onclick=closeHub;
+
+/* ---------- the queue as a scrollable list ----------
+ * Sinai, on the not-a-person queue: "a running list on a side panel where one
+ * can quickly scroll to the suspected person and click it to open." Paging one
+ * card at a time is right for deciding, wrong for finding -- the collective
+ * nouns are obvious at a glance and the real people hide among them. The list
+ * shows every item in the tab INCLUDING answered ones (struck through, with the
+ * verdict), because the point is to scan and return, not to work a deck. */
+function listRows(){
+  const q=LISTQ.trim().toLowerCase();
+  return all().filter(it=>it.route!=="auto").filter(it=>{
+    if(!q)return true;
+    return ((it.name||it.item||"")+" "+(it.item||"")).toLowerCase().includes(q);
+  });
+}
+function renderList(){
+  if(!LISTON)return;
+  const rows=listRows(), curK=cur()?keyOf(cur()):null;
+  const vmap={different:["person","IS a person"],same:["notp","not a person"],
+              unsure:["uns","unsure"]};
+  el("lpbody").innerHTML=rows.map(it=>{
+    const k=keyOf(it), a=mine[k]||null, n=done[k]||0;
+    const v=a?vmap[a.verdict]:null;
+    const label=it.name||it.item;
+    return `<button class="lrow${n?" done":""}" data-k="${esc(k)}"
+      aria-current="${k===curK}" title="${esc(label)}">
+      <span class="lid">${esc(it.item)}</span>
+      <span class="lnm">${esc(label)}</span>
+      ${it.n_rows>1?`<span class="lct">×${esc(it.n_rows)}</span>`:""}
+      ${v?`<span class="lvd ${v[0]}">${esc(v[1])}</span>`
+         :(n?`<span class="lct">answered</span>`:"")}
+    </button>`;
+  }).join("")||`<div class="lpnote">nothing matches “${esc(LISTQ)}”.</div>`;
+  const nd=rows.filter(it=>done[keyOf(it)]).length;
+  el("lpnote").textContent=`${rows.length} shown · ${nd} answered`
+    +(LISTQ?"":" · answered items stay listed so you can go back to one");
+  const act=el("lpbody").querySelector('[aria-current="true"]');
+  if(act&&act.scrollIntoView)act.scrollIntoView({block:"nearest"});
+}
+function setList(on){
+  LISTON=on;
+  el("listpanel").hidden=!on;
+  el("listtoggle").setAttribute("aria-pressed",on?"true":"false");
+  if(on){renderList();el("lpfind").focus()}
+}
+el("listtoggle").onclick=()=>setList(!LISTON);
+el("lpclose").onclick=()=>setList(false);
+el("lpfind").oninput=()=>{LISTQ=el("lpfind").value;renderList()};
+el("lpfind").onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();setList(false)}};
+el("lpbody").addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest(".lrow");
+  if(!b)return;
+  /* jump to that item. It may be answered and so outside the working deck, so
+   * reveal answered items rather than silently failing to move. */
+  const d0=deck(), at0=d0.findIndex(x=>keyOf(x)===b.dataset.k);
+  if(at0>=0){idx=at0;render();return}
+  showDone=true;
+  const d=deck(), at=d.findIndex(x=>keyOf(x)===b.dataset.k);
+  if(at>=0){idx=at;render();msg("Showing an answered item — your verdict is loaded; save again to change it.")}
+});
 document.addEventListener("input",e=>{
   const f=e.target.closest&&e.target.closest(".fixin");
   if(f)FIXES[f.dataset.nid]=f.value;
@@ -1062,6 +1174,7 @@ document.addEventListener("input",e=>{
 document.addEventListener("keydown",e=>{
   /* Esc closes the hub panel, from anywhere including a text field */
   if(e.key==="Escape"&&!el("hubpanel").hidden){closeHub();return}
+  if(e.key==="Escape"&&LISTON){setList(false);return}
   if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
   /* while the panel is open the verdict keys would act on a card the reviewer
    * cannot see, so only navigation and closing apply */
@@ -1072,6 +1185,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="2")el("b-diff").click();
   else if(e.key==="3")el("b-unsure").click();
   else if(e.key==="s"||e.key==="S")el("skip").click();
+  else if(e.key==="l"||e.key==="L")setList(!LISTON);
   else if(e.key==="Enter"&&choice)save();
 });
 
