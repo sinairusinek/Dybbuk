@@ -160,6 +160,39 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
   border-radius:6px;background:var(--bg);color:var(--fg);flex:1;min-width:140px}
 #msg{font-size:12px;color:var(--muted);width:100%;min-height:16px}
 #msg.ok{color:var(--same)} #msg.err{color:var(--diff)}
+/* ---- hub facts, inline in each side ---- */
+.hubfacts{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);
+  display:flex;flex-direction:column;gap:3px}
+.hubfacts.pending{color:var(--muted);font-size:11px;border-top:none;padding-top:0}
+.hf{font-size:11.5px;color:var(--muted);line-height:1.45}
+.hf b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.hf.dim{font-size:10.5px}
+.hf.hwarn{color:var(--warn);font-weight:600}
+.hubbtn{font:inherit;font-size:10.5px;padding:2px 8px;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--muted);border:1px solid var(--line);
+  align-self:flex-start;margin-top:3px}
+.hubbtn:hover{color:var(--fg);border-color:var(--accent)}
+
+/* ---- hub panel ---- */
+#hubpanel{position:fixed;z-index:30;inset:env(safe-area-inset-top,0px) 0 0 auto;
+  width:min(400px,92vw);background:var(--panel);border-left:1px solid var(--line);
+  overflow-y:auto;box-shadow:-8px 0 24px rgba(0,0,0,.14)}
+@media (max-width:620px){#hubpanel{width:100%;border-left:none}}
+.hpwrap{padding-block:14px;padding-left:16px;
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.hpclose{font:inherit;font-size:11px;padding:4px 10px;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--muted);border:1px solid var(--line);
+  float:inline-end;margin-inline-start:8px}
+.hpclose:hover{color:var(--fg);border-color:var(--accent)}
+.prow{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12px;
+  align-items:baseline}
+.prow:last-child{border-bottom:none}
+.pk{color:var(--muted);flex:none;width:122px;text-transform:uppercase;font-size:10px;
+  letter-spacing:.06em;line-height:1.5}
+.pv{min-width:0;word-break:break-word;font-variant-numeric:tabular-nums}
+.sfc{font-family:var(--f-heb);font-size:14px;direction:rtl;display:inline-block;
+  border:1px solid var(--line);border-radius:5px;padding:1px 7px;margin:0 0 4px 4px}
 .empty{max-width:560px;margin:40px auto;text-align:center;color:var(--muted);font-size:14px;
   line-height:1.6}
 .empty b{color:var(--fg);font-family:var(--f-head)}
@@ -170,7 +203,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 
 <header>
   <div class="hwrap">
-    <h1>TOWER Review <span class="build" title="which build of the page you are running">b16</span></h1>
+    <h1>TOWER Review <span class="build" title="which build of the page you are running">b17</span></h1>
     <span class="build" id="diag" title="live state: db connection, rows loaded, items marked done">…</span>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="who">
@@ -182,6 +215,13 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 </header>
 
 <main id="main"><div class="empty">Loading the review items…</div></main>
+
+<aside id="hubpanel" hidden aria-label="hub record">
+  <div class="hpwrap">
+    <button class="hpclose" id="hpclose" title="Close (Esc)">close ✕</button>
+    <div id="hpbody"></div>
+  </div>
+</aside>
 
 <footer>
   <div class="fwrap" id="fwrap">
@@ -423,6 +463,61 @@ function renderDedupe(it){
     ${it.mentions.map(m=>mentionHTML(m,gi[m.id])).join("")}
   </div>`;
 }
+/* ---------- hub dossiers ----------
+ * A conflict asks the reviewer to choose between two hubs, and the card used to
+ * show only a heading, an id and a date range. These facts -- how many entries
+ * and db rows the hub rests on, which volumes, what evidence built it -- are what
+ * actually decide it. Loaded from hubs.json; absent until it arrives, so every
+ * use tolerates a miss. */
+let HUBS=null;
+fetch("hubs.json").then(r=>r.json()).then(j=>{HUBS=j;if(task==="conflict")render()})
+  .catch(()=>{HUBS=null});
+
+function hubFactsHTML(id){
+  if(!id)return "";
+  if(!HUBS)return `<div class="hubfacts pending">loading the hub's record…</div>`;
+  const h=HUBS[id];
+  if(!h)return `<div class="hubfacts pending">no record on file for this hub</div>`;
+  const f=[];
+  const n=v=>{const x=parseInt(v,10);return isNaN(x)?0:x};
+  f.push(`<b>${esc(h.n_entries)}</b> entr${n(h.n_entries)===1?"y":"ies"}`);
+  f.push(`<b>${esc(h.n_db_rows)}</b> db row${n(h.n_db_rows)===1?"":"s"}`);
+  f.push(`<b>${esc(h.n_surfaces)}</b> surface${n(h.n_surfaces)===1?"":"s"}`);
+  if(h.volumes.length)f.push("vol. "+esc(h.volumes.join(", ")));
+  const warn=[];
+  if(n(h.n_entries)===0&&n(h.n_db_rows)>0)
+    warn.push("db-only hub — no lexicon entry behind it");
+  if(h.non_person==="1")warn.push("flagged NOT A PERSON");
+  if(h.multi_db==="1")warn.push("spans several db rows");
+  if(n(h.pending)>0)warn.push(h.pending+" pending draft"+(n(h.pending)===1?"":"s"));
+  return `<div class="hubfacts">
+    <div class="hf">${f.join(" · ")}</div>
+    ${h.evidence.length?`<div class="hf dim">built from: ${esc(h.evidence.join(", "))}</div>`:""}
+    ${warn.length?`<div class="hf hwarn">${esc(warn.join(" · "))}</div>`:""}
+    <button class="hubbtn" data-hub="${esc(id)}">all details</button>
+  </div>`;
+}
+function hubPanelHTML(id){
+  const h=HUBS&&HUBS[id];
+  if(!h)return `<div class="meta">no record on file for ${esc(id)}.</div>`;
+  const row=(k,v)=>v?`<div class="prow"><span class="pk">${esc(k)}</span>
+    <span class="pv">${esc(v)}</span></div>`:"";
+  return `<div class="mname">${esc(h.heading)}</div>
+    <div class="meta" style="margin-bottom:8px">${esc(id)}</div>
+    ${row("born",h.birth)}${row("died",h.death)}
+    ${row("entries",h.n_entries)}${row("db rows",h.n_db_rows)}
+    ${row("surfaces",h.n_surfaces)}
+    ${row("volumes",h.volumes.join(", "))}
+    ${row("db ids",h.db_ids.join(", "))}
+    ${row("evidence",h.evidence.join(", "))}
+    ${row("pending drafts",h.pending)}
+    ${h.surfaces.length?`<div class="prow"><span class="pk">co-occurring surfaces</span>
+      <span class="pv"><span class="sfc">${h.surfaces.map(esc).join("</span><span class='sfc'>")}</span>
+      <div class="hf dim" style="margin-top:5px">these are strings seen alongside this hub,
+      not its own name forms — for 40% of hubs none of them shares the heading's surname,
+      so do not read them as alternative spellings</div></span></div>`:""}`;
+}
+
 function renderConflict(it){
   const bits=[];
   if(it.entry)bits.push(`in <b>${esc(it.entry)}</b>`);
@@ -434,6 +529,7 @@ function renderConflict(it){
     <h3>${title}</h3>
     ${heading?`<div class="mname">${esc(heading)}</div>`:`<div class="meta">no hub — a person with no record</div>`}
     <div class="meta">${hub?esc(hub):""}${dates?" · "+esc(dates):""}</div>
+    ${hubFactsHTML(hub)}
     ${extra||""}</div>`;
   return `<div class="cbody">
     <div class="mention">
@@ -496,7 +592,9 @@ function render(){
   /* a correction belongs to the card it was typed on: moving to another item
    * drops anything unsaved rather than carrying it onto the next person */
   const k=it?keyOf(it):null;
-  if(k!==SHOWN){FIXES={};SHOWN=k;if(k)savePlace()}
+  /* a panel left open across a card change would describe the previous
+   * conflict's hub, which is worse than showing nothing */
+  if(k!==SHOWN){FIXES={};SHOWN=k;if(k)savePlace();closeHub()}
   if(!it){
     const n=all().filter(x=>x.route!=="auto").length;
     m.innerHTML=`<div class="empty"><b>Nothing left here.</b><br>
@@ -520,7 +618,7 @@ function render(){
     ? `<div class="stale"><b>You have already answered this one.</b>
         ${prior?`Your verdict was “${esc(prior.verdict)}”${prior.reviewed_at?" on "+esc(prior.reviewed_at.slice(0,10)):""}. `:""}
         It should not have been offered again — the queue is not filtering.
-        Reload the page; if it comes back, tell Sinai the build is <b>b16</b>.</div>`
+        Reload the page; if it comes back, tell Sinai the build is <b>b17</b>.</div>`
     : "";
   m.innerHTML=warn+`<div class="card">
     <div class="chead"><span class="cid">${esc(it.item)}</span>${pills.join("")}</div>
@@ -754,7 +852,16 @@ async function toggleEntry(mid,btn){
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest(".entrybtn");
   if(b)toggleEntry(b.dataset.mid,b);
+  const hb=e.target.closest&&e.target.closest(".hubbtn");
+  if(hb)openHub(hb.dataset.hub);
 });
+function openHub(id){
+  el("hpbody").innerHTML=hubPanelHTML(id);
+  el("hubpanel").hidden=false;
+  el("hpclose").focus();
+}
+function closeHub(){el("hubpanel").hidden=true}
+el("hpclose").onclick=closeHub;
 document.addEventListener("input",e=>{
   const f=e.target.closest&&e.target.closest(".fixin");
   if(f)FIXES[f.dataset.nid]=f.value;
@@ -762,7 +869,12 @@ document.addEventListener("input",e=>{
 
 
 document.addEventListener("keydown",e=>{
+  /* Esc closes the hub panel, from anywhere including a text field */
+  if(e.key==="Escape"&&!el("hubpanel").hidden){closeHub();return}
   if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+  /* while the panel is open the verdict keys would act on a card the reviewer
+   * cannot see, so only navigation and closing apply */
+  if(!el("hubpanel").hidden)return;
   if(e.key==="ArrowLeft")el("prev").click();
   else if(e.key==="ArrowRight")el("next").click();
   else if(e.key==="1")el("b-same").click();
