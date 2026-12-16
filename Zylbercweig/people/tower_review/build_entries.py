@@ -18,9 +18,14 @@ PEOPLE = os.path.dirname(T)
 N_SHARDS = 12
 
 items = json.load(open(T + "/review_items.json", encoding="utf-8"))
+# Dedupe items carry a nested `mentions` list; CONFLICT items do not -- their
+# mention id IS the item id (build_items.py: 'item': r['mention_id']). Collecting
+# only the nested lists left all 332 conflict entries out of the index, so the
+# "read the full entry" button had nothing to resolve and was never drawn.
 want = {m["mention_id"]
         for task in items for it in items[task]
         for m in it.get("mentions", []) if m.get("mention_id")}
+want |= {it["item"] for it in items.get("conflict", []) if it.get("item")}
 
 head = {}
 with open(PEOPLE + "/mentions_all.tsv", encoding="utf-8", newline="") as f:

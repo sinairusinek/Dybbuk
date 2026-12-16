@@ -45,6 +45,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:va
   padding-right:max(16px,env(safe-area-inset-right,0px));
   display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 h1{font-family:var(--f-head);font-size:15px;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.build{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:400;
+  color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 4px;
+  vertical-align:middle}
+.stale{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);
+  border-radius:8px;padding:9px 11px;font-size:12.5px;line-height:1.5;max-width:860px;
+  margin:0 auto 10px}
+.stale b{font-family:var(--f-head)}
 .tabs{display:flex;gap:4px;flex-wrap:wrap}
 .tab{font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer;
   background:transparent;color:var(--muted);border:1px solid var(--line)}
@@ -163,7 +170,8 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 
 <header>
   <div class="hwrap">
-    <h1>TOWER Review</h1>
+    <h1>TOWER Review <span class="build" title="which build of the page you are running">b16</span></h1>
+    <span class="build" id="diag" title="live state: db connection, rows loaded, items marked done">…</span>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="who">
       <label for="who">you</label>
@@ -183,6 +191,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
     <button class="btn uns" id="b-unsure" data-v="unsure">Unsure</button>
     <input id="note" placeholder="note (what decided it)" autocomplete="off">
     <button class="btn nav" id="skip" title="Skip for now (s) — records no answer">Skip</button>
+    <button class="btn nav" id="unskip" title="Clear every skip mark in this browser" hidden>Unskip all</button>
     <button class="btn nav" id="next" title="Next (→)">→</button>
     <button class="btn go" id="save">Save</button>
     <div id="msg"></div>
@@ -229,6 +238,17 @@ const who=()=>el("who").value.trim();
 const slug=s=>(s||"").toLowerCase().replace(/\s+/g," ").trim();
 const msg=(t,c)=>{const m=el("msg");m.textContent=t||"";m.className=c||""};
 const keyOf=it=>it.task+"::"+it.item;
+/* A visible read-out of the page's own state. Three rounds of this bug were spent
+ * guessing from the outside at whether the answers had reached the page at all;
+ * the page knows, so let it say. db = store connected, rows = answer docs held,
+ * done = items matched to an answer, via = which path delivered them. */
+let DIAG={db:"?",rows:0,done:0,via:"-"};
+function diag(p){
+  Object.assign(DIAG,p||{});
+  DIAG.rows=ROWS.length; DIAG.done=Object.keys(done).length;
+  const e=el("diag");
+  if(e)e.textContent=`db:${DIAG.db} rows:${DIAG.rows} done:${DIAG.done} via:${DIAG.via}`;
+}
 /* Name corrections typed on the current card, keyed by mention id. A merge answer
  * only says whether two mentions are one person; it never repairs an inferred
  * full_name. DUP-0311 is the case: answering "different" is correct AND leaves the
@@ -417,9 +437,14 @@ function renderConflict(it){
     ${extra||""}</div>`;
   return `<div class="cbody">
     <div class="mention">
-      <div class="mname">${esc(it.name)}</div>
+      <div class="mhead">
+        <div class="mname">${esc(it.name)}</div>
+        <span class="pid" title="the id the machine judges argue about">${esc(it.item)}</span>
+      </div>
       <div class="meta">${bits.join(" · ")}</div>
       ${it.sentence?`<div class="sent">${esc(it.sentence)}</div>`:""}
+      <button class="entrybtn" data-mid="${esc(it.item)}">read the full entry</button>
+      <div class="entrybox" id="eb-${esc(it.item)}" hidden></div>
     </div>
     <div class="two">
       ${side("a","Our LLM checker said",it.existing_hub,it.existing_heading,it.existing_dates,"")}
@@ -487,7 +512,17 @@ function render(){
   const body = it.task==="dedupe"?renderDedupe(it)
              : it.task==="conflict"?renderConflict(it)
              : renderCross(it);
-  m.innerHTML=`<div class="card">
+  /* Last-ditch guard. The deck should never contain an answered item, but twice
+   * now a bug in the snapshot path has served the unfiltered list and the
+   * reviewer re-answered items they had already decided -- invisibly, because
+   * nothing on the card said so. If an answer exists, say it on the card. */
+  const warn = (count && !showDone)
+    ? `<div class="stale"><b>You have already answered this one.</b>
+        ${prior?`Your verdict was “${esc(prior.verdict)}”${prior.reviewed_at?" on "+esc(prior.reviewed_at.slice(0,10)):""}. `:""}
+        It should not have been offered again — the queue is not filtering.
+        Reload the page; if it comes back, tell Sinai the build is <b>b16</b>.</div>`
+    : "";
+  m.innerHTML=warn+`<div class="card">
     <div class="chead"><span class="cid">${esc(it.item)}</span>${pills.join("")}</div>
     ${body}</div>`;
   m.scrollTop=0;
@@ -496,12 +531,14 @@ function render(){
   setButtons(true);
   syncChoice();
   const d=deck(), sk=nSkipped();
+  el("unskip").hidden = !Object.keys(skipped).length;
   msg(`${Math.min(idx+1,d.length)} of ${d.length} in this queue`
       +(sk?` · ${sk} skipped`:""));
   renderTabs();
 }
 function setButtons(on){
   ["b-same","b-diff","b-unsure","save","note","skip"].forEach(i=>el(i).disabled=!on);
+  el("unskip").disabled=false;
   el("b-same").textContent = task==="crosscluster"?"Merge them":"Same person";
   el("b-diff").textContent = task==="crosscluster"?"Keep apart":"Different";
   if(task==="conflict"){el("b-same").textContent="TOWER is right";
@@ -552,7 +589,12 @@ function subscribe(first){
   try{if(unsub)unsub()}catch(e){}
   let settled=false;
   try{
-    unsub=db.collection("answers").limit(5000).onSnapshot(snap=>{
+    /* limit() is capped at 1000 by the store. The page asked for 5000, which is
+     * rejected as an invalid query: onSnapshot NEVER fired, every .get() threw,
+     * and so the deck was never filtered -- the reviewer saw all 51 items, every
+     * session, and re-answered ones already decided (DUP-0004 reached version 8).
+     * db:yes rows:0 via:boot on screen is exactly this. Keep it at the cap. */
+    unsub=db.collection("answers").limit(1000).onSnapshot(snap=>{
       /* One answer per (item, reviewer), latest wins. The doc id changed once (it used
        * to embed the item id verbatim, which is illegal for Yiddish ids), so an item
        * answered before and after that change can sit in the store under two ids.
@@ -565,6 +607,7 @@ function subscribe(first){
         if(!p||(v.reviewed_at||"")>(p.reviewed_at||""))seen.set(k,v);
       }
       ROWS=[...seen.values()];
+      diag({via:snap.metadata.fromCache?"snap(cache)":"snap(server)"});
       if(!who()&&me){
         const p=ROWS.filter(v=>v.reviewer_uid===me&&v.reviewer)
           .sort((a,b)=>(b.reviewed_at||"").localeCompare(a.reviewed_at||""))[0];
@@ -574,8 +617,20 @@ function subscribe(first){
        * same item if it is still in the deck, rather than letting the list shift
        * under them */
       const held=cur(), heldKey=held?keyOf(held):null;
-      partition();
-      if(!settled&&!snap.metadata.fromCache){
+      partition();diag();
+      /* Render on the FIRST snapshot, cached or not.
+       *
+       * This used to wait for `!snap.metadata.fromCache`, on the assumption that a
+       * cached snapshot is a placeholder and the server's copy always follows. It
+       * does not: when the cached copy already equals the server's -- the ordinary
+       * case on a plain reload -- there is no change to report and NO second
+       * snapshot ever arrives. `settled` then stayed false for the life of the
+       * page, so this branch never ran and the else branch only refreshed the tab
+       * counts. The deck stayed as drawn at boot, before any answers were known:
+       * the reviewer saw the whole list back, re-answered items already decided,
+       * and the same documents were rewritten (version 6, 7...) each sitting.
+       * A cached snapshot carries real answers. Render it. */
+      if(!settled){
         settled=true;
         /* answered items have only now dropped out of the deck, so this is the
          * first moment the saved place can be found: return there, and fall back
@@ -584,13 +639,21 @@ function subscribe(first){
         render();
       }
       else{
+        /* A later snapshot is a colleague's write (or our own echo). Keep the
+         * reviewer on the card they are reading -- re-rendering unprompted would
+         * wipe a half-typed note or name correction -- and only redraw when the
+         * item they were on has gone from the deck. */
+        const d=deck();
         if(heldKey){
-          const d=deck(), at=d.findIndex(x=>keyOf(x)===heldKey);
-          if(at>=0&&at!==idx){idx=at;render()}
+          const at=d.findIndex(x=>keyOf(x)===heldKey);
+          if(at<0)render();            /* their item was answered elsewhere */
+          else if(at!==idx){idx=at;renderTabs()}
+          else renderTabs();
         }
-        renderTabs();
+        else render();                 /* nothing was shown: the deck may have filled */
       }
     },err=>{ /* terminal: resubscribe, but saving stays available */
+      diag({via:"snap ERROR: "+((err&&err.message)||"?")});
       setTimeout(()=>subscribe(false),4000);
     });
   }catch(e){}
@@ -601,10 +664,33 @@ el("prev").onclick=()=>{if(idx>0){idx--;render()}};
 el("next").onclick=()=>{const d=deck();if(idx<d.length-1){idx++;render()}};
 el("skip").onclick=()=>{
   const it=cur();if(!it)return;
+  const d0=deck().length;
   skipped[keyOf(it)]=1;saveSkips();
   choice="";el("note").value="";
+  /* When every remaining item is already skipped, deck() deliberately falls back
+   * to the full open list -- better than an empty screen. But then a skip changes
+   * nothing visible and the button reads as dead: that is what "skip is not
+   * responsive" is. Detect the wrap and move on by position instead, so the card
+   * always changes, and say plainly that the reviewer is going round again. */
+  if(deck().length===d0){
+    const d=deck();
+    idx=d.length?(idx+1)%d.length:0;
+    render();
+    msg("Every item left here has been skipped once — going round again. "
+       +"Press “Unskip all” to clear the marks.");
+    return;
+  }
   advancePast(idx);
   render();msg("Skipped — no answer recorded, it stays in the queue.");
+};
+/* A skip is per-browser and only ever meant to defer an item for this sitting.
+ * After months of sessions the marks accumulate until everything is skipped, so
+ * there has to be a way back. */
+el("unskip").onclick=()=>{
+  const n=Object.keys(skipped).length;
+  if(!n){msg("Nothing is skipped.");return}
+  skipped={};saveSkips();idx=0;render();
+  msg("Cleared "+n+" skip mark"+(n===1?"":"s")+".","ok");
 };
 ["b-same","b-diff","b-unsure"].forEach(i=>el(i).onclick=()=>{
   choice=el(i).dataset.v;syncChoice();msg("")});
@@ -653,7 +739,11 @@ async function toggleEntry(mid,btn){
       ENTRY_CACHE[key]=rec;
     }
     const it=cur()||{};
-    const m=(it.mentions||[]).find(x=>x.mention_id===mid)||{};
+    /* dedupe items hold their mentions in a list; a conflict item IS the mention,
+     * so its sentence sits on the item itself -- without this the entry opened
+     * with nothing marked in it */
+    const m=(it.mentions||[]).find(x=>x.mention_id===mid)
+            || (it.item===mid?it:{});
     box.innerHTML='<div class="ehead">'+esc(rec.heading||"")+(rec.vol?" · volume "+esc(rec.vol):"")+'</div>'+
       '<div class="etext">'+sentenceInEntry(rec.text||"",m.sentence||"")+'</div>';
     box.dataset.loaded="1";
@@ -692,10 +782,10 @@ document.addEventListener("keydown",e=>{
       review_items.json did not load, so there is nothing to review.</div>`;
     return;
   }
-  partition();renderTabs();render();
+  partition();renderTabs();render();diag({via:"boot"});
   /* until the store answers, the page cannot know what is already done: say so
    * rather than letting an un-filtered deck look like lost work */
-  msg("Loading your saved answers…");
+  msg(who()?"Loading your saved answers…":"Loading…");
   const t=setTimeout(()=>{if(!db)msg("Working offline — answers cannot be saved.","err")},10000);
   try{
     const u=await window.claude?.use?.("user");
@@ -703,6 +793,67 @@ document.addEventListener("keydown",e=>{
     db=await window.claude?.use?.("db")||null;
   }catch(e){}
   clearTimeout(t);
+  diag({db:db?"yes":"NO"});
   if(db)subscribe(true); else msg("No answer store — answers cannot be saved.","err");
+  /* Watchdog. subscribe() only ever filtered the deck from inside the snapshot
+   * callback, so if that callback never fired the page showed the UNFILTERED
+   * list and said nothing -- the reviewer then re-answered decided items. Don't
+   * trust the listener to be the only route to the answers: if nothing has
+   * arrived shortly after boot, fetch them once directly. */
+  /* retried, because one shot at 3.5s can land before the store is ready */
+  /* Runs even once the listener has delivered: the listener sees only its first
+   * 1000 documents, and this paged read is the one path that sees them all. */
+  if(db) for(const wait of [2500,20000]) setTimeout(async()=>{
+    if(wait===2500&&ROWS.length>=1)return;   /* listener already answered: wait for the sweep */
+    try{
+      /* paged: the cap is 1000 per query and the collection will pass that as
+       * the review proceeds (861 items x however many reviewers) */
+      let docs=[], cursor=null;
+      for(let page=0;page<12;page++){
+        let q=db.collection("answers").limit(1000);
+        if(cursor)q=q.startAfter(cursor);
+        const s2=await q.get();
+        if(!s2.docs.length)break;
+        docs=docs.concat(s2.docs);
+        if(s2.docs.length<1000)break;
+        cursor=s2.docs[s2.docs.length-1];
+      }
+      const snap={docs:docs};
+      const seen=new Map();
+      for(const d of snap.docs){
+        const v=d.data(); if(!v||!v.key)continue;
+        const k=v.key+"\u0000"+slug(v.reviewer);
+        const p=seen.get(k);
+        if(!p||(v.reviewed_at||"")>(p.reviewed_at||""))seen.set(k,v);
+      }
+      if(!seen.size)return;
+      /* only disturb the screen if this actually adds something: at 20s the
+       * reviewer may be mid-note, and a redraw would discard it */
+      const before=ROWS.length, heldKey=cur()?keyOf(cur()):null;
+      ROWS=[...seen.values()];
+      partition();diag({via:"direct get"});
+      if(ROWS.length===before){renderTabs();return}
+      if(heldKey){
+        const d=deck(), at=d.findIndex(x=>keyOf(x)===heldKey);
+        if(at>=0){idx=at;renderTabs();return}   /* their card survives: leave it alone */
+      }
+      if(!restorePlace())idx=0;
+      render();
+      msg("Loaded your answers.","ok");
+    }catch(e){
+      diag({via:"get FAILED: "+((e&&e.message)||"?")});
+      msg("Could not read your saved answers — the queue may show items you have "
+         +"already decided. Do not re-answer them.","err");
+    }
+  },wait);
+  /* a new reviewer arriving on a shared link has no name yet. Ask once, up front,
+   * rather than at the first Save: an answer attributed to nobody cannot be told
+   * apart from a colleague's later, and a re-serve set then credits everyone to
+   * whoever the store happened to name. */
+  if(!who()){
+    el("who").focus();
+    msg("Type your name in the box at the top right before you start — "
+       +"it is how your answers stay yours.","err");
+  }
 })();
 </script>
