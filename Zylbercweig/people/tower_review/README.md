@@ -15,8 +15,8 @@ the Zylbercweig person-mention layer. Four files arrived: `kg_with_tower.ttl.gz`
 | 2 | `crosscluster.py` | Finds clusters that should merge **with each other** — the defect Tomer's finder cannot see, since it only compares within a cluster it already formed. 28 pairs. |
 | 3 | `judge.py` | Two independent LLM judges (Gemini Flash + Pro), temperature 0, per-mention subgroup partitions. Agreement 463/498 (93%). |
 | 4 | `build_items.py` | Routes to `review_items.json`: agreement + clean rules → auto; disagreement or a rule flag → human. |
-| 5 | `build_entries.py` | Rebuilds the entry-text shards the GUI fetches (derived; see below). |
-| 5b | `build_hubs.py` | Hub dossiers (`hubs.json`) for the 834 hubs the queues reference — entries, db rows, volumes, evidence. A conflict needs these to be decidable. |
+| 5 | `build_hubs.py` | Hub dossiers (`hubs.json`) for the 834 hubs the queues reference — entries, db rows, volumes, evidence, and each hub's own entry person_ids. A conflict needs these to be decidable. |
+| 5b | `build_entries.py` | Rebuilds the entry-text shards the GUI fetches (derived; see below). **Reads `hubs.json`**, so it runs *after* `build_hubs.py`. |
 | 5c | `build_extra_tasks.py` | Adds the `notperson`, `kin` and `sameas` queues to `review_items.json`. |
 | 6 | `apply_answers.py` | Writes reviewer answers into the durable TSVs. `unsure` is **not** an answer and returns to the queue. |
 
@@ -55,6 +55,16 @@ his daughter's name, `בערטאַ גוטמאַן`. A dedupe verdict only answer
 person* — answering "different" is correct and still leaves the wrong name attached.
 So the GUI captures a name correction **with** the verdict; `apply_answers.py` writes
 it through to `full_name` and logs it to `name_corrections.tsv` with its evidence.
+
+**A conflict needs the candidates' OWN entries, not just the host's.** The card
+puts two hubs side by side, but until now the only readable text was the entry the
+*mention* sits in. What the lexicon says about each candidate is usually what settles
+it: for the two Trillings (`HUB-D3092` / `HUB-D3093`), Ilja's entry names his parents
+as the actors Herman Berman and **Mirjam Trilling** — the other hub — which decides
+the card outright. `entry_person_ids` in `person_hub.tsv` joins each hub to its own
+entries on `person_id` (no heading fallback needed); 805 of the 834 hubs have one.
+They ride in the same shards, keyed `P:<person_id>` under `entry_index.by_hub`, and
+the GUI shows a **read this hub's entry** button on the card and in the details panel.
 
 **Joining a mention to its entry text** goes `mentions_all.host_heading_fill` →
 `entry_texts.heading` (resolves 1,481/1,487 = 99.6%). `host_xml_id` looks like the

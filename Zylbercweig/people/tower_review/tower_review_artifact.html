@@ -936,7 +936,11 @@ el("who").oninput=()=>{try{localStorage.setItem("tower_reviewer",who())}catch(e)
  * for, then cached. The mention's own sentence is marked inside the entry so
  * the reviewer lands on the right paragraph. */
 let ENTRY_IDX=null, ENTRY_CACHE={};
-fetch("entry_index.json").then(r=>r.json()).then(j=>{ENTRY_IDX=j}).catch(()=>{ENTRY_IDX=null});
+fetch("entry_index.json").then(r=>r.json()).then(j=>{ENTRY_IDX=j;
+  /* hubFactsHTML asks hubHasEntry, so a conflict card drawn before the index
+   * arrived would be missing its button for good */
+  if(task==="conflict"&&typeof render==="function")render()})
+  .catch(()=>{ENTRY_IDX=null});
 
 function sentenceInEntry(text,sentence){
   if(!sentence)return esc(text);
@@ -945,6 +949,58 @@ function sentenceInEntry(text,sentence){
   if(at<0)return esc(text);
   const end=at+sentence.trim().length;
   return esc(text.slice(0,at))+'<mark>'+esc(text.slice(at,end))+'</mark>'+esc(text.slice(end));
+}
+/* ---------- reading a HUB's own entry ----------
+ * A conflict puts two hubs side by side and asks which one the mention is. The
+ * host entry (the entry the mention sits in) was reachable, but what the
+ * lexicon says about each CANDIDATE was not -- and that is usually what decides
+ * it: the two Trillings resolve the moment you read that Ilja's entry names his
+ * mother as Mirjam Trilling, the other hub. Entries are keyed by hub in
+ * entry_index.json's `by_hub` and live in the same shards. */
+function hubHasEntry(id){
+  return !!(ENTRY_IDX&&ENTRY_IDX.by_hub&&ENTRY_IDX.by_hub[id]&&ENTRY_IDX.by_hub[id].length);
+}
+async function fetchEntryRec(key){
+  let rec=ENTRY_CACHE[key];
+  if(rec)return rec;
+  const sh=(ENTRY_IDX.shard||{})[key];
+  if(sh==null)return null;
+  let bundle=ENTRY_CACHE["#"+sh];
+  if(!bundle){bundle=await (await fetch("entries/shard_"+String(sh).padStart(2,"0")+".json")).json();
+    ENTRY_CACHE["#"+sh]=bundle}
+  rec=bundle[key];
+  if(rec)ENTRY_CACHE[key]=rec;
+  return rec||null;
+}
+async function toggleHubEntry(id,btn){
+  /* the same hub can be on the card AND in the open panel, so the two boxes
+   * carry different ids (he- / hep-). Resolving by id would always hit the
+   * card's; the box is the .hubacts row's next sibling in both layouts. */
+  const row=btn.closest(".hubacts");
+  const box=row&&row.nextElementSibling&&row.nextElementSibling.classList.contains("hubentry")
+    ?row.nextElementSibling:null;
+  if(!box)return;
+  if(!box.hidden){box.hidden=true;btn.textContent="read this hub's entry";return}
+  btn.textContent="hide this entry";box.hidden=false;
+  if(box.dataset.loaded)return;
+  box.innerHTML='<div class="ehead">loading the entry…</div>';
+  const keys=(ENTRY_IDX&&ENTRY_IDX.by_hub&&ENTRY_IDX.by_hub[id])||[];
+  if(!keys.length){box.innerHTML='<div class="nomark">this hub has no lexicon entry of its own.</div>';return}
+  try{
+    const parts=[];
+    for(const k of keys){
+      const rec=await fetchEntryRec(k);
+      if(!rec)continue;
+      parts.push('<div class="ehead">'+esc(rec.heading||"")+
+        (rec.vol?" · volume "+esc(rec.vol):"")+'</div>'+
+        '<div class="etext">'+esc(rec.text||"")+'</div>');
+    }
+    box.innerHTML=parts.length?parts.join('<hr style="border:none;border-top:1px dashed var(--line);margin:10px 0">')
+      :'<div class="nomark">this hub\'s entry could not be found in the shards.</div>';
+    box.dataset.loaded="1";
+  }catch(e){
+    box.innerHTML='<div class="nomark">the entry could not be loaded.</div>';
+  }
 }
 async function toggleEntry(mid,btn){
   const box=el("eb-"+mid);
@@ -985,6 +1041,8 @@ async function toggleEntry(mid,btn){
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest(".entrybtn");
   if(b)toggleEntry(b.dataset.mid,b);
+  const he=e.target.closest&&e.target.closest(".hubentrybtn");
+  if(he){toggleHubEntry(he.dataset.hubentry,he);return}
   const hb=e.target.closest&&e.target.closest(".hubbtn");
   if(hb)openHub(hb.dataset.hub);
 });
