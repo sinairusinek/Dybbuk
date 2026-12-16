@@ -259,7 +259,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 
 <header>
   <div class="hwrap">
-    <h1>TOWER Review <span class="build" title="which build of the page you are running">b20</span></h1>
+    <h1>TOWER Review <span class="build" title="which build of the page you are running">b21</span></h1>
     <span class="build" id="diag" title="live state: db connection, rows loaded, items marked done">…</span>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="who">
@@ -827,7 +827,7 @@ function render(){
     ? `<div class="stale"><b>You have already answered this one.</b>
         ${prior?`Your verdict was “${esc(prior.verdict)}”${prior.reviewed_at?" on "+esc(prior.reviewed_at.slice(0,10)):""}. `:""}
         It should not have been offered again — the queue is not filtering.
-        Reload the page; if it comes back, tell Sinai the build is <b>b20</b>.</div>`
+        Reload the page; if it comes back, tell Sinai the build is <b>b21</b>.</div>`
     : "";
   m.innerHTML=warn+`<div class="card">
     <div class="chead"><span class="cid">${esc(it.item)}</span>${pills.join("")}</div>
@@ -1207,6 +1207,7 @@ function renderList(){
 function setList(on,focus){
   LISTON=on;
   el("listpanel").hidden=!on;
+  document.body.classList.toggle("listopen",on);
   el("listtoggle").setAttribute("aria-pressed",on?"true":"false");
   /* remembered per browser: whoever closes it keeps the bare deck next time */
   try{localStorage.setItem("tower_list",on?"1":"0")}catch(e){}
