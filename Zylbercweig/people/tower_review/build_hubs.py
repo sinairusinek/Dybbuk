@@ -8,6 +8,12 @@ CAUTION on `top_surfaces`: for 40% of hubs no listed surface shares the heading'
 surname, so it is NOT a list of the hub's own name forms and must never be
 presented as one. It is shown labelled as co-occurring surface strings.
 
+Each hub also carries `entry_ids`: the person_ids of the hub's OWN lexicon
+entries. A conflict between two hubs is usually settled by reading what the
+lexicon says about each of them -- the card showed counts and a date range, but
+the entries themselves (189 of the 197 hubs have one) were not reachable from
+it. build_entries.py ships these alongside the host entries.
+
     python3 build_hubs.py     # writes hubs.json
 """
 import csv, sys, json, os
@@ -18,10 +24,11 @@ PEOPLE = os.path.dirname(T)
 
 items = json.load(open(T + "/review_items.json", encoding="utf-8"))
 need = set()
-for it in items.get("conflict", []):
-    for f in ("existing_hub", "tower_hub", "host_hub_id"):
-        if it.get(f):
-            need.add(it[f])
+for task in ("conflict", "kin", "sameas"):
+    for it in items.get(task, []):
+        for f in ("existing_hub", "tower_hub", "host_hub_id"):
+            if it.get(f):
+                need.add(it[f])
 
 hub = {}
 with open(PEOPLE + "/person_hub.tsv", encoding="utf-8", newline="") as f:
@@ -43,11 +50,12 @@ with open(PEOPLE + "/person_hub.tsv", encoding="utf-8", newline="") as f:
             "pending": r.get("pending_drafts", ""),
             "multi_db": r.get("multi_db", ""),
             "non_person": r.get("non_person", ""),
+            "entry_ids": split("entry_person_ids"),
         }
 
 json.dump(hub, open(T + "/hubs.json", "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
 missing = sorted(need - set(hub))
-print(f"hubs.json: {len(hub)} of {len(need)} hubs referenced by the conflict queue")
+print(f"hubs.json: {len(hub)} of {len(need)} hubs referenced by the review queues")
 if missing:
     print(f"  not in person_hub.tsv ({len(missing)}): " + "; ".join(missing[:6]))

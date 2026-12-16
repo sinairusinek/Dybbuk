@@ -16,7 +16,34 @@ the Zylbercweig person-mention layer. Four files arrived: `kg_with_tower.ttl.gz`
 | 3 | `judge.py` | Two independent LLM judges (Gemini Flash + Pro), temperature 0, per-mention subgroup partitions. Agreement 463/498 (93%). |
 | 4 | `build_items.py` | Routes to `review_items.json`: agreement + clean rules → auto; disagreement or a rule flag → human. |
 | 5 | `build_entries.py` | Rebuilds the entry-text shards the GUI fetches (derived; see below). |
+| 5b | `build_hubs.py` | Hub dossiers (`hubs.json`) for the 834 hubs the queues reference — entries, db rows, volumes, evidence. A conflict needs these to be decidable. |
+| 5c | `build_extra_tasks.py` | Adds the `notperson`, `kin` and `sameas` queues to `review_items.json`. |
 | 6 | `apply_answers.py` | Writes reviewer answers into the durable TSVs. `unsure` is **not** an answer and returns to the queue. |
+
+## The six queues
+
+| Tab | Items | What it asks |
+|---|---|---|
+| Duplicates | 51 of 501 | are these provisional new-persons one person? |
+| Checker conflicts | 332 | TOWER contradicts a **checked** label — who is right? |
+| Cross-cluster | 4 of 28 | should two clusters merge with each other? |
+| Not a person | 527 groups / 776 rows | TOWER says this mention is not a person — is it? |
+| Kin links | 534 | is the proposed family relation right? |
+| Contested merges | 917 | TOWER merges against a weaker prior — confirm or reject |
+
+**Not a person is grouped by the mention string**, because 776 rows collapse to
+527 strings and most are collective nouns (`נאַציס`, `אַקטיאָרן`, `לערער`, `חזנים`)
+recurring across entries. One verdict settles every row carrying that string, and
+`apply_answers.py` fans it back out to one row per mention.
+
+**5,921 `not_person` rows are excluded from review.** Their `mention_name` and
+sentence are both empty and the judge's own reason reads "indicating an extraction
+error". They are a data-quality finding, not review work, and sit in
+`notperson_empty.tsv`. Reviewing them would have been 88% of that queue.
+
+**The 3,623 uncontested `new` sameAs links are NOT a queue.** Only the 917
+`status=differs` rows are, where TOWER contradicts an existing label. Ingesting
+the uncontested ones is a single decision, not 3,623 reviews.
 
 ## Two traps worth knowing
 

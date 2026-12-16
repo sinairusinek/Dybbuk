@@ -172,6 +172,16 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
   background:transparent;color:var(--muted);border:1px solid var(--line);
   align-self:flex-start;margin-top:3px}
 .hubbtn:hover{color:var(--fg);border-color:var(--accent)}
+.hubacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.hubacts .hubbtn{margin-top:0}
+/* the hub's OWN lexicon entry, opened under its card. A conflict is usually
+ * settled by reading what the lexicon says about each candidate, so this sits
+ * on the card itself rather than only inside the details panel. */
+.hubentry{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;
+  max-height:300px;overflow:auto}
+.hubentry .etext{font-family:var(--f-heb);font-size:13.5px;direction:rtl;
+  text-align:right;line-height:1.75;white-space:pre-wrap}
+.hubentry .ehead{font-size:11px;color:var(--muted);margin-bottom:6px}
 
 /* ---- hub panel ---- */
 #hubpanel{position:fixed;z-index:30;inset:env(safe-area-inset-top,0px) 0 0 auto;
@@ -203,7 +213,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 
 <header>
   <div class="hwrap">
-    <h1>TOWER Review <span class="build" title="which build of the page you are running">b17</span></h1>
+    <h1>TOWER Review <span class="build" title="which build of the page you are running">b18</span></h1>
     <span class="build" id="diag" title="live state: db connection, rows loaded, items marked done">…</span>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="who">
@@ -262,7 +272,21 @@ const TASKS=[
   {key:"dedupe",      label:"Duplicates"},
   {key:"conflict",    label:"Checker conflicts"},
   {key:"crosscluster",label:"Cross-cluster"},
+  {key:"notperson",   label:"Not a person"},
+  {key:"kin",         label:"Kin links"},
+  {key:"sameas",      label:"Contested merges"},
 ];
+/* Each task asks its own question, so the answer buttons are relabelled per tab
+ * rather than forcing every queue into "same / different". Memory's rule: two
+ * questions merged under one verdict manufactures disagreements. */
+const VERDICTS={
+  dedupe:      {same:"Same person",   diff:"Different",        uns:"Unsure"},
+  conflict:    {same:"TOWER is right",diff:"Checker is right", uns:"Unsure"},
+  crosscluster:{same:"Merge them",    diff:"Keep apart",       uns:"Unsure"},
+  notperson:   {same:"Not a person",  diff:"IS a person",      uns:"Unsure"},
+  kin:         {same:"Relation is right",diff:"Relation is wrong",uns:"Unsure"},
+  sameas:      {same:"Merge is right",diff:"Keep apart",       uns:"Unsure"},
+};
 let DATA={}, task="dedupe", idx=0, choice="", db=null, me="", ROWS=[],
     mine={}, done={}, showDone=false;
 /* Skipped items record NO answer: they stay in the shared worklist for whoever
@@ -494,7 +518,11 @@ function hubFactsHTML(id){
     <div class="hf">${f.join(" · ")}</div>
     ${h.evidence.length?`<div class="hf dim">built from: ${esc(h.evidence.join(", "))}</div>`:""}
     ${warn.length?`<div class="hf hwarn">${esc(warn.join(" · "))}</div>`:""}
-    <button class="hubbtn" data-hub="${esc(id)}">all details</button>
+    <div class="hubacts">
+      <button class="hubbtn" data-hub="${esc(id)}">all details</button>
+      ${hubHasEntry(id)?`<button class="hubbtn hubentrybtn" data-hubentry="${esc(id)}">read this hub's entry</button>`:""}
+    </div>
+    <div class="hubentry" id="he-${esc(id)}" hidden></div>
   </div>`;
 }
 function hubPanelHTML(id){
@@ -504,6 +532,9 @@ function hubPanelHTML(id){
     <span class="pv">${esc(v)}</span></div>`:"";
   return `<div class="mname">${esc(h.heading)}</div>
     <div class="meta" style="margin-bottom:8px">${esc(id)}</div>
+    ${hubHasEntry(id)?`<div class="hubacts" style="margin-bottom:8px">
+      <button class="hubbtn hubentrybtn" data-hubentry="${esc(id)}">read this hub's entry</button>
+    </div><div class="hubentry" id="hep-${esc(id)}" hidden></div>`:""}
     ${row("born",h.birth)}${row("died",h.death)}
     ${row("entries",h.n_entries)}${row("db rows",h.n_db_rows)}
     ${row("surfaces",h.n_surfaces)}
@@ -552,6 +583,97 @@ function renderConflict(it){
     </div>
   </div>`;
 }
+/* ---------- not a person ----------
+ * Grouped by the mention string: 776 rows collapse to 527 strings, and most are
+ * collective nouns that recur across many entries. One verdict settles every row
+ * carrying that string, so the card shows the string, how many rows it covers,
+ * and a handful of real occurrences to judge it by. */
+function renderNotPerson(it){
+  const conf = it.conf_min===it.conf_max?`conf ${esc(it.conf_min)}`
+    :`conf ${esc(it.conf_min)}–${esc(it.conf_max)}`;
+  return `<div class="cbody">
+    <div class="mention">
+      <div class="mhead">
+        <div class="mname">${esc(it.name)}</div>
+        <span class="pid">${esc(it.n_rows)} row${it.n_rows===1?"":"s"}</span>
+      </div>
+      <div class="meta"><span class="pill">${conf}</span>
+        ${it.n_rows>1?`<span class="pill flag">one verdict settles all ${esc(it.n_rows)}</span>`:""}</div>
+    </div>
+    <div class="lab">where it occurs${it.examples.length<it.n_rows
+      ?` — first ${it.examples.length} of ${esc(it.n_rows)}`:""}</div>
+    ${it.examples.map(e=>`<div class="mention">
+      <div class="meta">in <b>${esc(e.entry)}</b>${e.relation?" · "+esc(e.relation):""}
+        ${e.desc?" · "+esc(e.desc):""}</div>
+      ${e.sentence?`<div class="sent">${markSentence(e.sentence,it.name).html}</div>`:
+        `<div class="nomark">no sentence recorded for this occurrence</div>`}
+      <div class="hf dim">${esc(e.judge_reason||"")}</div>
+      ${e.mention_id?`<button class="entrybtn" data-mid="${esc(e.mention_id)}">read the full entry</button>
+        <div class="entrybox" id="eb-${esc(e.mention_id)}" hidden></div>`:""}
+    </div>`).join("")}
+  </div>`;
+}
+
+/* ---------- kin / undetermined family ---------- */
+function renderKin(it){
+  const bits=[];
+  if(it.entry)bits.push(`in <b>${esc(it.entry)}</b>`);
+  if(it.relation)bits.push(esc(it.relation));
+  if(it.desc)bits.push(esc(it.desc));
+  return `<div class="cbody">
+    <div class="mention">
+      <div class="mhead">
+        <div class="mname">${esc(it.name)}</div>
+        <span class="pid">${esc(it.mention_id)}</span>
+      </div>
+      <div class="meta">${bits.join(" · ")}</div>
+      <div class="meta"><span class="pill">${esc(it.link_type)}</span>
+        <span class="pill">conf ${esc(it.confidence)}</span></div>
+      ${it.sentence?`<div class="sent">${markSentence(it.sentence,it.name).html}</div>`:""}
+      ${it.judge_reason?`<div class="hf dim">${esc(it.judge_reason)}</div>`:""}
+      ${it.mention_id?`<button class="entrybtn" data-mid="${esc(it.mention_id)}">read the full entry</button>
+        <div class="entrybox" id="eb-${esc(it.mention_id)}" hidden></div>`:""}
+    </div>
+    ${it.tower_hub?`<div class="side b"><h3>TOWER links this to</h3>
+      <div class="mname">${esc(it.tower_heading||it.tower_hub)}</div>
+      <div class="meta">${esc(it.tower_hub)}</div>
+      ${hubFactsHTML(it.tower_hub)}</div>`:""}
+  </div>`;
+}
+
+/* ---------- contested sameAs ---------- */
+function renderSameAs(it){
+  const bits=[];
+  if(it.entry)bits.push(`in <b>${esc(it.entry)}</b>`);
+  if(it.desc)bits.push(esc(it.desc));
+  const side=(cls,title,hubid,heading,dates)=>`<div class="side ${cls}">
+    <h3>${title}</h3>
+    ${heading?`<div class="mname">${esc(heading)}</div>`
+      :`<div class="meta">no hub on file</div>`}
+    <div class="meta">${hubid?esc(hubid):""}${dates&&dates!=="–"?" · "+esc(dates):""}</div>
+    ${hubFactsHTML(hubid)}</div>`;
+  return `<div class="cbody">
+    <div class="mention">
+      <div class="mhead">
+        <div class="mname">${esc(it.name)}</div>
+        <span class="pid">${esc(it.mention_id)}</span>
+      </div>
+      <div class="meta">${bits.join(" · ")}</div>
+      <div class="meta"><span class="pill ${it.tier==="checked"?"ok":"flag"}">prior: ${esc(it.tier||"none")}</span>
+        <span class="pill">conf ${esc(it.confidence)}</span></div>
+      ${it.sentence?`<div class="sent">${markSentence(it.sentence,it.name).html}</div>`:""}
+      ${it.judge_reason?`<div class="hf dim">${esc(it.judge_reason)}</div>`:""}
+      ${it.mention_id?`<button class="entrybtn" data-mid="${esc(it.mention_id)}">read the full entry</button>
+        <div class="entrybox" id="eb-${esc(it.mention_id)}" hidden></div>`:""}
+    </div>
+    <div class="lab">TOWER proposes these are the same person</div>
+    <div class="two">
+      ${side("a","Existing label",it.existing_hub,it.existing_heading,it.existing_dates)}
+      ${side("b","TOWER's target",it.tower_hub,it.tower_heading,it.tower_dates)}
+    </div>
+  </div>`;
+}
+
 function renderCross(it){
   const side=(cls,s)=>`<div class="side ${cls}">
     <h3>${esc(s.cluster)} · ${s.n} mentions</h3>
@@ -609,6 +731,9 @@ function render(){
   if(count)pills.push(`<span class="pill ${prior?"ok":""}">${prior?"your answer: "+esc(prior.verdict):count+" answered"}</span>`);
   const body = it.task==="dedupe"?renderDedupe(it)
              : it.task==="conflict"?renderConflict(it)
+             : it.task==="notperson"?renderNotPerson(it)
+             : it.task==="kin"?renderKin(it)
+             : it.task==="sameas"?renderSameAs(it)
              : renderCross(it);
   /* Last-ditch guard. The deck should never contain an answered item, but twice
    * now a bug in the snapshot path has served the unfiltered list and the
@@ -618,7 +743,7 @@ function render(){
     ? `<div class="stale"><b>You have already answered this one.</b>
         ${prior?`Your verdict was “${esc(prior.verdict)}”${prior.reviewed_at?" on "+esc(prior.reviewed_at.slice(0,10)):""}. `:""}
         It should not have been offered again — the queue is not filtering.
-        Reload the page; if it comes back, tell Sinai the build is <b>b17</b>.</div>`
+        Reload the page; if it comes back, tell Sinai the build is <b>b18</b>.</div>`
     : "";
   m.innerHTML=warn+`<div class="card">
     <div class="chead"><span class="cid">${esc(it.item)}</span>${pills.join("")}</div>
@@ -637,10 +762,10 @@ function render(){
 function setButtons(on){
   ["b-same","b-diff","b-unsure","save","note","skip"].forEach(i=>el(i).disabled=!on);
   el("unskip").disabled=false;
-  el("b-same").textContent = task==="crosscluster"?"Merge them":"Same person";
-  el("b-diff").textContent = task==="crosscluster"?"Keep apart":"Different";
-  if(task==="conflict"){el("b-same").textContent="TOWER is right";
-    el("b-diff").textContent="Checker is right"}
+  const v=VERDICTS[task]||VERDICTS.dedupe;
+  el("b-same").textContent=v.same;
+  el("b-diff").textContent=v.diff;
+  el("b-unsure").textContent=v.uns;
 }
 function syncChoice(){
   ["b-same","b-diff","b-unsure"].forEach(i=>
@@ -659,7 +784,15 @@ async function save(){
     const v=FIXES[m.id];
     if(v!=null&&v.trim()&&v.trim()!==(m.full_name||""))fixes[m.id]=v.trim();
   }
+  /* record the LABEL the reviewer actually pressed, not just same/different:
+   * "same" means a different thing in each queue, and a bare verdict read back
+   * months later cannot be mapped to its question with confidence */
+  const vl=(VERDICTS[it.task]||{})[{same:"same",different:"diff",unsure:"uns"}[choice]]||"";
   const row={key:keyOf(it),task:it.task,item:it.item,verdict:choice,
+    verdict_label:vl,
+    /* a grouped not-a-person verdict settles every row carrying that string */
+    ...(it.mention_ids?{n_rows:it.n_rows,mention_ids:it.mention_ids}:{}),
+    ...(it.mention_id?{mention_id:it.mention_id}:{}),
     name_fixes:fixes,
     note:el("note").value||"",reviewer:name,reviewer_uid:me,
     reviewed_at:new Date().toISOString().replace(/\.\d+Z$/,"")};

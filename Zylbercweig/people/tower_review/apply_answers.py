@@ -116,3 +116,53 @@ if fixes:
           f"to name_corrections.tsv")
 else:
     print("\nname corrections: none recorded")
+
+# ---- the three later queues ----
+# Each writes a flat decision TSV; `unsure` is returned, never silently dropped.
+# A notperson verdict is GROUPED: one answer covers every mention_id carrying
+# that string, so it fans back out to one row per mention here.
+def write_rows(path, fieldnames, recs):
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames, delimiter='\t',
+                           lineterminator='\r\n', extrasaction='ignore')
+        w.writeheader(); w.writerows(recs)
+
+npr, npo = [], []
+for r in sorted(by_task['notperson'], key=lambda x: x['item']):
+    base = {'group': r['item'], 'mention_name': r.get('name', ''),
+            'verdict': r['verdict'],
+            'is_person': {'different': 'yes', 'same': 'no'}.get(r['verdict'], ''),
+            'note': r.get('note', ''), 'reviewer': r.get('reviewer', ''),
+            'reviewed_at': r.get('reviewed_at', '')}
+    for mid in (r.get('mention_ids') or [r.get('mention_id')] or []):
+        if not mid:
+            continue
+        rec = dict(base, mention_id=mid)
+        (npo if r['verdict'] == 'unsure' else npr).append(rec)
+fn_np = ['mention_id', 'group', 'mention_name', 'is_person', 'verdict',
+         'note', 'reviewer', 'reviewed_at']
+write_rows(T + "/notperson_decided.tsv", fn_np, npr)
+write_rows(T + "/notperson_open.tsv", fn_np, npo)
+flag = [x for x in npr if x['is_person'] == 'yes']
+print(f"\nnot-a-person: {len(npr)} mention rows decided from "
+      f"{len(set(x['group'] for x in npr))} strings "
+      f"({len(flag)} flagged as REALLY a person), {len(npo)} returned")
+for x in flag[:10]:
+    print(f"   PERSON after all: {x['mention_name']}  ({x['mention_id']})")
+
+for task, fname, yes, no in (
+        ('kin',    'kin',    'relation_ok', 'relation_wrong'),
+        ('sameas', 'sameas', 'merge_ok',    'keep_apart')):
+    dec, op = [], []
+    for r in sorted(by_task[task], key=lambda x: x['item']):
+        rec = {'item': r['item'], 'mention_id': r.get('mention_id', ''),
+               'mention_name': r.get('name', ''), 'verdict': r['verdict'],
+               'decision': {'same': yes, 'different': no}.get(r['verdict'], ''),
+               'note': r.get('note', ''), 'reviewer': r.get('reviewer', ''),
+               'reviewed_at': r.get('reviewed_at', '')}
+        (op if r['verdict'] == 'unsure' else dec).append(rec)
+    fn = ['item', 'mention_id', 'mention_name', 'decision', 'verdict',
+          'note', 'reviewer', 'reviewed_at']
+    write_rows(T + f"/{fname}_decided.tsv", fn, dec)
+    write_rows(T + f"/{fname}_open.tsv", fn, op)
+    print(f"{task}: {len(dec)} decided, {len(op)} returned as unsure")
