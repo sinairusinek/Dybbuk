@@ -2,9 +2,8 @@
 """Export the vitals-disagreement decisions from the review artifact into a TSV.
 
 The 167 BOTH_DIFFER rows of `qa/vitals_events_reconciliation.tsv` are reviewed in
-https://claude.ai/artifact/PiC4pLZ9bFSXzXciTsUqYi — one document per item+reviewer
-in the `decisions` collection, so two reviewers on the same item never overwrite
-each other (the same shape as the round-2 review store).
+https://claude.ai/artifact/PiC4pLZ9bFSXzXciTsUqYi — one document per ITEM in the
+`decisions` collection (a shared worklist: no redundancy, no agreement round).
 
 Usage:
     # 1. dump the artifact's `decisions` collection to a directory of JSON files
@@ -14,8 +13,8 @@ Usage:
 
 Writes `qa/vitals_decisions.tsv`: the reconciliation row's own columns plus
 `reviewer`, `choice`, `resolved_place`, `resolved_date`, `note`, `decided_at`.
-One row per answer, so an item two people answered appears twice — disagreements
-between reviewers are the point and must stay visible.
+One row per item. `status` is resolved / contested / undecided / note_only, the
+last meaning the reviewer wrote a note but picked no option.
 
 The TSV is written with no quoting (csv.QUOTE_NONE, no escapechar), matching the
 curated TSVs: tabs and newlines are stripped from free text instead, so a note
@@ -144,7 +143,9 @@ def main() -> int:
             "choice": choice,
             "resolved_place": PLACE_FROM.get(choice, ""),
             "resolved_date": DATE_FROM.get(choice, ""),
-            "status": STATUS_FROM.get(choice, "resolved" if choice else ""),
+            # A saved note with no option picked is an answer still to be read, not a
+            # resolution: it must not look like either `resolved` or an empty row.
+            "status": STATUS_FROM.get(choice, "resolved" if choice else "note_only"),
             "resolved_city": clean(d.get("resolved_city", "")),
             "resolved_venue": clean(d.get("resolved_venue", "")),
             "nest_kind": clean(d.get("nest_kind", "")),
@@ -182,6 +183,11 @@ def main() -> int:
         bare = [r["item_id"] for r in contested if not r["note"].strip()]
         if bare:
             print(f"  !! {len(bare)} contested with no note, so nothing says what conflicts: {' '.join(bare)}")
+
+    noted = [r for r in rows if r["status"] == "note_only"]
+    if noted:
+        print(f"  !! {len(noted)} saved with a note but no option picked: "
+              + " ".join(r["item_id"] for r in noted))
 
     dbl = {k: v for k, v in multi.items() if len(v) > 1}
     if dbl:

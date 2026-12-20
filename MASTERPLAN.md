@@ -1,5 +1,21 @@
 # Zylbercweig Lexicon — Master Plan: Organizations, People & Places
 
+## Where things stand, 2026-12-20
+
+The plan below dates from March 2026 and is kept for its design decisions; its status
+columns are out of date. Current state:
+
+| Track | State | Next |
+|---|---|---|
+| Round-2 link review (Tomer) | Closed 12-13, delivered on [issue #22](https://github.com/sinairusinek/Dybbuk/issues/22) | Tomer's reply |
+| Vitals disagreements | 167 / 167 reviewed ([form](https://claude.ai/artifact/PiC4pLZ9bFSXzXciTsUqYi)) | settle 4 without a chosen option, then apply to the graph |
+| Undecided places | Maaty answered both tabs of the [sheet](https://docs.google.com/spreadsheets/d/16hD6nbVee2oEqqUbWwLBHth-JXxn7lxNjBQkXa9Fesk/edit); 271 links, 224 applied | gazetteer rebuild for the 45 Questions-tab links |
+| Org types | 4 of 42 answered on the [form](https://claude.ai/artifact/K1ZjGMZ6rAJqovpFhi9obf) | the other 38 |
+| TOWER output review | started ([GUI](https://claude.ai/artifact/XacayFnBE84aqgn8EyF6yN)) | most of the queues |
+| Pseudonym layer | 233 curated | human confirmation (232 rows) |
+
+Extraction and schema status: [extraction schema page](https://sinairusinek.github.io/Dybbuk/Visualizations/extraction_schema.html).
+
 ## Overview
 
 Three parallel workstreams feed a single relational DB from the Zylbercweig Lexicon extraction (Colab `volume2JSON` notebooks → XML → JSON → TSV):

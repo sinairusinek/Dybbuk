@@ -66,7 +66,7 @@ KIND_NOTE = {
                         "the place and the other people involved, which the "
                         "born_in / died_in / buried_in edges could not. The "
                         "167 edges that survive are the ones where the two "
-                        "sources disagree, held for review.",
+                        "sources disagree; reviewed by hand 2026-12-16, not yet applied.",
     "org": "A company, troupe, theatre, school, publisher or institution, "
            "resolved against core_db. An unresolved cluster stays an "
            "`org_cluster:` node carrying its review decision.",
