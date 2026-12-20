@@ -45,6 +45,22 @@ error". They are a data-quality finding, not review work, and sit in
 `status=differs` rows are, where TOWER contradicts an existing label. Ingesting
 the uncontested ones is a single decision, not 3,623 reviews.
 
+## Progress, 2026-12-20
+
+| Queue | Answered | Still open |
+|---|---|---|
+| Duplicates | 24 of 51 (Sinai, Judith) | 25 not reached, 2 unsure |
+| Checker conflicts | 1 of 332 | 331 |
+| Cross-cluster | 24 of 28 | 4 unsure |
+| Not a person | 1 of 527 (an eponymous org) | 526 |
+| Kin links | 0 of 534 | 534 |
+| Contested merges | 0 of 917 | 917 |
+
+DUP-0107 and DUP-0114 hold two people each, so their verdicts are written per
+mention (`PARTIAL` in `apply_answers.py`), not as one yes or no for the cluster.
+Rerun `apply_answers.py` on a clean `new_person_duplicates_prefiltered.tsv`: a second
+run over its own output empties the `was` column of `name_corrections.tsv`.
+
 ## Two traps worth knowing
 
 **`full_name` is often the extractor's guess, not the words on the page** — it differs

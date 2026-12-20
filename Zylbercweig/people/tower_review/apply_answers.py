@@ -57,6 +57,16 @@ for r in returned:
     print(f"  {r['cluster_a']}+{r['cluster_b']}  {r['names_a'][:34]} / {r['names_b'][:34]}")
 
 # ---- dedupe answers (carried into the prefiltered file) ----
+# A cluster verdict is one yes/no over every mention in it. Where the reviewer's note
+# says SOME mentions are one person and one is not, writing that yes/no to every row
+# records a merge (or a split) the reviewer explicitly denied. These carry a value per
+# mention instead: the mentions that stay together are 'yes', the odd one out is 'no'.
+PARTIAL = {
+    # Judith 2026-12-17: 1, 3, 4 = the Folksbine director; 2 = Jacob H. Fishman, Shanghai
+    'DUP-0107': {'NEWP-02814': 'no'},
+    # Judith 2026-12-17: all Jacob P. Adler except his cousin, the painter Jacob Adler
+    'DUP-0114': {'NEWP-08143': 'no'},
+}
 ded = {r['item']: r for r in by_task['dedupe']}
 if ded:
     p = T+"/new_person_duplicates_prefiltered.tsv"
@@ -68,6 +78,8 @@ if ded:
         if not a or a['verdict'] == 'unsure':   # unsure stays open
             continue
         row['same_person'] = {'same':'yes','different':'no'}.get(a['verdict'], '')
+        if row['cluster_id'] in PARTIAL:
+            row['same_person'] = PARTIAL[row['cluster_id']].get(row['new_person_id'], 'yes')
         row['note'] = (a.get('note') or row['note'] or
                        f"reviewed by {a.get('reviewer','')} {a.get('reviewed_at','')}")
         n += 1
