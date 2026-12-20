@@ -8,7 +8,7 @@ columns are out of date. Current state:
 | Track | State | Next |
 |---|---|---|
 | Round-2 link review (Tomer) | Closed 12-13, delivered on [issue #22](https://github.com/sinairusinek/Dybbuk/issues/22) | Tomer's reply |
-| Vitals disagreements | 167 / 167 reviewed ([form](https://claude.ai/artifact/PiC4pLZ9bFSXzXciTsUqYi)) | the team meeting settles the 12 undecided items (the form now shows only these), then apply everything to the graph at once |
+| Vitals disagreements | 167 / 167 reviewed ([form](https://claude.ai/artifact/PiC4pLZ9bFSXzXciTsUqYi)) | the team meeting settles the 12 undecided items and the contested V054 (the form now shows only these 13), then apply everything to the graph at once |
 | Undecided places | Maaty answered both tabs of the [sheet](https://docs.google.com/spreadsheets/d/16hD6nbVee2oEqqUbWwLBHth-JXxn7lxNjBQkXa9Fesk/edit); 271 links: 224 in the itinerary overlay, 44 of the 45 Questions-tab answers in the rebuilt gazetteer | Malastovka (Kima 22595) has no Wikidata id; rebuild the KG and the pages that read the gazetteer; [to do: scope of place links](Zylbercweig/zibn-shtern/TODO_place_link_scope.md) |
 | Org types | 4 of 42 answered on the [form](https://claude.ai/artifact/K1ZjGMZ6rAJqovpFhi9obf) | the other 38 |
 | TOWER output review | started ([GUI](https://claude.ai/artifact/XacayFnBE84aqgn8EyF6yN)) | most of the queues |

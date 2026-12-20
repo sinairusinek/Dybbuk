@@ -20,7 +20,7 @@ last meaning the reviewer wrote a note but picked no option.
 own note and approved by the person in `settled_by`. The artifact keeps the original
 answer; the settlement applies only while the item is still note_only there, so a
 later answer in the form wins. Since 2026-12-20 the form shows only the 12 undecided
-items; an answer given there has round=2 and the first reader's goes to `first_*`. `--settle-only` applies it to the existing TSV, no dump.
+items and the contested V054; an answer given there has round=2 and the first reader's goes to `first_*`. `--settle-only` applies it to the existing TSV, no dump.
 
 The TSV is written with no quoting (csv.QUOTE_NONE, no escapechar), matching the
 curated TSVs: tabs and newlines are stripped from free text instead, so a note
