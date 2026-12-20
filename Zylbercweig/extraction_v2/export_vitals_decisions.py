@@ -16,6 +16,11 @@ Writes `qa/vitals_decisions.tsv`: the reconciliation row's own columns plus
 One row per item. `status` is resolved / contested / undecided / note_only, the
 last meaning the reviewer wrote a note but picked no option.
 
+`qa/vitals_settled.tsv` gives those note-only items an option, read off the reviewer's
+own note and approved by the person in `settled_by`. The artifact keeps the original
+answer; the settlement applies only while the item is still note_only there, so a
+later answer in the form wins. `--settle-only` applies it to the existing TSV, no dump.
+
 The TSV is written with no quoting (csv.QUOTE_NONE, no escapechar), matching the
 curated TSVs: tabs and newlines are stripped from free text instead, so a note
 can never shift a column or double a backslash.
@@ -33,6 +38,7 @@ csv.field_size_limit(sys.maxsize)
 HERE = Path(__file__).resolve().parent
 RECON = HERE / "qa" / "vitals_events_reconciliation.tsv"
 DEFAULT_OUT = HERE / "qa" / "vitals_decisions.tsv"
+SETTLED = HERE / "qa" / "vitals_settled.tsv"
 
 # What each choice resolves to, per the form's own options.
 #   place -> which side's place wins, date -> which side's date wins
@@ -95,11 +101,47 @@ def clean(s: str) -> str:
     return " ".join(str(s or "").replace("\t", " ").replace('"', "'").split())
 
 
+def read_tsv(p: Path) -> list[dict]:
+    with p.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def write_rows(out: Path, rows: list[dict]) -> None:
+    with out.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]) if rows else [], delimiter="\t",
+                           quoting=csv.QUOTE_NONE, escapechar=None, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def settle(rows: list[dict]) -> None:
+    """Fill note-only rows from vitals_settled.tsv; `settled_by` marks each one filled."""
+    by = {r["item_id"]: r for r in read_tsv(SETTLED)} if SETTLED.exists() else {}
+    for r in rows:
+        r.setdefault("settled_by", "")
+        s = by.get(r["item_id"])
+        if not s or r["status"] != "note_only":
+            continue
+        c = s["choice"]
+        r.update(choice=c, resolved_place=PLACE_FROM[c], resolved_date=DATE_FROM.get(c, ""),
+                 status=STATUS_FROM.get(c, "resolved"), resolved_city=clean(s["resolved_city"]),
+                 resolved_venue=clean(s["resolved_venue"]), settled_by=s["settled_by"])
+        print(f"  settled {r['item_id']}: {c} ({s['settled_by']})")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("dump_dir", help="directory of JSON docs from the `decisions` collection")
+    ap.add_argument("--settle-only", action="store_true", help="apply vitals_settled.tsv to the existing TSV")
+    ap.add_argument("dump_dir", nargs="?", help="directory of JSON docs from the `decisions` collection")
     ap.add_argument("-o", "--out", default=str(DEFAULT_OUT))
     args = ap.parse_args()
+    if args.settle_only:
+        rows = read_tsv(Path(args.out))
+        settle(rows)
+        write_rows(Path(args.out), rows)
+        return 0
+    if not args.dump_dir:
+        ap.error("dump_dir is required without --settle-only")
 
     with RECON.open(encoding="utf-8", newline="") as fh:
         recon = [r for r in csv.DictReader(fh, delimiter="\t") if r["verdict"] == "BOTH_DIFFER"]
@@ -154,13 +196,9 @@ def main() -> int:
         })
 
     rows.sort(key=lambda r: r["item_id"])
-    cols = list(rows[0].keys()) if rows else []
+    settle(rows)
     out = Path(args.out)
-    with out.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=cols, delimiter="\t",
-                           quoting=csv.QUOTE_NONE, escapechar=None, lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+    write_rows(out, rows)
 
     # --- parity guard: name what is missing, never trust a count ---
     answered = {r["item_id"] for r in rows}

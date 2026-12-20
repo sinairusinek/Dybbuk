@@ -8,8 +8,8 @@ columns are out of date. Current state:
 | Track | State | Next |
 |---|---|---|
 | Round-2 link review (Tomer) | Closed 12-13, delivered on [issue #22](https://github.com/sinairusinek/Dybbuk/issues/22) | Tomer's reply |
-| Vitals disagreements | 167 / 167 reviewed ([form](https://claude.ai/artifact/PiC4pLZ9bFSXzXciTsUqYi)) | settle 4 without a chosen option, then apply to the graph |
-| Undecided places | Maaty answered both tabs of the [sheet](https://docs.google.com/spreadsheets/d/16hD6nbVee2oEqqUbWwLBHth-JXxn7lxNjBQkXa9Fesk/edit); 271 links, 224 applied | gazetteer rebuild for the 45 Questions-tab links |
+| Vitals disagreements | 167 / 167 reviewed ([form](https://claude.ai/artifact/PiC4pLZ9bFSXzXciTsUqYi)) | apply to the graph (the 4 without a chosen option were settled 12-20) |
+| Undecided places | Maaty answered both tabs of the [sheet](https://docs.google.com/spreadsheets/d/16hD6nbVee2oEqqUbWwLBHth-JXxn7lxNjBQkXa9Fesk/edit); 271 links: 224 in the itinerary overlay, 44 of the 45 Questions-tab answers in the rebuilt gazetteer | Malastovka (Kima 22595) has no Wikidata id; rebuild the KG and the pages that read the gazetteer |
 | Org types | 4 of 42 answered on the [form](https://claude.ai/artifact/K1ZjGMZ6rAJqovpFhi9obf) | the other 38 |
 | TOWER output review | started ([GUI](https://claude.ai/artifact/XacayFnBE84aqgn8EyF6yN)) | most of the queues |
 | Pseudonym layer | 233 curated | human confirmation (232 rows) |
