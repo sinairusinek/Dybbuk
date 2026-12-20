@@ -19,7 +19,8 @@ last meaning the reviewer wrote a note but picked no option.
 `qa/vitals_settled.tsv` gives those note-only items an option, read off the reviewer's
 own note and approved by the person in `settled_by`. The artifact keeps the original
 answer; the settlement applies only while the item is still note_only there, so a
-later answer in the form wins. `--settle-only` applies it to the existing TSV, no dump.
+later answer in the form wins. Since 2026-12-20 the form shows only the 12 undecided
+items; an answer given there has round=2 and the first reader's goes to `first_*`. `--settle-only` applies it to the existing TSV, no dump.
 
 The TSV is written with no quoting (csv.QUOTE_NONE, no escapechar), matching the
 curated TSVs: tabs and newlines are stripped from free text instead, so a note
@@ -193,6 +194,11 @@ def main() -> int:
             "nest_kind": clean(d.get("nest_kind", "")),
             "note": clean(d.get("note", "")),
             "decided_at": d.get("at", ""),
+            # round 2 (team meeting, from 2026-12-20) keeps the first reader's answer in `prior`
+            "round": str(d.get("round", 1)),
+            "first_reviewer": clean((d.get("prior") or {}).get("reviewer", "")),
+            "first_choice": clean((d.get("prior") or {}).get("choice", "")),
+            "first_note": clean((d.get("prior") or {}).get("note", "")),
         })
 
     rows.sort(key=lambda r: r["item_id"])
