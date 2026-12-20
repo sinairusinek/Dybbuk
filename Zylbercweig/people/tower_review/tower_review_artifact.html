@@ -1,4 +1,5 @@
 <title>TOWER Review</title>
+<meta name="claude:search" content="A review queue for person mentions in a Yiddish theatre lexicon. Reviewers work through cards in six tabs (duplicates, checker conflicts, cross-cluster, not a person, kin links, contested merges), read the source entry, press an answer, add a note and save. A side list shows the whole queue. Also: entity resolution review, annotation form.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: fixed header with task tabs + progress, one evidence card per screen,
@@ -259,7 +260,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 
 <header>
   <div class="hwrap">
-    <h1>TOWER Review <span class="build" title="which build of the page you are running">b21</span></h1>
+    <h1>TOWER Review <span class="build" title="which build of the page you are running">b22</span></h1>
     <span class="build" id="diag" title="live state: db connection, rows loaded, items marked done">…</span>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="who">
@@ -298,6 +299,12 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
     <button class="btn uns" id="b-unsure" data-v="unsure">Unsure</button>
     <button class="btn epo" id="b-eponym" data-v="eponym" hidden
             title="Not one person: an org named after people — route to the eponym layer">Eponymous org</button>
+    <button class="btn epo" id="b-both" data-v="both" hidden
+            title="The mention names both people: link it to both records, which stay separate">Refers to both</button>
+    <button class="btn epo" id="b-onep" data-v="one_person" hidden
+            title="The two records are duplicates of one person: propose merging them">Records are one person</button>
+    <button class="btn epo" id="b-group" data-v="group" hidden
+            title="More than one person (a pair or a larger group), and the relation holds for each of them">Group: holds for all</button>
     <input id="note" placeholder="note (what decided it)" autocomplete="off">
     <button class="btn nav" id="skip" title="Skip for now (s) — records no answer">Skip</button>
     <button class="btn nav" id="unskip" title="Clear every skip mark in this browser" hidden>Unskip all</button>
@@ -351,6 +358,32 @@ const VERDICTS={
   kin:         {same:"Relation is right",diff:"Relation is wrong",uns:"Unsure"},
   sameas:      {same:"Merge is right",diff:"Keep apart",       uns:"Unsure"},
 };
+/* Answers beyond the three, each shown only where it makes sense (Sinai, 12-20).
+ * On a conflict, "both" was two different findings: the mention names two people
+ * (link it to both), or the two records are one person (merge them). They need
+ * different writes, so they are two buttons, and only on the cards that offer two
+ * records. On kin, "group" keeps one group mention: no unnamed persons are made. */
+const twoHubs=it=>!!(it&&it.existing_hub&&it.tower_hub);
+const EXTRAS=[
+  {id:"b-eponym",v:"eponym",    label:"Eponymous org",         show:()=>EPONYM_TASKS.has(task),
+   ask:"name the people in it, e.g. אַדלער, יוליוס + סיעראָצקי, הערמאַן",
+   say:"Name the people this org is called after in the note — that is what the eponym layer links."},
+  {id:"b-both",  v:"both",      label:"Refers to both",        show:it=>task==="conflict"&&twoHubs(it),
+   say:"The mention will be linked to both records, and the records stay separate."},
+  {id:"b-onep",  v:"one_person",label:"Records are one person",show:it=>task==="conflict"&&twoHubs(it),
+   say:"This proposes merging the two records."},
+  {id:"b-group", v:"group",     label:"Group: holds for all",  show:()=>task==="kin",
+   ask:"names or number",
+   say:"Recorded as one group. If the entry gives names or a number, put them in the note."},
+];
+const ANSWER_BTNS=["b-same","b-diff","b-unsure",...EXTRAS.map(x=>x.id)];
+const extraOf=v=>EXTRAS.find(x=>x.v===v);
+/* the words the reviewer pressed, for a stored verdict on a given tab */
+function labelOf(t,v){
+  const x=extraOf(v);
+  return x?x.label:((VERDICTS[t]||{})[{same:"same",different:"diff",unsure:"uns"}[v]]||v||"");
+}
+const askFor=v=>(extraOf(v)||{}).ask||"note (what decided it)";
 let DATA={}, task="dedupe", idx=0, choice="", db=null, me="", ROWS=[],
     mine={}, done={}, showDone=false;
 /* Skipped items record NO answer: they stay in the shared worklist for whoever
@@ -812,7 +845,7 @@ function render(){
   const pills=[];
   if(it.flags)pills.push(`<span class="pill flag">${esc(it.flags)}</span>`);
   pills.push(`<span class="pill">${esc(it.why)}</span>`);
-  if(count)pills.push(`<span class="pill ${prior?"ok":""}">${prior?"your answer: "+esc(prior.verdict):count+" answered"}</span>`);
+  if(count)pills.push(`<span class="pill ${prior?"ok":""}">${prior?"your answer: "+esc(labelOf(it.task,prior.verdict)):count+" answered"}</span>`);
   const body = it.task==="dedupe"?renderDedupe(it)
              : it.task==="conflict"?renderConflict(it)
              : it.task==="notperson"?renderNotPerson(it)
@@ -825,9 +858,9 @@ function render(){
    * nothing on the card said so. If an answer exists, say it on the card. */
   const warn = (count && !showDone)
     ? `<div class="stale"><b>You have already answered this one.</b>
-        ${prior?`Your verdict was “${esc(prior.verdict)}”${prior.reviewed_at?" on "+esc(prior.reviewed_at.slice(0,10)):""}. `:""}
+        ${prior?`Your verdict was “${esc(labelOf(it.task,prior.verdict))}”${prior.reviewed_at?" on "+esc(prior.reviewed_at.slice(0,10)):""}. `:""}
         It should not have been offered again — the queue is not filtering.
-        Reload the page; if it comes back, tell Sinai the build is <b>b21</b>.</div>`
+        Reload the page; if it comes back, tell Sinai the build is <b>b22</b>.</div>`
     : "";
   m.innerHTML=warn+`<div class="card">
     <div class="chead"><span class="cid">${esc(it.item)}</span>${pills.join("")}</div>
@@ -837,9 +870,7 @@ function render(){
   el("note").value = prior?(prior.note||""):"";
   /* reset the prompt, or an eponym card's "name the people" placeholder follows
    * the reviewer onto the next, unrelated item */
-  el("note").placeholder = choice==="eponym"
-    ?"name the people in it, e.g. אַדלער, יוליוס + סיעראָצקי, הערמאַן"
-    :"note (what decided it)";
+  el("note").placeholder = askFor(choice);
   setButtons(true);
   syncChoice();
   const d=deck(), sk=nSkipped();
@@ -849,14 +880,15 @@ function render(){
   renderTabs();
 }
 function setButtons(on){
-  ["b-same","b-diff","b-unsure","b-eponym","save","note","skip"]
+  [...ANSWER_BTNS,"save","note","skip"]
     .forEach(i=>el(i).disabled=!on);
   /* An eponymous org is a real third answer on the queues that ask whether a
    * string is a person, and meaningless on the merge queues. אַדלער-סיעראָצקי
    * is the case: two directors of the Lodz Scala-Teater, so neither "not a
    * person" nor "IS a person" is true -- answering either mints a person who
    * never existed or discards two who did. */
-  el("b-eponym").hidden=!EPONYM_TASKS.has(task);
+  const it=cur();
+  EXTRAS.forEach(x=>el(x.id).hidden=!x.show(it));
   el("unskip").disabled=false;
   const v=VERDICTS[task]||VERDICTS.dedupe;
   el("b-same").textContent=v.same;
@@ -864,7 +896,7 @@ function setButtons(on){
   el("b-unsure").textContent=v.uns;
 }
 function syncChoice(){
-  ["b-same","b-diff","b-unsure","b-eponym"].forEach(i=>
+  ANSWER_BTNS.forEach(i=>
     el(i).setAttribute("aria-pressed", el(i).dataset.v===choice));
 }
 
@@ -883,8 +915,7 @@ async function save(){
   /* record the LABEL the reviewer actually pressed, not just same/different:
    * "same" means a different thing in each queue, and a bare verdict read back
    * months later cannot be mapped to its question with confidence */
-  const vl=choice==="eponym"?"Eponymous org"
-    :((VERDICTS[it.task]||{})[{same:"same",different:"diff",unsure:"uns"}[choice]]||"");
+  const vl=labelOf(it.task,choice);
   const row={key:keyOf(it),task:it.task,item:it.item,verdict:choice,
     verdict_label:vl,
     /* a grouped not-a-person verdict settles every row carrying that string */
@@ -1020,18 +1051,13 @@ el("unskip").onclick=()=>{
   skipped={};saveSkips();idx=0;render();
   msg("Cleared "+n+" skip mark"+(n===1?"":"s")+".","ok");
 };
-["b-same","b-diff","b-unsure","b-eponym"].forEach(i=>el(i).onclick=()=>{
+ANSWER_BTNS.forEach(i=>el(i).onclick=()=>{
   choice=el(i).dataset.v;syncChoice();
   /* the eponym layer needs WHICH people the name is built from, and the note is
    * the only field that can carry them, so ask for them here rather than
    * discovering later that the verdict cannot be acted on */
-  if(choice==="eponym"){
-    el("note").placeholder="name the people in it, e.g. אַדלער, יוליוס + סיעראָצקי, הערמאַן";
-    msg("Name the people this org is called after in the note — "
-       +"that is what the eponym layer links.");
-  }else{
-    el("note").placeholder="note (what decided it)";msg("");
-  }
+  el("note").placeholder=askFor(choice);
+  msg((extraOf(choice)||{}).say||"");
 });
 el("save").onclick=save;
 el("who").oninput=()=>{try{localStorage.setItem("tower_reviewer",who())}catch(e){}
@@ -1179,11 +1205,12 @@ function listRows(){
 function renderList(){
   if(!LISTON)return;
   const rows=listRows(), curK=cur()?keyOf(cur()):null;
-  const vmap={different:["person","IS a person"],same:["notp","not a person"],
-              unsure:["uns","unsure"],eponym:["epo","eponymous org"]};
+  /* labels come from the tab's own question: these once read "IS a person" on
+   * every tab, whatever had been asked */
+  const vcls={different:"person",same:"notp",unsure:"uns"};
   el("lpbody").innerHTML=rows.map(it=>{
     const k=keyOf(it), a=mine[k]||null, n=done[k]||0;
-    const v=a?vmap[a.verdict]:null;
+    const v=a?[vcls[a.verdict]||"epo",labelOf(task,a.verdict)]:null;
     const label=it.name||it.item;
     return `<button class="lrow${n?" done":""}" data-k="${esc(k)}"
       aria-current="${k===curK}" title="${esc(label)}">
@@ -1247,7 +1274,11 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="1")el("b-same").click();
   else if(e.key==="2")el("b-diff").click();
   else if(e.key==="3")el("b-unsure").click();
-  else if(e.key==="4"&&!el("b-eponym").hidden)el("b-eponym").click();
+  /* 4, 5, 6: whichever extra answers this card shows, left to right */
+  else if(/^[4-6]$/.test(e.key)){
+    const x=EXTRAS.filter(x=>!el(x.id).hidden)[+e.key-4];
+    if(x)el(x.id).click();
+  }
   else if(e.key==="s"||e.key==="S")el("skip").click();
   else if(e.key==="l"||e.key==="L")setList(!LISTON);
   else if(e.key==="Enter"&&choice)save();

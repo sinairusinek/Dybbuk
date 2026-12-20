@@ -14,6 +14,44 @@ by_task = collections.defaultdict(list)
 for r in rows:
     by_task[r['task']].append(r)
 
+# The answers carry ids only; names, hubs and relations come from the items.
+ITEMS = {(t, it['item']): it
+         for t, its in json.load(open(T+"/review_items.json")).items() for it in its}
+
+def decide(task, r, table):
+    """The decision for a verdict. An unknown verdict stops the run: writing it
+    with an empty decision would lose the answer silently."""
+    if r['verdict'] not in table:
+        sys.exit(f"!! {task} {r['item']}: no rule for verdict {r['verdict']!r}; "
+                 f"add one before applying")
+    return table[r['verdict']]
+
+# Check every later-queue verdict BEFORE anything is written: a stop halfway
+# would leave some files updated and others not.
+RULES = {
+    # both = the mention names both people; one_person = the records are duplicates
+    'conflict': {'same': 'tower_right', 'different': 'checker_right',
+                 'both': 'link_both', 'one_person': 'merge_hubs',
+                 'eponym': 'eponymous_org', 'unsure': ''},
+    # group = the relation holds for everyone meant; ONE group mention, no persons made
+    'kin': {'same': 'relation_ok', 'different': 'relation_wrong',
+            'group': 'relation_ok_group', 'unsure': ''},
+    'sameas': {'same': 'merge_ok', 'different': 'keep_apart', 'unsure': ''},
+}
+for _t, _table in RULES.items():
+    for _r in by_task[_t]:
+        decide(_t, _r, _table)
+        _it = ITEMS.get((_t, _r['item']))
+        if _it is None:
+            sys.exit(f"!! {_t} {_r['item']}: no such item in review_items.json")
+        if _r['verdict'] in ('both', 'one_person') and not (
+                _it['existing_hub'] and _it['tower_hub']):
+            sys.exit(f"!! {_t} {_r['item']}: {_r['verdict']!r} needs two hubs")
+        # KIN-/SAME- ids are positional: a rebuilt queue can give one to another mention
+        if _r.get('mention_id') and _it.get('mention_id') != _r['mention_id']:
+            sys.exit(f"!! {_t} {_r['item']}: answered for {_r['mention_id']}, "
+                     f"but the item is now {_it.get('mention_id')}")
+
 # ---- cross-cluster ----
 cc = {o['cluster_a']+'+'+o['cluster_b']: o
       for o in json.load(open(T+"/cross_cluster_candidates.json"))}
@@ -147,7 +185,8 @@ def write_rows(path, fieldnames, recs):
 # note, which is where the person names are recorded.
 npr, npo, epo = [], [], []
 for r in sorted(by_task['notperson'], key=lambda x: x['item']):
-    base = {'group': r['item'], 'mention_name': r.get('name', ''),
+    base = {'group': r['item'],
+            'mention_name': ITEMS.get(('notperson', r['item']), {}).get('name', ''),
             'verdict': r['verdict'],
             'is_person': {'different': 'yes', 'same': 'no'}.get(r['verdict'], ''),
             'note': r.get('note', ''), 'reviewer': r.get('reviewer', ''),
@@ -162,6 +201,46 @@ for r in sorted(by_task['notperson'], key=lambda x: x['item']):
             npo.append(rec)
         else:
             npr.append(rec)
+
+# ---- checker conflicts ----
+cdec, cop, merges_h = [], [], {}
+for r in sorted(by_task['conflict'], key=lambda x: x['item']):
+    it = ITEMS[('conflict', r['item'])]
+    eh, th = it['existing_hub'], it['tower_hub']
+    d = decide('conflict', r, RULES['conflict'])
+    rec = {'mention_id': r['item'], 'mention_name': it['name'], 'decision': d,
+           # merge_hubs leaves link_to empty: the surviving hub is not chosen yet
+           'link_to': {'tower_right': th, 'checker_right': eh,
+                       'link_both': f"{eh}|{th}"}.get(d, ''),
+           'existing_hub': eh, 'existing_heading': it['existing_heading'],
+           'tower_hub': th, 'tower_heading': it['tower_heading'],
+           'tower_link_type': it['link_type'], 'verdict': r['verdict'],
+           'note': r.get('note', ''), 'reviewer': r.get('reviewer', ''),
+           'reviewed_at': r.get('reviewed_at', '')}
+    (cop if r['verdict'] == 'unsure' else cdec).append(rec)
+    if d == 'merge_hubs':
+        merges_h.setdefault(tuple(sorted((eh, th))), []).append(rec)
+    elif d == 'eponymous_org':
+        epo.append(dict(rec, group=it['name']))
+fn_cf = ['mention_id', 'mention_name', 'decision', 'link_to', 'existing_hub',
+         'existing_heading', 'tower_hub', 'tower_heading', 'tower_link_type',
+         'verdict', 'note', 'reviewer', 'reviewed_at']
+write_rows(T + "/conflict_decided.tsv", fn_cf, cdec)
+write_rows(T + "/conflict_open.tsv", fn_cf, cop)
+heads = {h: n for it in (i for (t, _), i in ITEMS.items() if t == 'conflict')
+         for h, n in ((it['existing_hub'], it['existing_heading']),
+                      (it['tower_hub'], it['tower_heading'])) if h}
+write_rows(T + "/conflict_hub_merges.tsv",
+           ['hub_a', 'heading_a', 'hub_b', 'heading_b', 'mention_ids', 'notes', 'reviewers'],
+           [{'hub_a': a, 'heading_a': heads[a], 'hub_b': b, 'heading_b': heads[b],
+             'mention_ids': ' | '.join(x['mention_id'] for x in v),
+             'notes': ' | '.join(x['note'] for x in v if x['note']),
+             'reviewers': ' | '.join(sorted({x['reviewer'] for x in v}))}
+            for (a, b), v in sorted(merges_h.items())])
+print(f"\nconflicts: {len(cdec)} decided "
+      f"{dict(collections.Counter(x['decision'] for x in cdec))}, {len(cop)} returned; "
+      f"{len(merges_h)} hub merges proposed")
+
 fn_np = ['mention_id', 'group', 'mention_name', 'is_person', 'verdict',
          'note', 'reviewer', 'reviewed_at']
 write_rows(T + "/notperson_decided.tsv", fn_np, npr)
@@ -192,19 +271,20 @@ print(f"\nnot-a-person: {len(npr)} mention rows decided from "
 for x in flag[:10]:
     print(f"   PERSON after all: {x['mention_name']}  ({x['mention_id']})")
 
-for task, fname, yes, no in (
-        ('kin',    'kin',    'relation_ok', 'relation_wrong'),
-        ('sameas', 'sameas', 'merge_ok',    'keep_apart')):
+for task, extra in (('kin', ['link_type', 'relation', 'entry', 'tower_hub']),
+                    ('sameas', [])):
     dec, op = [], []
     for r in sorted(by_task[task], key=lambda x: x['item']):
-        rec = {'item': r['item'], 'mention_id': r.get('mention_id', ''),
-               'mention_name': r.get('name', ''), 'verdict': r['verdict'],
-               'decision': {'same': yes, 'different': no}.get(r['verdict'], ''),
+        it = ITEMS[(task, r['item'])]
+        rec = {'item': r['item'], 'mention_id': it['mention_id'],
+               'mention_name': it['name'], 'verdict': r['verdict'],
+               'decision': decide(task, r, RULES[task]),
+               **{k: it[k] for k in extra},
                'note': r.get('note', ''), 'reviewer': r.get('reviewer', ''),
                'reviewed_at': r.get('reviewed_at', '')}
         (op if r['verdict'] == 'unsure' else dec).append(rec)
-    fn = ['item', 'mention_id', 'mention_name', 'decision', 'verdict',
+    fn = ['item', 'mention_id', 'mention_name', 'decision', *extra, 'verdict',
           'note', 'reviewer', 'reviewed_at']
-    write_rows(T + f"/{fname}_decided.tsv", fn, dec)
-    write_rows(T + f"/{fname}_open.tsv", fn, op)
+    write_rows(T + f"/{task}_decided.tsv", fn, dec)
+    write_rows(T + f"/{task}_open.tsv", fn, op)
     print(f"{task}: {len(dec)} decided, {len(op)} returned as unsure")

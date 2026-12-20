@@ -28,13 +28,27 @@ the Zylbercweig person-mention layer. Four files arrived: `kg_with_tower.ttl.gz`
 | Checker conflicts | 332 | TOWER contradicts a **checked** label — who is right? |
 | Cross-cluster | 4 of 28 | should two clusters merge with each other? |
 | Not a person | 527 groups / 776 rows | TOWER says this mention is not a person — is it? |
-| Kin links | 534 | is the proposed family relation right? |
+| Kin links | 534 | is the proposed family relation right? One person, or a group? |
 | Contested merges | 917 | TOWER merges against a weaker prior — confirm or reject |
 
 **Not a person is grouped by the mention string**, because 776 rows collapse to
 527 strings and most are collective nouns (`נאַציס`, `אַקטיאָרן`, `לערער`, `חזנים`)
 recurring across entries. One verdict settles every row carrying that string, and
 `apply_answers.py` fans it back out to one row per mention.
+
+**Answers beyond the three** (Sinai, 2026-12-20). Each button shows only where it
+makes sense; keys 4-6 pick them from left to right.
+
+| Button | Stored as | Where | What `apply_answers.py` writes |
+|---|---|---|---|
+| Eponymous org | `eponym` | Duplicates, Checker conflicts, Not a person | `eponym_candidates.tsv` (not yet for Duplicates) |
+| Refers to both | `both` | the 138 conflicts that offer two hubs | `link_both`, with both hubs in `link_to` |
+| Records are one person | `one_person` | the same 138 | `merge_hubs`, and the pair in `conflict_hub_merges.tsv` |
+| Group: holds for all | `group` | Kin links | `relation_ok_group`: **one** group mention, no unnamed persons minted |
+
+Conflict decisions go to `conflict_decided.tsv` and `conflict_open.tsv`. On Checker
+conflicts, Kin links and Contested merges the script stops before writing anything if
+it meets a verdict it has no rule for, or an item id that now belongs to another mention.
 
 **5,921 `not_person` rows are excluded from review.** Their `mention_name` and
 sentence are both empty and the judge's own reason reads "indicating an extraction
