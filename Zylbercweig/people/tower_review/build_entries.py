@@ -61,6 +61,9 @@ for hid, h in hubs.items():
     if ids:
         hub_entries[hid] = ids
 want_pid = {p for ids in hub_entries.values() for p in ids}
+# a pen-name card cites one entry by person_id, so it needs no heading join
+pen = {it["item"]: it["person_id"] for it in items.get("penname", [])}
+want_pid |= set(pen.values())
 
 entries = {}
 by_pid = {}
@@ -97,7 +100,8 @@ for i in range(N_SHARDS):
     for k in part:
         where[k] = i
 
-index = {"by_mention": {m: key_of(h) for m, h in head.items() if h in entries},
+index = {"by_mention": dict({m: key_of(h) for m, h in head.items() if h in entries},
+                            **{i: "P:" + p for i, p in pen.items() if "P:" + p in recs}),
          "by_hub": {hid: ["P:" + p for p in ids if "P:" + p in recs]
                     for hid, ids in hub_entries.items()},
          "headings": dict({key_of(h): h for h in used},
@@ -110,7 +114,7 @@ json.dump(index, open(T + "/entry_index.json", "w", encoding="utf-8"),
 
 missing = sorted({h for h in head.values() if h and h not in entries})
 print(f"entries: {len(recs)} in {N_SHARDS} shards | "
-      f"mentions resolved: {len(index['by_mention'])}/{len(want)}")
+      f"mentions resolved: {len(index['by_mention'])}/{len(want) + len(pen)}")
 print(f"hubs with a readable entry of their own: "
       f"{len(index['by_hub'])}/{len(hubs) or 0}")
 if missing:

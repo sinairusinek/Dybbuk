@@ -24,9 +24,9 @@ PEOPLE = os.path.dirname(T)
 
 items = json.load(open(T + "/review_items.json", encoding="utf-8"))
 need = set()
-for task in ("conflict", "kin", "sameas"):
+for task in ("conflict", "kin", "sameas", "penname"):
     for it in items.get(task, []):
-        for f in ("existing_hub", "tower_hub", "host_hub_id"):
+        for f in ("existing_hub", "tower_hub", "host_hub_id", "hub_id"):
             if it.get(f):
                 need.add(it[f])
 

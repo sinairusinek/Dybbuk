@@ -18,9 +18,10 @@ the Zylbercweig person-mention layer. Four files arrived: `kg_with_tower.ttl.gz`
 | 5 | `build_hubs.py` | Hub dossiers (`hubs.json`) for the 834 hubs the queues reference — entries, db rows, volumes, evidence, and each hub's own entry person_ids. A conflict needs these to be decidable. |
 | 5b | `build_entries.py` | Rebuilds the entry-text shards the GUI fetches (derived; see below). **Reads `hubs.json`**, so it runs *after* `build_hubs.py`. |
 | 5c | `build_extra_tasks.py` | Adds the `notperson`, `kin` and `sameas` queues to `review_items.json`. |
+| 5d | `build_pennames.py` | Adds the `penname` queue. Run it **before** `build_hubs.py` and `build_entries.py`, which read it. |
 | 6 | `apply_answers.py` | Writes reviewer answers into the durable TSVs. `unsure` is **not** an answer and returns to the queue. |
 
-## The six queues
+## The seven queues
 
 | Tab | Items | What it asks |
 |---|---|---|
@@ -30,6 +31,13 @@ the Zylbercweig person-mention layer. Four files arrived: `kg_with_tower.ttl.gz`
 | Not a person | 527 groups / 776 rows | TOWER says this mention is not a person — is it? |
 | Kin links | 534 | is the proposed family relation right? One person, or a group? |
 | Contested merges | 917 | TOWER merges against a weaker prior — confirm or reject |
+| Pen names | 233 | is this a pen or stage name of this person? **Not TOWER output** |
+
+**Pen names** are the rows of `../pseudonyms_curated.tsv` that nobody has confirmed,
+plus HUB-D3642, where the heading may be the pen name. `build_pennames.py` adds them.
+Pen name and stage name are one answer (Sinai, 2026-12-20); "Name of a role" is separate.
+`apply_answers.py` writes a confirmation to `confirmed_by` in the curated file. Every other
+answer goes to `pennames_decided.tsv` for follow-up, and unsure to `pennames_open.tsv`.
 
 **Not a person is grouped by the mention string**, because 776 rows collapse to
 527 strings and most are collective nouns (`נאַציס`, `אַקטיאָרן`, `לערער`, `חזנים`)
@@ -44,6 +52,9 @@ makes sense; keys 4-6 pick them from left to right.
 | Eponymous org | `eponym` | Duplicates, Checker conflicts, Not a person | `eponym_candidates.tsv` (not yet for Duplicates) |
 | Refers to both | `both` | the 138 conflicts that offer two hubs | `link_both`, with both hubs in `link_to` |
 | Records are one person | `one_person` | the same 138 | `merge_hubs`, and the pair in `conflict_hub_merges.tsv` |
+| Someone else's pen name | `other_person` | Pen names | `someone_elses` in `pennames_decided.tsv` |
+| Name of a role | `role` | Pen names | `role_name` |
+| Other way round | `reversed` | Pen names | `real_name_of_heading` |
 | Group: holds for all | `group` | Kin links | `relation_ok_group`: **one** group mention, no unnamed persons minted |
 
 Conflict decisions go to `conflict_decided.tsv` and `conflict_open.tsv`. On Checker
@@ -69,6 +80,7 @@ the uncontested ones is a single decision, not 3,623 reviews.
 | Not a person | 1 of 527 (an eponymous org) | 526 |
 | Kin links | 0 of 534 | 534 |
 | Contested merges | 0 of 917 | 917 |
+| Pen names | 0 of 233 | 233 |
 
 DUP-0107 and DUP-0114 hold two people each, so their verdicts are written per
 mention (`PARTIAL` in `apply_answers.py`), not as one yes or no for the cluster.

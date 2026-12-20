@@ -37,6 +37,10 @@ RULES = {
     'kin': {'same': 'relation_ok', 'different': 'relation_wrong',
             'group': 'relation_ok_group', 'unsure': ''},
     'sameas': {'same': 'merge_ok', 'different': 'keep_apart', 'unsure': ''},
+    # reversed = the heading is the pen name and this is the real name
+    'penname': {'same': 'confirmed', 'different': 'not_a_pen_name',
+                'other_person': 'someone_elses', 'role': 'role_name',
+                'reversed': 'real_name_of_heading', 'unsure': ''},
 }
 for _t, _table in RULES.items():
     for _r in by_task[_t]:
@@ -288,3 +292,41 @@ for task, extra in (('kin', ['link_type', 'relation', 'entry', 'tower_hub']),
     write_rows(T + f"/{task}_decided.tsv", fn, dec)
     write_rows(T + f"/{task}_open.tsv", fn, op)
     print(f"{task}: {len(dec)} decided, {len(op)} returned as unsure")
+
+# ---- pen names (not TOWER: the unconfirmed rows of ../pseudonyms_curated.tsv) ----
+# Only a confirmation is written back, as confirmed_by. Every other answer needs a
+# follow-up (drop the row, move it to its real owner, choose an alias_kind), so it stays
+# in pennames_decided.tsv. Two reviewers on one name: the latest answer counts.
+pn = {}
+for r in sorted(by_task['penname'], key=lambda x: x.get('reviewed_at', '')):
+    pn[r['item']] = r
+pdec, pop = [], []
+for item, r in sorted(pn.items()):
+    it = ITEMS[('penname', item)]
+    (pop if r['verdict'] == 'unsure' else pdec).append({
+        'item': item, 'hub_id': it['hub_id'], 'person': it['person'],
+        'name': it['name'], 'decision': decide('penname', r, RULES['penname']),
+        'verdict': r['verdict'], 'note': r.get('note', ''),
+        'reviewer': r.get('reviewer', ''), 'reviewed_at': r.get('reviewed_at', '')})
+fn_pn = ['item', 'hub_id', 'person', 'name', 'decision', 'verdict', 'note',
+         'reviewer', 'reviewed_at']
+write_rows(T + "/pennames_decided.tsv", fn_pn, pdec)
+write_rows(T + "/pennames_open.tsv", fn_pn, pop)
+p3 = os.path.join(os.path.dirname(T), "pseudonyms_curated.tsv")
+raw = open(p3, encoding='utf-8', newline='').read()
+eol = '\r\n' if '\r\n' in raw else '\n'
+rs3 = list(csv.DictReader(raw.splitlines(), delimiter='\t'))
+ours = {(it['hub_id'], it['name']) for (t, _), it in ITEMS.items() if t == 'penname'}
+ok = {(x['hub_id'], x['name']): x['reviewer'] for x in pdec if x['decision'] == 'confirmed'}
+changed = 0
+for row in rs3:
+    k = (row['hub_id'], row['alias_form'])
+    if k in ours and row['confirmed_by'] != ok.get(k, ''):   # also clears a withdrawn one
+        row['confirmed_by'] = ok.get(k, ''); changed += 1
+if changed:
+    with open(p3, 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=list(rs3[0]), delimiter='\t', lineterminator=eol)
+        w.writeheader(); w.writerows(rs3)
+print(f"pen names: {len(pdec)} decided "
+      f"{dict(collections.Counter(x['decision'] for x in pdec))}, {len(pop)} returned; "
+      f"confirmed_by changed on {changed} rows")

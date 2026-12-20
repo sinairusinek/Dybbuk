@@ -1,5 +1,5 @@
 <title>TOWER Review</title>
-<meta name="claude:search" content="A review queue for person mentions in a Yiddish theatre lexicon. Reviewers work through cards in six tabs (duplicates, checker conflicts, cross-cluster, not a person, kin links, contested merges), read the source entry, press an answer, add a note and save. A side list shows the whole queue. Also: entity resolution review, annotation form.">
+<meta name="claude:search" content="A review queue for person mentions in a Yiddish theatre lexicon. Reviewers work through cards in seven tabs (duplicates, checker conflicts, cross-cluster, not a person, kin links, contested merges, pen names), read the source entry, press an answer, add a note and save. A side list shows the whole queue. Also: entity resolution review, annotation form.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: fixed header with task tabs + progress, one evidence card per screen,
@@ -96,6 +96,10 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;
 /* the mention's own words, marked inside its sentence */
 .sent mark{background:var(--warn-soft);color:var(--fg);border-radius:3px;
   padding:0 2px;box-shadow:inset 0 -2px 0 var(--warn);font-weight:600}
+/* pen names: the words around the quote, and the marker that signals the name */
+.sent .ctx{color:var(--muted)}
+.sent mark.mk{background:transparent;color:inherit;box-shadow:inset 0 -2px 0 var(--accent)}
+.pnames{direction:rtl;margin-top:4px}
 .nomark{font-size:11px;color:var(--warn);margin-top:4px;line-height:1.45}
 .mhead{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
 .mhead .mname{min-width:0}
@@ -260,7 +264,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 
 <header>
   <div class="hwrap">
-    <h1>TOWER Review <span class="build" title="which build of the page you are running">b22</span></h1>
+    <h1>TOWER Review <span class="build" title="which build of the page you are running">b23</span></h1>
     <span class="build" id="diag" title="live state: db connection, rows loaded, items marked done">…</span>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="who">
@@ -305,6 +309,12 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
             title="The two records are duplicates of one person: propose merging them">Records are one person</button>
     <button class="btn epo" id="b-group" data-v="group" hidden
             title="More than one person (a pair or a larger group), and the relation holds for each of them">Group: holds for all</button>
+    <button class="btn epo" id="b-other" data-v="other_person" hidden
+            title="A pen name, but of another person named in the entry">Someone else's pen name</button>
+    <button class="btn epo" id="b-role" data-v="role" hidden
+            title="The name of a character they played">Name of a role</button>
+    <button class="btn epo" id="b-rev" data-v="reversed" hidden
+            title="The heading is the pen name, and this is the real name">Other way round</button>
     <input id="note" placeholder="note (what decided it)" autocomplete="off">
     <button class="btn nav" id="skip" title="Skip for now (s) — records no answer">Skip</button>
     <button class="btn nav" id="unskip" title="Clear every skip mark in this browser" hidden>Unskip all</button>
@@ -322,6 +332,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
  *   dedupe        501 clusters: are these provisional "new persons" one person?
  *   conflict      332 mentions where TOWER contradicts our LLM checker
  *   crosscluster   28 pairs of clusters that may be the same person
+ *   penname       pen names read out of the entries, unconfirmed -- NOT TOWER output
  *
  * Conventions carried over from lp_review_artifact.html, each one bought with a
  * past mistake:
@@ -343,6 +354,7 @@ const TASKS=[
   {key:"notperson",   label:"Not a person"},
   {key:"kin",         label:"Kin links"},
   {key:"sameas",      label:"Contested merges"},
+  {key:"penname",     label:"Pen names"},
 ];
 /* Each task asks its own question, so the answer buttons are relabelled per tab
  * rather than forcing every queue into "same / different". Memory's rule: two
@@ -357,6 +369,8 @@ const VERDICTS={
   notperson:   {same:"Not a person",  diff:"IS a person",      uns:"Unsure"},
   kin:         {same:"Relation is right",diff:"Relation is wrong",uns:"Unsure"},
   sameas:      {same:"Merge is right",diff:"Keep apart",       uns:"Unsure"},
+  /* pen name and stage name are one answer (Sinai, 12-20) */
+  penname:     {same:"Their pen or stage name",diff:"Not a pen name",uns:"Unsure"},
 };
 /* Answers beyond the three, each shown only where it makes sense (Sinai, 12-20).
  * On a conflict, "both" was two different findings: the mention names two people
@@ -375,6 +389,14 @@ const EXTRAS=[
   {id:"b-group", v:"group",     label:"Group: holds for all",  show:()=>task==="kin",
    ask:"names or number",
    say:"Recorded as one group. If the entry gives names or a number, put them in the note."},
+  {id:"b-other", v:"other_person",label:"Someone else's pen name",show:()=>task==="penname",
+   ask:"whose pen name is it?",
+   say:"Write whose pen name it is in the note."},
+  {id:"b-role",  v:"role",      label:"Name of a role",        show:()=>task==="penname",
+   ask:"which role, in which play",
+   say:"A character they played, not a name they used. Put the play in the note if the entry gives it."},
+  {id:"b-rev",   v:"reversed",  label:"Other way round",       show:()=>task==="penname",
+   say:"The heading is the pen name, and the name on this card is the real one."},
 ];
 const ANSWER_BTNS=["b-same","b-diff","b-unsure",...EXTRAS.map(x=>x.id)];
 const extraOf=v=>EXTRAS.find(x=>x.v===v);
@@ -610,8 +632,9 @@ function renderDedupe(it){
  * and db rows the hub rests on, which volumes, what evidence built it -- are what
  * actually decide it. Loaded from hubs.json; absent until it arrives, so every
  * use tolerates a miss. */
+const HUB_TASKS=new Set(["conflict","kin","sameas","penname"]);   /* cards that show a hub */
 let HUBS=null;
-fetch("hubs.json").then(r=>r.json()).then(j=>{HUBS=j;if(task==="conflict")render()})
+fetch("hubs.json").then(r=>r.json()).then(j=>{HUBS=j;if(HUB_TASKS.has(task))render()})
   .catch(()=>{HUBS=null});
 
 function hubFactsHTML(id){
@@ -791,6 +814,44 @@ function renderSameAs(it){
   </div>`;
 }
 
+/* ---------- pen names ----------
+ * Not TOWER: rows of pseudonyms_curated.tsv that nobody has confirmed. The quote is
+ * shown inside the text around it, because the usual error is a pen name that belongs
+ * to somebody ELSE in the entry, and the clause alone rarely shows that. Offsets come
+ * from build_pennames.py, which located the quote in the entry. */
+function renderPenName(it){
+  const q=it.sentence, marks=[[it.marker_at,"mk"],[it.alias_at,""]]
+    .filter(x=>x[0]).sort((x,y)=>x[0][0]-y[0][0]);
+  let at=0, quote="";
+  marks.forEach(([[a,b],cls])=>{
+    if(a<at)return;
+    quote+=esc(q.slice(at,a))+`<mark class="${cls}">`+esc(q.slice(a,b))+"</mark>";at=b;
+  });
+  quote+=esc(q.slice(at));
+  return `<div class="cbody">
+    ${it.ask?`<div class="nomark">${esc(it.ask)}</div>`:""}
+    <div class="two">
+      <div class="side a"><h3>The name</h3>
+        <div class="mname">${esc(it.name)}</div>
+        ${it.others.length?`<div class="meta" style="margin-top:6px">other pen names proposed for this person</div>
+          <div class="pnames">${it.others.map(n=>`<span class="sfc">${esc(n)}</span>`).join("")}</div>`:""}
+        ${it.also.length?`<div class="nomark">the same name is also on file for
+          ${it.also.map(x=>`<button class="hubbtn" data-hub="${esc(x.hub)}">${esc(x.heading)} · ${esc(x.hub)}</button>`).join(" ")}</div>`:""}
+      </div>
+      <div class="side b"><h3>Proposed as a pen or stage name of</h3>
+        <div class="mname">${esc(it.person)}</div>
+        <div class="meta">${esc(it.hub_id)}</div>
+        ${hubFactsHTML(it.hub_id)}</div>
+    </div>
+    <div class="mention">
+      <div class="meta">in <b>${esc(it.entry)}</b> · volume ${esc(it.volume)}</div>
+      <div class="sent"><span class="ctx">${esc(it.before)}</span>${quote}<span class="ctx">${esc(it.after)}</span></div>
+      <button class="entrybtn" data-mid="${esc(it.item)}">read the full entry</button>
+      <div class="entrybox" id="eb-${esc(it.item)}" hidden></div>
+    </div>
+  </div>`;
+}
+
 function renderCross(it){
   const side=(cls,s)=>`<div class="side ${cls}">
     <h3>${esc(s.cluster)} · ${s.n} mentions</h3>
@@ -851,6 +912,7 @@ function render(){
              : it.task==="notperson"?renderNotPerson(it)
              : it.task==="kin"?renderKin(it)
              : it.task==="sameas"?renderSameAs(it)
+             : it.task==="penname"?renderPenName(it)
              : renderCross(it);
   /* Last-ditch guard. The deck should never contain an answered item, but twice
    * now a bug in the snapshot path has served the unfiltered list and the
@@ -860,7 +922,7 @@ function render(){
     ? `<div class="stale"><b>You have already answered this one.</b>
         ${prior?`Your verdict was “${esc(labelOf(it.task,prior.verdict))}”${prior.reviewed_at?" on "+esc(prior.reviewed_at.slice(0,10)):""}. `:""}
         It should not have been offered again — the queue is not filtering.
-        Reload the page; if it comes back, tell Sinai the build is <b>b22</b>.</div>`
+        Reload the page; if it comes back, tell Sinai the build is <b>b23</b>.</div>`
     : "";
   m.innerHTML=warn+`<div class="card">
     <div class="chead"><span class="cid">${esc(it.item)}</span>${pills.join("")}</div>
@@ -1073,7 +1135,7 @@ let ENTRY_IDX=null, ENTRY_CACHE={};
 fetch("entry_index.json").then(r=>r.json()).then(j=>{ENTRY_IDX=j;
   /* hubFactsHTML asks hubHasEntry, so a conflict card drawn before the index
    * arrived would be missing its button for good */
-  if(task==="conflict"&&typeof render==="function")render()})
+  if(HUB_TASKS.has(task)&&typeof render==="function")render()})
   .catch(()=>{ENTRY_IDX=null});
 
 function sentenceInEntry(text,sentence){
@@ -1199,7 +1261,7 @@ function listRows(){
   const q=LISTQ.trim().toLowerCase();
   return all().filter(it=>it.route!=="auto").filter(it=>{
     if(!q)return true;
-    return ((it.name||it.item||"")+" "+(it.item||"")).toLowerCase().includes(q);
+    return ((it.name||it.item||"")+" "+(it.person||"")+" "+(it.item||"")).toLowerCase().includes(q);
   });
 }
 function renderList(){
@@ -1211,7 +1273,7 @@ function renderList(){
   el("lpbody").innerHTML=rows.map(it=>{
     const k=keyOf(it), a=mine[k]||null, n=done[k]||0;
     const v=a?[vcls[a.verdict]||"epo",labelOf(task,a.verdict)]:null;
-    const label=it.name||it.item;
+    const label=(it.name||it.item)+(it.person?" ← "+it.person:"");
     return `<button class="lrow${n?" done":""}" data-k="${esc(k)}"
       aria-current="${k===curK}" title="${esc(label)}">
       <span class="lid">${esc(it.item)}</span>
