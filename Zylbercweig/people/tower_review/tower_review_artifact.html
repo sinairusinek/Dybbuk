@@ -75,6 +75,10 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;
 .cid{font-family:var(--f-head);font-weight:600;font-size:14px}
 .pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);
   color:var(--muted);white-space:nowrap}
+.flagged{background:var(--warn-soft);border:1px solid var(--warn);border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+.flagged ul{margin:6px 0 4px;padding-left:18px}.flagged li{margin:4px 0}
+.flagged .anote{color:var(--muted,#555);font-size:13px;margin-top:2px}
+.flagged .fhint{font-size:12px;color:var(--muted,#555);margin-top:6px}
 .pill.flag{background:var(--warn-soft);color:var(--warn);border-color:transparent;font-weight:600}
 .pill.ok{background:var(--same-soft);color:var(--same);border-color:transparent}
 .pill.no{background:var(--diff-soft);color:var(--diff);border-color:transparent}
@@ -264,7 +268,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 
 <header>
   <div class="hwrap">
-    <h1>TOWER Review <span class="build" title="which build of the page you are running">b23</span></h1>
+    <h1>TOWER Review <span class="build" title="which build of the page you are running">b24</span></h1>
     <span class="build" id="diag" title="live state: db connection, rows loaded, items marked done">…</span>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="who">
@@ -320,6 +324,8 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
     <button class="btn nav" id="unskip" title="Clear every skip mark in this browser" hidden>Unskip all</button>
     <button class="listbtn" id="listtoggle" title="Show the whole queue as a list (l)"
             aria-pressed="false">List</button>
+    <button class="listbtn" id="flagtoggle" title="Show only the items flagged for another look, answered or not"
+            aria-pressed="false">⚑ Flagged</button>
     <button class="btn nav" id="next" title="Next (→)">→</button>
     <button class="btn go" id="save">Save</button>
     <div id="msg"></div>
@@ -361,6 +367,17 @@ const TASKS=[
  * questions merged under one verdict manufactures disagreements. */
 /* queues that ask "is this string a person?" -- only these can answer
  * "neither: it is an org named after people" */
+/* Items flagged for another look, e.g. at a team meeting. Flagged mode shows these
+ * and only these, answered or not, with every answer already saved for each, so
+ * an answer can be re-read and changed. Sinai 2026-12-27: Judith's four verdicts
+ * whose own note says the opposite go back to her. */
+const FLAGGED={
+  "dedupe::DUP-0351":"note says two people (it is uncertain they are one), verdict says same — Judith, 12-26",
+  "dedupe::DUP-0460":"note says two distinct people (Herr and Frau Weissman), verdict says same — Judith, 12-26",
+  "dedupe::DUP-0461":"note says a male and a female performer (Herr and Frau London), verdict says same — Judith, 12-26",
+  "dedupe::DUP-0492":"note says the brothers are two people, verdict says same — Judith, 12-26",
+};
+let flaggedOnly=false;
 const EPONYM_TASKS=new Set(["notperson","conflict","dedupe"]);
 const VERDICTS={
   dedupe:      {same:"Same person",   diff:"Different",        uns:"Unsure"},
@@ -474,6 +491,7 @@ function docId(key,name){
 function all(){return DATA[task]||[]}
 function deck(){
   const a=all().filter(it=>it.route!=="auto");
+  if(flaggedOnly)return a.filter(it=>FLAGGED[keyOf(it)]);
   if(showDone)return a;
   const open=a.filter(it=>!done[keyOf(it)]);
   const unskipped=open.filter(it=>!skipped[keyOf(it)]);
@@ -512,7 +530,8 @@ function partition(){
 function renderTabs(){
   el("tabs").innerHTML=TASKS.map(t=>{
     const items=(DATA[t.key]||[]).filter(x=>x.route!=="auto");
-    const left=items.filter(x=>!done[x.task+"::"+x.item]).length;
+    const left=flaggedOnly?items.filter(x=>FLAGGED[x.task+"::"+x.item]).length
+                          :items.filter(x=>!done[x.task+"::"+x.item]).length;
     return `<button class="tab" role="tab" data-k="${t.key}" aria-selected="${t.key===task}">`
       +esc(t.label)+`<span class="n">${left}</span></button>`;
   }).join("");
@@ -895,6 +914,11 @@ function render(){
   /* a panel left open across a card change would describe the previous
    * conflict's hub, which is worse than showing nothing */
   if(k!==SHOWN){FIXES={};SHOWN=k;if(k)savePlace();closeHub()}
+  if(!it&&flaggedOnly){
+    m.innerHTML=`<div class="empty"><b>No flagged items in this queue.</b><br>
+      Pick a tab with a number, or press “⚑ Flagged” again to go back to the queue.</div>`;
+    setButtons(false);renderTabs();return;
+  }
   if(!it){
     const n=all().filter(x=>x.route!=="auto").length;
     m.innerHTML=`<div class="empty"><b>Nothing left here.</b><br>
@@ -904,6 +928,7 @@ function render(){
   }
   const prior=mine[keyOf(it)], count=done[keyOf(it)]||0;
   const pills=[];
+  if(FLAGGED[keyOf(it)])pills.push(`<span class="pill flag">⚑ ${esc(FLAGGED[keyOf(it)])}</span>`);
   if(it.flags)pills.push(`<span class="pill flag">${esc(it.flags)}</span>`);
   pills.push(`<span class="pill">${esc(it.why)}</span>`);
   if(count)pills.push(`<span class="pill ${prior?"ok":""}">${prior?"your answer: "+esc(labelOf(it.task,prior.verdict)):count+" answered"}</span>`);
@@ -918,13 +943,24 @@ function render(){
    * now a bug in the snapshot path has served the unfiltered list and the
    * reviewer re-answered items they had already decided -- invisibly, because
    * nothing on the card said so. If an answer exists, say it on the card. */
-  const warn = (count && !showDone)
+  /* in flagged mode, every saved answer is shown on the card: the point is to
+   * re-read them together, whoever gave them */
+  const answers = flaggedOnly
+    ? ROWS.filter(v=>v&&v.key===keyOf(it)).map(v=>`<li><b>${esc(v.reviewer||"?")}</b>
+        · ${esc(labelOf(it.task,v.verdict))}${v.reviewed_at?" · "+esc(v.reviewed_at.slice(0,10)):""}
+        ${v.note?`<div class="anote">${esc(v.note)}</div>`:""}</li>`).join("")
+    : "";
+  const flagbox = flaggedOnly
+    ? `<div class="flagged"><b>Answers saved so far</b>${answers?`<ul>${answers}</ul>`:" — none yet."}
+        <div class="fhint">Choose a verdict and save to change your answer. A second reviewer saving here adds a second answer, not a replacement.</div></div>`
+    : "";
+  const warn = (count && !showDone && !flaggedOnly)
     ? `<div class="stale"><b>You have already answered this one.</b>
         ${prior?`Your verdict was “${esc(labelOf(it.task,prior.verdict))}”${prior.reviewed_at?" on "+esc(prior.reviewed_at.slice(0,10)):""}. `:""}
         It should not have been offered again — the queue is not filtering.
-        Reload the page; if it comes back, tell Sinai the build is <b>b23</b>.</div>`
+        Reload the page; if it comes back, tell Sinai the build is <b>b24</b>.</div>`
     : "";
-  m.innerHTML=warn+`<div class="card">
+  m.innerHTML=warn+flagbox+`<div class="card">
     <div class="chead"><span class="cid">${esc(it.item)}</span>${pills.join("")}</div>
     ${body}</div>`;
   m.scrollTop=0;
@@ -937,7 +973,7 @@ function render(){
   syncChoice();
   const d=deck(), sk=nSkipped();
   el("unskip").hidden = !Object.keys(skipped).length;
-  msg(`${Math.min(idx+1,d.length)} of ${d.length} in this queue`
+  msg(`${Math.min(idx+1,d.length)} of ${d.length} ${flaggedOnly?"flagged items":"in this queue"}`
       +(sk?` · ${sk} skipped`:""));
   renderTabs();
 }
@@ -995,7 +1031,8 @@ async function save(){
     partition();
     msg("Saved "+it.item+".","ok");
     choice="";el("note").value="";FIXES={};
-    if(!showDone)advancePast(idx);else idx++;
+    if(flaggedOnly){const n=deck().length;idx=n?(idx+1)%n:0}
+    else if(!showDone)advancePast(idx);else idx++;
     render();
   }catch(e){
     msg("Save failed — "+(e&&e.message?e.message:"unknown error")+". Nothing was recorded.","err");
@@ -1303,6 +1340,14 @@ function setList(on,focus){
   if(on){renderList();if(focus!==false)el("lpfind").focus()}
 }
 el("listtoggle").onclick=()=>setList(!LISTON);
+el("flagtoggle").onclick=()=>{
+  flaggedOnly=!flaggedOnly;
+  el("flagtoggle").setAttribute("aria-pressed",String(flaggedOnly));
+  /* land on a tab that has flagged items rather than an empty one */
+  const has=k=>(DATA[k]||[]).some(x=>x.route!=="auto"&&FLAGGED[x.task+"::"+x.item]);
+  if(flaggedOnly&&!has(task)){const t=TASKS.find(t=>has(t.key));if(t)task=t.key}
+  idx=0;choice="";render();
+};
 el("lpclose").onclick=()=>setList(false);
 el("lpfind").oninput=()=>{LISTQ=el("lpfind").value;renderList()};
 el("lpfind").onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();setList(false)}};

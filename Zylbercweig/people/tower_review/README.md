@@ -87,6 +87,15 @@ mention (`PARTIAL` in `apply_answers.py`), not as one yes or no for the cluster.
 Rerun `apply_answers.py` on a clean `new_person_duplicates_prefiltered.tsv`: a second
 run over its own output empties the `was` column of `name_corrections.tsv`.
 
+## Flagged items (b24, 2026-12-27)
+
+The "⚑ Flagged" button in the footer shows only the items in the page's `FLAGGED`
+list, answered or not, with every answer saved for each, so a team meeting can
+re-read and change them. Now flagged: DUP-0351, DUP-0460, DUP-0461, DUP-0492.
+Judith's note on each says two people while her verdict says same (Sinai: she
+re-reviews them). `apply_answers.py` holds these four (`FLAG_HOLD`) until an answer
+saved after the flag replaces them. To flag more, add the key to both lists.
+
 ## Two traps worth knowing
 
 **`full_name` is often the extractor's guess, not the words on the page** — it differs

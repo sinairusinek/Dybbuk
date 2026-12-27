@@ -110,6 +110,14 @@ PARTIAL = {
     'DUP-0114': {'NEWP-08143': 'no'},
 }
 ded = {r['item']: r for r in by_task['dedupe']}
+# Flagged for re-review (Sinai 2026-12-27): Judith's note says two people, her verdict
+# says same. Held back until an answer saved after the flag replaces it; the GUI's
+# "⚑ Flagged" view (b24) shows exactly these. Keep in step with FLAGGED in the GUI.
+FLAG_HOLD, FLAGGED_AT = {'DUP-0351', 'DUP-0460', 'DUP-0461', 'DUP-0492'}, '2026-12-27T07:30'
+for k in sorted(FLAG_HOLD):
+    if k in ded and ded[k].get('reviewed_at', '') < FLAGGED_AT:
+        print(f"HELD {k}: flagged for re-review, answer of {ded[k].get('reviewed_at','')[:10]} not applied")
+        del ded[k]
 if ded:
     p = T+"/new_person_duplicates_prefiltered.tsv"
     rs = list(csv.DictReader(open(p, encoding='utf-8'), delimiter='\t'))
