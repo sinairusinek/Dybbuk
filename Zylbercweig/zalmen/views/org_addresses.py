@@ -123,6 +123,9 @@ _ORG_TYPE_OPTIONS = [
 	"Cultural/workers' club",
 	"Hospitality",  # Sinai 2026-11-21: hotel, restaurant, café, tavern
 	"Theatre/concert agency",  # Sinai 2026-11-21: theatre/concert bureau, agency, management
+	"Students' association",  # Noa 2026-12-26, org-types form I1
+	"Artists' group",  # Noa 2026-12-26, org-types form I3/I4
+	"Fund/Foundation",  # Noa 2026-12-26, org-types form I5
 	"Not an organization",
 	"OTHER - elaborate!",
 	"",
