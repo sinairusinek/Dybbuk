@@ -46,6 +46,7 @@ CANONICAL_TYPES = [
 	"Business", "Labour (factory/workshop)", "Health institutions",
 	"Military", "Not an organization", "OTHER - elaborate!",
 	"Cultural/workers' club",
+	"Religious education", "Students' association", "Artists' group", "Fund/Foundation",
 ]
 
 SYSTEM_PROMPT = """You are reviewing automated classification of Yiddish theatre-lexicon (Zalmen Zylbercweig) organization mentions into a fixed canonical typology of 27 types.
@@ -81,7 +82,8 @@ THEATRE-INDUSTRY MEMBERSHIP
 - Theatre-related Society/ Union — actors/artists/writers/musicians unions, theatre associations, theatre committees, societies that support or coordinate theatre (a dramatic society that stages its own plays is Amateur). Tag "society"/"union" alone does NOT qualify — must have theatre/arts/writers/musicians cue.
 
 RELIGION
-- Religious institutions/organizations — synagogues, yeshivot, hasidic courts, religious choirs, churches, religious courts, kehilot (when religious-communal).
+- Religious education — yeshivot, talmud torahs, cheders (schools of religious learning).
+- Religious institutions/organizations — synagogues, batei midrash, hasidic courts, religious choirs, churches, religious courts, kehilot (when religious-communal).
 
 POLITICAL (two distinct buckets!)
 - Jewish political bodies — Jewish national / Zionist / Bundist / Labor-Zionist / religious-political organizations and their funds/foundations. Includes:

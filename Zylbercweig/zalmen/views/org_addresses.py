@@ -126,6 +126,7 @@ _ORG_TYPE_OPTIONS = [
 	"Students' association",  # Noa 2026-12-26, org-types form I1
 	"Artists' group",  # Noa 2026-12-26, org-types form I3/I4
 	"Fund/Foundation",  # Noa 2026-12-26, org-types form I5
+	"Religious education",  # Noa + Sinai 2026-12-27, org-types form C3: yeshiva, talmud torah, cheder
 	"Not an organization",
 	"OTHER - elaborate!",
 	"",

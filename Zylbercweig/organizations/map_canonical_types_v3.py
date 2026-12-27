@@ -46,6 +46,10 @@ CANON_EDUCATION = "Education"
 CANON_MUSICAL = "Musical organization"
 CANON_TH_SOC = "Theatre-related Society/ Union"
 CANON_RELIGIOUS = "Religious institutions/organizations"
+CANON_RELIGIOUS_EDU = "Religious education"  # C3, 2026-12-27
+CANON_STUDENTS = "Students' association"  # 2026-12-26
+CANON_ARTISTS = "Artists' group"  # 2026-12-26
+CANON_FUND = "Fund/Foundation"  # 2026-12-26
 CANON_JEW_POL = "Jewish political bodies"
 CANON_NONJEW_POL = "Non-Jewish political bodies"
 CANON_WELFARE = "Welfare/Aid organization"
@@ -70,6 +74,7 @@ ALL_CANON = {
 	CANON_WELFARE, CANON_BUSINESS, CANON_LABOUR, CANON_HEALTH, CANON_MILITARY,
 	CANON_NOT_ORG, CANON_OTHER, CANON_TRADE_UNION, CANON_CULT_CLUB,
 	CANON_JUDENRAT, CANON_SPORTS, CANON_FRATERNAL,
+	CANON_RELIGIOUS_EDU, CANON_STUDENTS, CANON_ARTISTS, CANON_FUND,
 }
 
 # Legacy → canonical renames (for re-running over already-v2-mapped data)
@@ -377,6 +382,15 @@ RELIGIOUS_KW = _kw(
 	"שול", "ישיבה", "רבי", "חסיד", "תלמוד תורה", "חדר", "בית-מדרש",
 	"בית מדרש", "קלויז",
 )
+# C3 (2026-12-27): schools of religious learning are their own type.
+RELIGIOUS_EDU_KW = _kw("yeshiva", "yeshive", "talmud torah", "cheder", "heder",
+	"ישיבה", "ישיבת", "תלמוד תורה", "תלמוד-תורה", "חדר")
+
+
+def _religious(ctx: str) -> str:
+	return CANON_RELIGIOUS_EDU if _has(ctx, RELIGIOUS_EDU_KW) else CANON_RELIGIOUS
+
+
 JEWISH_POLITICAL_KW = _kw(
 	# Zionist & Jewish-national markers
 	"zionist", "zionism", "ציוניסט", "ציוניזם",
@@ -624,7 +638,7 @@ def resolve_ambiguous(
 		if _has(ctx, THEATRE_KW + WRITERS_KW):
 			return CANON_TH_SOC, True, ""
 		if _has(ctx, RELIGIOUS_KW):
-			return CANON_RELIGIOUS, True, ""
+			return _religious(ctx), True, ""
 		if _has(ctx, JEWISH_POLITICAL_KW):
 			return CANON_JEW_POL, True, ""
 		if _has(ctx, NONJEW_POLITICAL_KW):
@@ -649,7 +663,7 @@ def resolve_ambiguous(
 		if _has(ctx, NONJEW_POLITICAL_KW):
 			return CANON_NONJEW_POL, True, ""
 		if _has(ctx, RELIGIOUS_KW):
-			return CANON_RELIGIOUS, True, ""
+			return _religious(ctx), True, ""
 		if _has(ctx, LABOUR_PLACE_KW):
 			return CANON_LABOUR, True, ""
 		# PI default 2026-05-12.
@@ -665,7 +679,7 @@ def resolve_ambiguous(
 		if _has(ctx, NONJEW_POLITICAL_KW):
 			return CANON_NONJEW_POL, True, ""
 		if _has(ctx, RELIGIOUS_KW):
-			return CANON_RELIGIOUS, True, ""
+			return _religious(ctx), True, ""
 		if _has(ctx, MUSIC_KW):
 			return CANON_MUSICAL, True, ""
 		if _has(ctx, YOUTH_KW):
@@ -678,7 +692,7 @@ def resolve_ambiguous(
 	# ---- Institutions / institutes / academies ----
 	if tag in {"institution"}:
 		if _has(ctx, RELIGIOUS_KW):
-			return CANON_RELIGIOUS, True, ""
+			return _religious(ctx), True, ""
 		if _has(ctx, HEALTH_KW):
 			return CANON_HEALTH, True, ""
 		if _has(ctx, WELFARE_KW):
@@ -743,7 +757,7 @@ def resolve_ambiguous(
 		if _has(ctx, THEATRE_KW + WRITERS_KW):
 			return CANON_TH_SOC, True, ""
 		if _has(ctx, RELIGIOUS_KW):
-			return CANON_RELIGIOUS, True, ""
+			return _religious(ctx), True, ""
 		return CANON_OTHER, False, "unresolved"
 
 	# ---- Youth ----
