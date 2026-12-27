@@ -91,9 +91,10 @@ run over its own output empties the `was` column of `name_corrections.tsv`.
 
 The "⚑ Flagged" button in the footer shows only the items in the page's `FLAGGED`
 list, answered or not, with every answer saved for each, so a team meeting can
-re-read and change them. Now flagged: DUP-0351, DUP-0460, DUP-0461, DUP-0492.
+re-read and change them. Now flagged: DUP-0068, DUP-0351, DUP-0460, DUP-0461, DUP-0492.
 Judith's note on each says two people while her verdict says same (Sinai: she
-re-reviews them). `apply_answers.py` holds these four (`FLAG_HOLD`) until an answer
+re-reviews them). DUP-0068 (President and Mrs. Coolidge, "the same couple") was
+added on 12-27, found while scoring the judges against the human answers. `apply_answers.py` holds these five (`FLAG_HOLD`) until an answer
 saved after the flag replaces them. To flag more, add the key to both lists.
 
 ## Two traps worth knowing

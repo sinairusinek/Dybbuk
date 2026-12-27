@@ -268,7 +268,7 @@ footer{flex:none;background:var(--panel);border-top:1px solid var(--line);
 
 <header>
   <div class="hwrap">
-    <h1>TOWER Review <span class="build" title="which build of the page you are running">b24</span></h1>
+    <h1>TOWER Review <span class="build" title="which build of the page you are running">b25</span></h1>
     <span class="build" id="diag" title="live state: db connection, rows loaded, items marked done">…</span>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="who">
@@ -370,12 +370,13 @@ const TASKS=[
 /* Items flagged for another look, e.g. at a team meeting. Flagged mode shows these
  * and only these, answered or not, with every answer already saved for each, so
  * an answer can be re-read and changed. Sinai 2026-12-27: Judith's four verdicts
- * whose own note says the opposite go back to her. */
+ * whose own note says the opposite go back to her; DUP-0068 added the same day. */
 const FLAGGED={
   "dedupe::DUP-0351":"note says two people (it is uncertain they are one), verdict says same — Judith, 12-26",
   "dedupe::DUP-0460":"note says two distinct people (Herr and Frau Weissman), verdict says same — Judith, 12-26",
   "dedupe::DUP-0461":"note says a male and a female performer (Herr and Frau London), verdict says same — Judith, 12-26",
   "dedupe::DUP-0492":"note says the brothers are two people, verdict says same — Judith, 12-26",
+  "dedupe::DUP-0068":"note says the same couple (President and Mrs. Coolidge, two people), verdict says same — Judith, 12-17",
 };
 let flaggedOnly=false;
 const EPONYM_TASKS=new Set(["notperson","conflict","dedupe"]);
@@ -958,7 +959,7 @@ function render(){
     ? `<div class="stale"><b>You have already answered this one.</b>
         ${prior?`Your verdict was “${esc(labelOf(it.task,prior.verdict))}”${prior.reviewed_at?" on "+esc(prior.reviewed_at.slice(0,10)):""}. `:""}
         It should not have been offered again — the queue is not filtering.
-        Reload the page; if it comes back, tell Sinai the build is <b>b24</b>.</div>`
+        Reload the page; if it comes back, tell Sinai the build is <b>b25</b>.</div>`
     : "";
   m.innerHTML=warn+flagbox+`<div class="card">
     <div class="chead"><span class="cid">${esc(it.item)}</span>${pills.join("")}</div>
